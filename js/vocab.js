@@ -919,7 +919,7 @@
     var html = null, label = sess(n), back = 'vocab/n5/' + n, temp = false;
     if (parts.length === 2) { html = viewSession(n); label = T('Các vùng đất', 'The lands'); back = 'vocab/lands'; }
     else if (parts[2] === 'list' && parts.length === 3) html = viewList(n);
-    else if (parts[2] === 'learn' && parts.length === 3) { html = viewLearn(n); temp = true; }
+    else if (parts[2] === 'learn' && parts.length === 3) html = viewLearn(n);
     else if (parts[2] === 'review' && parts.length === 3) { html = viewReview(n); temp = true; }
     else if (parts[2] === 'w' && parts.length === 4) {
       html = viewWord(n, parseInt(parts[3], 10)); label = T('Danh sách', 'List'); back = 'vocab/n5/' + n + '/list';
