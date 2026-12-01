@@ -208,8 +208,15 @@
   function startQuiz(L, d, n) {
     var s = d.sessions[n - 1], all = Object.keys(d.kanji);
     var order = shuffle(s), types = shuffle(['k2m', 'm2k', 'k2r', 'v2r']);
-    var readings = [], i, j;
-    for (i = 0; i < s.length; i++) for (j = 0; j < d.kanji[s[i]].vocab.length; j++) readings.push(d.kanji[s[i]].vocab[j][1]);
+    var readings = [], validReadings = {}, i, j;
+    for (i = 0; i < all.length; i++) {
+      for (j = 0; j < d.kanji[all[i]].vocab.length; j++) {
+        var word = d.kanji[all[i]].vocab[j];
+        if (!validReadings[word[0]]) validReadings[word[0]] = {};
+        validReadings[word[0]][word[1]] = 1;
+        if (s.indexOf(all[i]) >= 0) readings.push(word[1]);
+      }
+    }
     var qs = [];
     for (i = 0; i < order.length; i++) {
       var ch = order[i], k = d.kanji[ch], type = types[i % 4];
@@ -220,8 +227,18 @@
         picked = pickOptions(ch, others);
         q.prompt = h(meanLabel(k)); q.hint = T('Chọn chữ Kanji đúng', 'Choose the correct kanji'); q.kanjiOpts = true;
       } else if (type === 'v2r') {
-        var v = k.vocab[Math.floor(Math.random() * k.vocab.length)];
-        picked = pickOptions(v[1], shuffle(readings));
+        var vocabPool = shuffle(k.vocab), v = vocabPool[0], singleReading = {};
+        for (j = 0; j < k.on.length; j++) singleReading[k.on[j]] = 1;
+        for (j = 0; j < k.kun.length; j++) singleReading[cleanKun(k.kun[j])] = 1;
+        for (j = 0; j < vocabPool.length; j++) {
+          if (vocabPool[j][0].length > 1 || Object.keys(singleReading).length < 2) {
+            v = vocabPool[j];
+            break;
+          }
+        }
+        var wordReadings = validReadings[v[0]] || {}, candidates = [];
+        for (j = 0; j < readings.length; j++) if (!wordReadings[readings[j]]) candidates.push(readings[j]);
+        picked = pickOptions(v[1], shuffle(candidates));
         q.prompt = jp(v[0], 'mid'); q.hint = T('Chọn cách đọc của từ', 'Choose the reading of this word'); q.after = say(v[0], '', v[1]) + ' (' + say(v[1]) + '): ' + h(vmean(v));
       } else {
         var cand = [];
