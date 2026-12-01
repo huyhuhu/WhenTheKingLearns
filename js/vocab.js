@@ -376,10 +376,12 @@
   function questionMean(w) {
     return mean(w).replace(/\s*[\(（][^)）]*(?:cách đọc|reading)[^)）]*[\)）]/ig, '');
   }
-  function readingPrompt(w) {
-    if (readingsOf(w).length < 2 || !w[6]) return '';
-    return '<p class="gtr muted">' + T('Đọc trong câu: ', 'Reading in this sentence: ') +
-      '<span lang="ja" class="jp">' + h(plainEx(w[6])) + '</span></p>';
+  function hasContext(w) { return readingsOf(w).length > 1 && !!w[6]; }
+  function contextPrompt(w, label) {
+    if (!hasContext(w)) return '';
+    return '<p class="gtr muted">' + h(label) +
+      '<span lang="ja" class="jp">' + h(plainEx(w[6])) + '</span><br><small>' +
+      h(exTr(w)) + '</small></p>';
   }
   function exTr(w) { return App.isEn() ? w[8] : w[7]; }
   function rankName(s) { return s ? App.L(RANKS[s]) : T('Chưa tiếp kiến', 'Not met yet'); }
@@ -834,8 +836,8 @@
     if (item.type === 'read') {
       var ok = q.typed !== null && matches(q.typed, w);
       html = w[0] === w[1]
-        ? '<div class="card prompt"><div class="mid">' + h(questionMean(w)) + '</div><div class="muted">' + T('Gõ từ tiếng Nhật (romaji hoặc kana)', 'Type the Japanese word (romaji or kana)') + '</div>' + readingPrompt(w) + '</div>'
-        : '<div class="card prompt"><div class="mid">' + jp(w[0]) + '</div><div class="muted">' + h(questionMean(w)) + ' · ' + T('Gõ cách đọc (romaji hoặc kana)', 'Type the reading (romaji or kana)') + '</div>' + readingPrompt(w) + '</div>';
+        ? '<div class="card prompt"><div class="mid">' + h(questionMean(w)) + '</div><div class="muted">' + T('Gõ từ tiếng Nhật (romaji hoặc kana)', 'Type the Japanese word (romaji or kana)') + '</div>' + contextPrompt(w, T('Dùng trong câu: ', 'Used in this sentence: ')) + '</div>'
+        : '<div class="card prompt"><div class="mid">' + jp(w[0]) + '</div><div class="muted">' + h(questionMean(w)) + ' · ' + T('Gõ cách đọc (romaji hoặc kana)', 'Type the reading (romaji or kana)') + '</div>' + contextPrompt(w, T('Dùng trong câu: ', 'Used in this sentence: ')) + '</div>';
       if (!answered) {
         html += '<form class="vtype" onsubmit="return false"><input id="vInput" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ja" data-input="vType"' +
           (q.near ? ' placeholder="' + T('Gần đúng rồi, gõ lại nhé', 'Almost, try again') + '"' : '') + '>' +
@@ -848,7 +850,8 @@
       var prompt = item.type === 'listen'
         ? '<button class="icon-btn big-say" data-say="' + h(w[1].replace(/～/g, '')) + '">🔊</button>'
         : jp(w[0], 'mid');
-      html = '<div class="card prompt"><div>' + prompt + '</div><div class="muted">' + (item.type === 'listen' ? T('Nghe và chọn nghĩa', 'Listen and choose the meaning') : T('Chọn nghĩa đúng', 'Choose the meaning')) + '</div></div><div class="opts">';
+      html = '<div class="card prompt"><div>' + prompt + '</div><div class="muted">' + (item.type === 'listen' ? T('Nghe và chọn nghĩa', 'Listen and choose the meaning') : hasContext(w) ? T('Chọn nghĩa đúng trong câu', 'Choose the meaning in this sentence') : T('Chọn nghĩa đúng', 'Choose the meaning')) + '</div>' +
+        contextPrompt(w, T('Câu ngữ cảnh: ', 'Context sentence: ')) + '</div><div class="opts">';
       for (i = 0; i < item.opts.length; i++) {
         var cls = 'opt';
         if (answered && item.opts[i] === w) cls += ' right';
