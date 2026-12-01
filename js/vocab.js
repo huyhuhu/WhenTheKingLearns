@@ -344,6 +344,15 @@
     }
     return out;
   }
+  function readingsOf(w) {
+    var out = [], all = D().words, seen = {};
+    for (var i = 0; i < all.length; i++) {
+      if (all[i][0] !== w[0] || seen[all[i][1]]) continue;
+      seen[all[i][1]] = 1;
+      out.push(all[i][1]);
+    }
+    return out;
+  }
   // Chao hoi viet は doc "wa" (こんにちは): go "wa" cung tinh dung
   function matches(input, w) {
     var a = strictKey(input), b = strictKey(w[1]);
@@ -364,6 +373,14 @@
 
   // ---------- noi dung theo ngon ngu ----------
   function mean(w) { return App.isEn() ? w[5] : w[4]; }
+  function questionMean(w) {
+    return mean(w).replace(/\s*[\(（][^)）]*(?:cách đọc|reading)[^)）]*[\)）]/ig, '');
+  }
+  function readingPrompt(w) {
+    if (readingsOf(w).length < 2 || !w[6]) return '';
+    return '<p class="gtr muted">' + T('Đọc trong câu: ', 'Reading in this sentence: ') +
+      '<span lang="ja" class="jp">' + h(plainEx(w[6])) + '</span></p>';
+  }
   function exTr(w) { return App.isEn() ? w[8] : w[7]; }
   function rankName(s) { return s ? App.L(RANKS[s]) : T('Chưa tiếp kiến', 'Not met yet'); }
   function sess(n) { return T('Buổi ', 'Session ') + n; }
@@ -803,6 +820,7 @@
     for (var i = 0; i < all.length; i++) (all[i][3] === w[3] ? same : other).push(all[i]);
     var pool = shuffle(same).concat(shuffle(other));
     for (i = 0; i < pool.length && opts.length < 4; i++) {
+      if (pool[i][0] === w[0]) continue;
       if (used[mean(pool[i])]) continue;
       used[mean(pool[i])] = 1;
       opts.push(pool[i]);
@@ -816,8 +834,8 @@
     if (item.type === 'read') {
       var ok = q.typed !== null && matches(q.typed, w);
       html = w[0] === w[1]
-        ? '<div class="card prompt"><div class="mid">' + h(mean(w)) + '</div><div class="muted">' + T('Gõ từ tiếng Nhật (romaji hoặc kana)', 'Type the Japanese word (romaji or kana)') + '</div></div>'
-        : '<div class="card prompt"><div class="mid">' + jp(w[0]) + '</div><div class="muted">' + h(mean(w)) + ' · ' + T('Gõ cách đọc (romaji hoặc kana)', 'Type the reading (romaji or kana)') + '</div></div>';
+        ? '<div class="card prompt"><div class="mid">' + h(questionMean(w)) + '</div><div class="muted">' + T('Gõ từ tiếng Nhật (romaji hoặc kana)', 'Type the Japanese word (romaji or kana)') + '</div>' + readingPrompt(w) + '</div>'
+        : '<div class="card prompt"><div class="mid">' + jp(w[0]) + '</div><div class="muted">' + h(questionMean(w)) + ' · ' + T('Gõ cách đọc (romaji hoặc kana)', 'Type the reading (romaji or kana)') + '</div>' + readingPrompt(w) + '</div>';
       if (!answered) {
         html += '<form class="vtype" onsubmit="return false"><input id="vInput" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ja" data-input="vType"' +
           (q.near ? ' placeholder="' + T('Gần đúng rồi, gõ lại nhé', 'Almost, try again') + '"' : '') + '>' +
@@ -835,7 +853,7 @@
         var cls = 'opt';
         if (answered && item.opts[i] === w) cls += ' right';
         else if (answered && i === q.picked) cls += ' wrong';
-        html += '<button class="' + cls + '" data-act="vPick" data-i="' + i + '"' + (answered ? ' disabled' : '') + '>' + h(mean(item.opts[i])) + '</button>';
+        html += '<button class="' + cls + '" data-act="vPick" data-i="' + i + '"' + (answered ? ' disabled' : '') + '>' + h(questionMean(item.opts[i])) + '</button>';
       }
       html += '</div>';
       if (answered) html += '<p class="center">' + say(w[0], '', w[1].replace(/～/g, '')) + (w[0] !== w[1] ? ' (' + say(w[1].replace(/～/g, '')) + ')' : '') + ' · ' + h(mean(w)) + '</p>';
