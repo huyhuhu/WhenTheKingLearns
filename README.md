@@ -25,6 +25,12 @@ python tools/serve.py 8765
 
 Open <http://localhost:8765>. The server supports HTTP byte-range requests so podcast audio can seek during local testing.
 
+After changing the romaji input in `js/vocab.js`, check that every N5 reading can still be typed in common romaji styles:
+
+```bash
+node tools/test_romaji.js
+```
+
 ## Deployment
 
 GitHub Actions deploys the site to GitHub Pages when changes are pushed to `main`. No separate frontend build is required.

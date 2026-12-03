@@ -322,7 +322,8 @@
         if (!nx2 && !final) { out += s.substr(i); break; }
         out += 'ん'; i += /[aiueoy]/.test(nx2) ? 1 : 2; continue;
       }
-      if (c === 't' && (nx === 'c' || nx === 's') && nx2 === 'h') { out += 'っ'; i++; continue; }
+      // Go "t" thay cho っ (gatkou, kitsaten); "tsu" van la つ
+      if (c === 't' && (/[bcdfgjkmpqrvwxz]/.test(nx) || (nx === 's' && nx2 && nx2 !== 'u'))) { out += 'っ'; i++; continue; }
       for (var len = 4; len >= 1 && !hit; len--) if (ROMA.hasOwnProperty(s.substr(i, len))) hit = s.substr(i, len);
       if (hit) { out += ROMA[hit]; i += hit.length; continue; }
       if (c === 'n' && nx && !/[aiueoyn']/.test(nx)) { out += 'ん'; i++; continue; }
@@ -353,10 +354,16 @@
     }
     return out;
   }
+  // "n" truoc nguyen am/y khong phan biet duoc ん hay な行 (kinyoubi, kinnyoubi = きんようび)
+  var NROW = { 'あ': 'な', 'い': 'に', 'う': 'ぬ', 'え': 'ね', 'お': 'の', 'や': 'にゃ', 'ゆ': 'にゅ', 'よ': 'にょ' };
+  function soundKey(s) {
+    return s.replace(/ん([あいうえおやゆよ])/g, function (m, c) { return NROW[c]; })
+      .replace(/んに([ゃゅょ])/g, 'に$1').replace(/ぢ/g, 'じ').replace(/づ/g, 'ず');
+  }
   // Chao hoi viet は doc "wa" (こんにちは): go "wa" cung tinh dung
   function matches(input, w) {
     var a = strictKey(input), b = strictKey(w[1]);
-    return a === b || (w[3] === 'exp' && a === b.replace(/は$/, 'わ'));
+    return a === b || soundKey(a) === soundKey(b) || (w[3] === 'exp' && a === b.replace(/は$/, 'わ'));
   }
   // Bo っ va nguyen am keo dai de nhan ra loi "gan dung" (thieu truong am, thieu っ)
   function looseKey(s) {
