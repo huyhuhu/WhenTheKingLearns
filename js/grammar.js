@@ -1130,8 +1130,6 @@
     afterRender: function (mine) {
       if (!mine) return;
       if (window.VocabMap) window.VocabMap.bind('grammar');
-      var el = document.getElementById('gInput');
-      if (el) el.focus();
     },
     home: function () {
       var due = D() ? dueList().length : 0;

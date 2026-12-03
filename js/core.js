@@ -471,6 +471,27 @@
       '<button class="icon-btn' + (settingsOpen ? ' on' : '') + '" data-act="openSettings" title="' + T('Cài đặt', 'Settings') + '">' + icon('gear') + '</button></span></div>';
     navEl.innerHTML = tabs;
   }
+  // a-z chon dap an, Space phat am, Enter sang cau tiep, Esc la "Khong nho"
+  function quizKeys(e) {
+    var t = e.target, tag = t && t.tagName, k = (e.key || '').toLowerCase();
+    if (settingsOpen || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
+    if (k === 'escape' || e.keyCode === 27) {
+      var skip = appEl.querySelector('.quiz [data-act$="GiveUp"]');
+      if (skip) { e.preventDefault(); skip.click(); }
+      return;
+    }
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (k === 'enter' || e.keyCode === 13) {
+      var next = tag === 'BUTTON' || tag === 'A' ? null : appEl.querySelector('.quiz button[data-act$="Next"]');
+      if (next) { e.preventDefault(); next.click(); }
+    } else if (k.length === 1 && k >= 'a' && k <= 'z') {
+      var opt = appEl.querySelectorAll('.quiz .opts .opt')[k.charCodeAt(0) - 97];
+      if (opt && !opt.disabled) { e.preventDefault(); opt.click(); }
+    } else if (k === ' ' || e.keyCode === 32) {
+      var play = appEl.querySelector('.quiz .big-say') || appEl.querySelector('.quiz .prompt [data-say], .quiz .prompt .gsay');
+      if (play) { e.preventDefault(); play.click(); }
+    }
+  }
   function render() {
     var parts = parseRoute(), key = parts.join('/');
     if (key === 'settings') { settingsOpen = true; location.hash = '#/'; return; }
@@ -504,6 +525,8 @@
       appEl.classList.add('page-in');
     }
     for (var j = 0; j < sections.length; j++) if (sections[j].afterRender) sections[j].afterRender(sections[j] === sec && view.after);
+    var field = appEl.querySelector('form.vtype input');
+    if (field && document.activeElement !== field) field.focus();
     renderModal();
   }
 
@@ -662,6 +685,7 @@
       document.addEventListener('keydown', function (e) {
         if (settingsOpen && (e.key === 'Escape' || e.keyCode === 27)) actions.closeSettings();
       });
+      document.addEventListener('keydown', quizKeys);
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) { if (syncDirty) doSync(); }
         else if (Date.now() - lastSyncAt > SYNC_EVERY) doSync();

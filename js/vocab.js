@@ -1120,8 +1120,6 @@
     afterRender: function (mine) {
       if (!mine) return;
       if (window.VocabMap) window.VocabMap.bind('vocab');
-      var el = document.getElementById('vInput');
-      if (el) el.focus();
     },
     home: function () {
       var left = D() ? besieged() : [];
