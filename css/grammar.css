@@ -151,7 +151,6 @@
 .gex p { margin: 2px 0 0; font-size: 14px; }
 .gsent { font-size: 20px; line-height: 2.1; }
 .gsent rt { font-size: 0.5em; color: var(--muted); }
-.gsent.nofuri rt { visibility: hidden; }
 .glist { margin: 6px 0 0; padding-left: 22px; }
 .glist li { margin: 6px 0; }
 .gsuggest { border-left: 4px solid #e6c35c; }
@@ -165,8 +164,8 @@
 /* cau hoi */
 .gqhead { display: flex; justify-content: space-between; align-items: center; }
 .gqhead .eyebrow { margin: 0; }
-.gfuri { min-width: 40px; }
-.gfuri.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.gexhead { display: flex; justify-content: space-between; align-items: center; }
+.gamehead { display: flex; justify-content: center; align-items: center; gap: 10px; }
 .gask { margin: 10px 0 0; }
 .gprompt .gtr { margin: 6px 0 0; font-size: 14px; }
 .gblank { display: inline-block; min-width: 3em; padding: 0 6px; margin: 0 2px; border-bottom: 2px solid var(--accent); color: var(--accent); line-height: 1.6; }

@@ -585,6 +585,8 @@ body.pod-full { overflow: hidden; }
 .vtag { padding: 3px 10px; border-radius: 14px; background: var(--raised); font-size: 13px; }
 .vex-box { display: flex; align-items: flex-start; padding: 12px; border-radius: 10px; background: var(--raised); }
 .vex-box .vex { flex-shrink: 0; margin-right: 10px; }
+.vex-body { flex: 1; min-width: 0; }
+.vex-box .furi-btn { flex-shrink: 0; margin-left: 10px; }
 .vexj { font-size: 20px; line-height: 2; }
 .vexj ruby rt { font-size: 11px; color: var(--muted); }
 .vexj ruby.tw { color: var(--accent); font-weight: 700; }
@@ -776,3 +778,7 @@ body.pod-full { overflow: hidden; }
 .vcard.sel { border-color: var(--accent); background: var(--accent-soft); }
 .vcard.bad { border-color: var(--bad); background: var(--bad-soft); }
 .vcard.done { opacity: 0.25; cursor: default; border-style: dashed; }
+
+.furi-btn { min-width: 40px; }
+.furi-btn.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.nofuri rt { visibility: hidden; }

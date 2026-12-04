@@ -769,7 +769,7 @@
       '<div class="vmean">' + (w[2] && !App.isEn() ? '<b class="vhv">' + h(w[2]) + '</b>' : '') + '<span>' + h(mean(w)) + '</span>' +
       '<small class="muted">' + h(App.L(POS[w[3]] || [w[3], w[3]])) + '</small></div>' +
       '<div class="vtags">' + tagChips(w) + '</div>' +
-      '<div class="vex-box">' + exButton(w) + '<div><p lang="ja" class="jp vexj">' + ruby(w[6], w) + '</p><p class="muted">' + h(exTr(w)) + '</p></div></div>' +
+      '<div class="vex-box' + App.furiCls() + '">' + exButton(w) + '<div class="vex-body"><p lang="ja" class="jp vexj">' + ruby(w[6], w) + '</p><p class="muted">' + h(exTr(w)) + '</p></div>' + App.furiBtn() + '</div>' +
       (tip && !App.isEn() ? '<div class="vtip"><b>Mẹo của Thái phó</b><p>' + h(tip) + '</p></div>' : '') + '</div>';
   }
 

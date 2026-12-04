@@ -7,7 +7,6 @@
   var HOUR = 3600000, DAY = 24 * HOUR;
   var INTERVAL = [0, DAY, 3 * DAY, 7 * DAY, 14 * DAY, 30 * DAY];
   var TOP = 6, DONE_LV = 5, ROUND = 10, GOOD_RATE = 0.8, PASS = 0.8, MAX_DAILY = 2;
-  var FURI_KEY = 'wtkl.gfuri';
   var LEVELS = [null, ['Móng', 'Foundation'], ['Khung', 'Frame'], ['Tường', 'Walls'], ['Mái', 'Roof'], ['Hoàn thiện', 'Finished'], ['Danh thắng', 'Landmark']];
   // [chu Han, ten VI, ten EN, loi Thai pho VI, EN, kieu cong trinh cho tung mau]
   var COMPLEX = [
@@ -36,8 +35,7 @@
   ];
   var BRICK_MS = 90000;
 
-  var learn = null, review = null, game = null, curMode = '', mapSel = 0, furi = true, lastAnim = null;
-  try { furi = localStorage.getItem(FURI_KEY) !== '0'; } catch (e) { /* che do an danh */ }
+  var learn = null, review = null, game = null, curMode = '', mapSel = 0, lastAnim = null;
 
   // ---------- du lieu ----------
   function D() { return DATA.n5; }
@@ -187,7 +185,7 @@
       if (m === 'c' && opts.conj !== undefined) { if (!done.c) s += opts.conj; done.c = 1; continue; }
       s += u[i].r ? '<ruby>' + h(u[i].b) + '<rt>' + h(u[i].r) + '</rt></ruby>' : h(u[i].b);
     }
-    return '<span lang="ja" class="jp gsent' + (furi ? '' : ' nofuri') + '">' + s + '</span>';
+    return '<span lang="ja" class="jp gsent">' + s + '</span>';
   }
   function markedRaw(raw, open, close) { var a = raw.indexOf(open), b = raw.indexOf(close); return a >= 0 ? raw.slice(a + 1, b) : ''; }
   function tilesSpan(s) {
@@ -344,7 +342,7 @@
 
   function qHead(q) {
     return '<div class="gqhead"><p class="eyebrow">' + T('Câu ', 'Question ') + (q.i + 1) + '/' + q.qs.length + '</p>' +
-      '<button class="btn small gfuri' + (furi ? ' on' : '') + '" data-act="gFuri" title="' + T('Bật/tắt furigana', 'Toggle furigana') + '">' + jp('ふ') + '</button></div>' + bar(q.i, q.qs.length);
+      App.furiBtn() + '</div>' + bar(q.i, q.qs.length);
   }
   function viewItem(q) {
     var it = q.qs[q.i], s = S(it.sid), answered = it.done, html = '', i, p = P(it.pid);
@@ -367,14 +365,14 @@
         if (it.slots.indexOf(k) >= 0) continue;
         bag += '<button class="gtile" data-act="gTile" data-k="' + k + '"' + (answered ? ' disabled' : '') + '><span lang="ja" class="jp">' + ruby(s[4][0][k]) + '</span></button>';
       }
-      body = '<div class="card prompt gprompt"><span lang="ja" class="jp gsent' + (furi ? '' : ' nofuri') + '">' + rubyHtml(slice(sp.u, 0, sp.at)) + '<span class="gslots">' + slots + '</span>' +
+      body = '<div class="card prompt gprompt"><span lang="ja" class="jp gsent">' + rubyHtml(slice(sp.u, 0, sp.at)) + '<span class="gslots">' + slots + '</span>' +
         rubyHtml(slice(sp.u, sp.end, 1e9)) + '</span>' + hint + '</div>' + (bag ? '<div class="gbag">' + bag + '</div>' : '') +
         (!answered && it.slots.length === 4 ? '<div class="row"><button class="btn primary" data-act="gCheck">' + T('Kiểm tra', 'Check') + '</button></div>' : '');
     } else if (it.type === 'star') {
       var sp2 = tilesSpan(s), blanks = '';
       ask = T('Mảnh nào đứng ở vị trí ★?', 'Which piece goes in the ★ slot?');
       for (i = 0; i < 4; i++) blanks += '<span class="gslot' + (i === s[4][1] - 1 ? ' star' : '') + '">' + (answered ? ruby(s[4][0][i]) : i === s[4][1] - 1 ? '★' : '') + '</span>';
-      body = '<div class="card prompt gprompt"><span lang="ja" class="jp gsent' + (furi ? '' : ' nofuri') + '">' + rubyHtml(slice(sp2.u, 0, sp2.at)) + '<span class="gslots">' + blanks + '</span>' +
+      body = '<div class="card prompt gprompt"><span lang="ja" class="jp gsent">' + rubyHtml(slice(sp2.u, 0, sp2.at)) + '<span class="gslots">' + blanks + '</span>' +
         rubyHtml(slice(sp2.u, sp2.end, 1e9)) + '</span>' + hint + '</div><div class="opts">';
       for (i = 0; i < it.opts.length; i++) body += optBtn(i, '<span lang="ja" class="jp">' + ruby(s[4][0][it.opts[i]]) + '</span>', it, q);
       body += '</div>';
@@ -406,7 +404,7 @@
         (good ? '' : '<p class="gwhy">' + formula(p.f) + ' <span>' + h(pname(it.pid)) + '</span></p>') + '</div>' +
         '<div class="row"><button class="btn primary" id="gNext" data-act="gNext">' + (q.i === q.qs.length - 1 ? T('Xong', 'Finish') : T('Câu tiếp', 'Next')) + '</button></div>';
     }
-    return '<div class="quiz gquiz">' + html + '</div>';
+    return '<div class="quiz gquiz' + App.furiCls() + '">' + html + '</div>';
   }
   function optBtn(i, label, it, q) {
     var cls = 'opt';
@@ -442,12 +440,12 @@
       var s = S(p.ex[i]);
       ex += '<div class="gex">' + sayBtn(p.ex[i]) + '<div>' + sentHtml(s[0]) + '<p class="muted">' + h(tr(s)) + '</p></div></div>';
     }
-    return '<div class="card gpcard"><p class="gp-form">' + formula(p.f) + '</p><h2>' + h(pname(pid)) + '</h2>' +
+    return '<div class="card gpcard' + App.furiCls() + '"><p class="gp-form">' + formula(p.f) + '</p><h2>' + h(pname(pid)) + '</h2>' +
       '<p>' + h(App.L(p.x)) + '</p>' +
       (p.no ? '<div class="gnote"><b>' + T('Lưu ý', 'Watch out') + '</b><p>' + h(App.L(p.no)) + '</p></div>' : '') +
       (p.cp ? '<div class="gnote cmp"><b>' + T('So sánh', 'Compare') + '</b><p>' + h(App.L(p.cp)) + '</p></div>' : '') +
       (p.tip && !App.isEn() ? '<div class="vtip"><b>Mẹo của Thái phó</b><p>' + h(p.tip) + '</p></div>' : '') +
-      (withEx ? '<h3>' + T('VÍ DỤ', 'EXAMPLES') + '</h3>' + ex : '') +
+      (withEx ? '<div class="gexhead"><h3>' + T('VÍ DỤ', 'EXAMPLES') + '</h3>' + App.furiBtn() + '</div>' + ex : '') +
       (p.pod ? '<p class="gpod"><button class="btn small" data-act="gPod" data-p="' + pid + '">🎧 ' + T('Nghe trong podcast', 'Hear it in the podcast') + '</button> <small class="muted" lang="ja">' + h(p.pod[2]) + '</small></p>' : '') + '</div>';
   }
   function viewLearn(n) {
@@ -837,7 +835,7 @@
     return '<div class="gbrickbar"><b id="gClock">' + Math.ceil((g.end - Date.now()) / 1000) + 's</b><span>' + g.rows + T(' hàng', ' rows') + '</span></div>' +
       '<div class="gwall small">' + wall + '</div>' +
       (g.last ? '<p class="center vres bad">✗ ' + sentHtml(S(g.last)[0]) + '</p>' : '') +
-      '<div class="card prompt gprompt"><span lang="ja" class="jp gsent' + (furi ? '' : ' nofuri') + '">' + rubyHtml(slice(sp.u, 0, sp.at)) + '<span class="gslots">' + slots + '</span>' + rubyHtml(slice(sp.u, sp.end, 1e9)) + '</span>' +
+      '<div class="card prompt gprompt"><span lang="ja" class="jp gsent">' + rubyHtml(slice(sp.u, 0, sp.at)) + '<span class="gslots">' + slots + '</span>' + rubyHtml(slice(sp.u, sp.end, 1e9)) + '</span>' +
       '<p class="muted gtr">' + h(tr(s)) + '</p></div><div class="gbag">' + bag + '</div>';
   }
   function viewInspect() {
@@ -856,19 +854,20 @@
     }
     var html = '<p class="eyebrow center">' + T('Câu ', 'Sentence ') + (g.i + 1) + '/' + g.items.length + '</p>' + bar(g.i, g.items.length) +
       '<p class="center muted gask">' + T('Chạm vào đoạn sai ngữ pháp', 'Tap the part with the grammar mistake') + '</p>' +
-      '<div class="card prompt gprompt"><span lang="ja" class="jp gsent' + (furi ? '' : ' nofuri') + '">' + rubyHtml(slice(sp.u, 0, sp.at)) + segs + rubyHtml(slice(sp.u, sp.end, 1e9)) + '</span>' +
+      '<div class="card prompt gprompt"><span lang="ja" class="jp gsent">' + rubyHtml(slice(sp.u, 0, sp.at)) + segs + rubyHtml(slice(sp.u, sp.end, 1e9)) + '</span>' +
       '<p class="muted gtr">' + h(tr(s)) + '</p></div>';
     if (answered) {
       html += '<div class="card gafter ' + (it.pick === err[0] - 1 ? 'good' : 'bad') + '"><div class="gafter-s">' + sayBtn(it.sid) + sentHtml(s[0]) + '</div><p>' + h(App.isEn() ? err[3] : err[2]) + '</p></div>' +
         '<div class="row"><button class="btn primary" id="gNext" data-act="gSegNext">' + (g.i === g.items.length - 1 ? T('Xong', 'Finish') : T('Câu tiếp', 'Next')) + '</button></div>';
     }
-    return '<div class="quiz gquiz">' + html + '</div>';
+    return '<div class="quiz gquiz' + App.furiCls() + '">' + html + '</div>';
   }
   function viewGame(id) {
-    var g = gameDef(id), lock = gameLock(id), head = '<div class="hero slim"><p class="eyebrow">' + jp(g[1]) + ' ' + h(App.L(g[2])) + '</p></div>';
-    if (lock) return head + '<div class="card narrow center"><p>🔒 ' + h(lock) + '</p></div>';
+    var g = gameDef(id), lock = gameLock(id), title = '<p class="eyebrow">' + jp(g[1]) + ' ' + h(App.L(g[2])) + '</p>';
+    if (lock) return '<div class="hero slim">' + title + '</div><div class="card narrow center"><p>🔒 ' + h(lock) + '</p></div>';
+    var head = '<div class="hero slim gamehead">' + title + App.furiBtn() + '</div>';
     if (!game || game.id !== id) startGame(id);
-    return head + (id === 'bricks' ? viewBricks() : viewInspect());
+    return head + '<div class="' + App.furiCls() + '">' + (id === 'bricks' ? viewBricks() : viewInspect()) + '</div>';
   }
 
   // ---------- dieu huong ----------
@@ -1039,11 +1038,6 @@
     q.i++; q.picked = -1; q.near = false;
     if (q.i >= q.qs.length) finishQuiz(q);
     App.render(); window.scrollTo(0, 0);
-  };
-  A.gFuri = function () {
-    furi = !furi;
-    try { localStorage.setItem(FURI_KEY, furi ? '1' : '0'); } catch (e) { /* che do an danh */ }
-    App.render();
   };
   A.gSay = function (el) {
     var sid = parseInt(el.getAttribute('data-s'), 10);

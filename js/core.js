@@ -3,6 +3,7 @@
   'use strict';
 
   var STORE_KEY = 'wtkl.progress.v1';
+  var FURI_KEY = 'wtkl.gfuri';
   var SYNC_KEY = 'wtkl.sync.v2';
   var THEME_KEY = 'wtkl.theme';
   var LAST_KEY = 'wtkl.last';
@@ -57,6 +58,12 @@
   }
   function say(label, cls, speak) {
     return '<span lang="ja" class="jp say ' + (cls || '') + '" data-say="' + h(speak || label) + '">' + h(label) + '</span>';
+  }
+  var furi = true;
+  try { furi = localStorage.getItem(FURI_KEY) !== '0'; } catch (e) { /* che do an danh */ }
+  function furiCls() { return furi ? '' : ' nofuri'; }
+  function furiBtn() {
+    return '<button class="btn small furi-btn' + (furi ? ' on' : '') + '" data-act="furiToggle" title="' + T('Bật/tắt furigana', 'Toggle furigana') + '">' + jp('ふ') + '</button>';
   }
   function shuffle(a) {
     a = a.slice();
@@ -632,6 +639,11 @@
       reader.readAsText(file);
     } else apply(document.getElementById('importBox').value);
   };
+  actions.furiToggle = function () {
+    furi = !furi;
+    try { localStorage.setItem(FURI_KEY, furi ? '1' : '0'); } catch (e) { /* che do an danh */ }
+    render();
+  };
   actions.reset = function () {
     if (!confirm(T('Xoá toàn bộ tiến độ trên thiết bị này? Bản đã đồng bộ lên mạng (nếu có) không bị xoá.', 'Erase all progress on this device? The synced copy online, if any, is not erased.'))) return;
     progress = { known: {}, quiz: {} };
@@ -669,7 +681,7 @@
       return false;
     },
     icon: icon,
-    h: h, jp: jp, say: say, shuffle: shuffle, bar: bar,
+    h: h, jp: jp, say: say, shuffle: shuffle, bar: bar, furiCls: furiCls, furiBtn: furiBtn,
     actions: actions,
     render: render,
     notFound: notFound,
