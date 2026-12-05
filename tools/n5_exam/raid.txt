@@ -1,0 +1,30 @@
+# Kho Đột kích: luyện theo dạng. Định dạng như 01.txt nhưng mở đầu bằng "@raid",
+# không có fort/gen/taunt, mỗi dạng bao nhiêu câu cũng được (dạng nào thiếu thì bỏ qua).
+# Đột kích còn dùng thêm câu của các thành đã hạ.
+
+@raid
+
+@m kanji
+q: きょうは <{天気|てんき}>が いいです。 | o: てんぎ / *てんき / でんき / てっき | t: Hôm nay trời đẹp. | te: The weather is nice today. | x: 天気 đọc てんき. でんき là 電気 (điện). | xe: 天気 is てんき. でんき is 電気 (electricity). | w: 天気
+q: <{来月|らいげつ}>、くにへ かえります。 | o: *らいげつ / らいがつ / きげつ / らいつき | t: Tháng sau tôi về nước. | te: I'm going home next month. | x: 来月 đọc らいげつ; 月 trong từ chỉ tháng này đọc げつ. | xe: 来月 is らいげつ; here 月 is read げつ. | w: 来月
+q: この みちを <{左|ひだり}>へ まがって ください。 | o: みぎ / ひがし / *ひだり / ひたり | t: Hãy rẽ trái ở con đường này. | te: Please turn left on this road. | x: 左 = ひだり (trái). みぎ là 右. | xe: 左 is ひだり (left). みぎ is 右. | w: 左
+q: <{午前|ごぜん}> {九時|くじ}に あいましょう。 | o: ごご / ごまえ / ござん / *ごぜん | t: Hẹn gặp lúc 9 giờ sáng. | te: Let's meet at 9 a.m. | x: 午前 = ごぜん (buổi sáng). ごご là 午後. | xe: 午前 is ごぜん (a.m.). ごご is 午後. | w: 午前
+
+@m bunpou
+q: わたしは バス() がっこうへ いきます。 | o: を / *で / に / が | t: Tôi đi học bằng xe buýt. | te: I go to school by bus. | x: Phương tiện đi lại dùng で. | xe: Means of transport take で. | g: 4-5
+q: つくえの うえ() ほんが あります。 | o: *に / で / を / へ | t: Trên bàn có quyển sách. | te: There is a book on the desk. | x: Nơi tồn tại của vật: N に あります. | xe: Where something exists: N に あります. | g: 7-2
+q: きのうは さむ() です。 | o: いでした / *かった / くない / かったでした | t: Hôm qua trời lạnh. | te: It was cold yesterday. | x: Quá khứ của い-adj: bỏ い thêm かったです. | xe: Past of an い-adjective: drop い, add かったです. | g: 6-4
+
+@m sokuji
+@l
+line: f | ja: {何時|なんじ}に おきますか。 | v: Mấy giờ bạn dậy? | e: What time do you get up?
+opt: *{六時|ろくじ}に おきます。 | v: Tôi dậy lúc 6 giờ. | e: At six.
+opt: {六時間|ろくじかん} ねます。 | v: Tôi ngủ 6 tiếng. | e: I sleep six hours.
+opt: あさ ごはんを {食|た}べます。 | v: Tôi ăn sáng. | e: I eat breakfast.
+x: {何時|なんじ} hỏi giờ. {六時間|ろくじかん} trả lời độ dài thời gian (bao lâu). | xe: 何時 asks the time. {六時間|ろくじかん} answers how long.
+@l
+line: m | ja: すみません、トイレは どこですか。 | v: Xin lỗi, nhà vệ sinh ở đâu? | e: Excuse me, where is the toilet?
+opt: トイレじゃ ありません。 | v: Không phải nhà vệ sinh. | e: It isn't the toilet.
+opt: はい、そうです。 | v: Vâng, đúng vậy. | e: Yes, that's right.
+opt: *あそこです。 | v: Ở đằng kia. | e: Over there.
+x: どこ hỏi nơi chốn: trả lời bằng ここ/そこ/あそこ. | xe: どこ asks where: answer with ここ/そこ/あそこ.

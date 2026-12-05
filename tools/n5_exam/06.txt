@@ -1,0 +1,278 @@
+# Đề 6: kinh thành của Thương Dữ quốc, trận chiến cuối cùng.
+
+@exam
+fort: Thương Dữ vương thành | Azure Isles Royal Castle
+gen: Quốc vương Thương Dữ | The Azure King
+taunt: Biển xanh là tường thành, trời cao là mái cung của ta. Ngươi dám đến trước ngai vàng chăng? | The sea is my wall and the sky my roof. Dare you stand before my throne?
+
+@m kanji
+q: <{今年|ことし}>の なつは とても あつかったです。 | o: こんねん / *ことし / きょうねん / こんとし | t: Mùa hè năm nay rất nóng. | te: This summer was very hot. | x: 今年 là từ đặc biệt đọc ことし, không đọc theo âm Hán. | xe: 今年 is a special word read ことし, not by its on-yomi. | w: 今年
+q: ここに <{少|すこ}し> {水|みず}を いれて ください。 | o: しょうし / すくし / すごし / *すこし | t: Hãy cho thêm một chút nước vào đây. | te: Please put in a little water. | x: 少し đọc すこし; 少ない mới là すくない. | xe: 少し is すこし; 少ない is the one read すくない. | w: 少し
+q: あの <{白|しろ}い> くつは {安|やす}いです。 | o: *しろい / しらい / はくい / しろし | t: Đôi giày trắng kia rẻ. | te: Those white shoes are cheap. | x: 白い đọc しろい; はく là âm Hán, không dùng khi có い. | xe: 白い is しろい; はく is the on-yomi and is not used with い. | w: 白い
+q: <{長|なが}い> {川|かわ}が あります。 | o: ちょうい / なかい / *ながい / おさい | t: Có một con sông dài. | te: There is a long river. | x: 長い đọc ながい, chú ý が có dấu đục. | xe: 長い is ながい; note the voiced が. | w: 長い
+q: いもうとは <{毎週|まいしゅう}> スイミングを して います。 | o: まいじゅう / まいしゅ / めいしゅう / *まいしゅう | t: Em gái tôi tập bơi mỗi tuần. | te: My little sister goes swimming every week. | x: 毎 đọc まい, 週 đọc しゅう (trường âm). | xe: 毎 is まい and 週 is しゅう, with a long vowel. | w: 毎週
+q: {友|とも}だちは <{大学|だいがく}>で えいごを べんきょうして います。 | o: たいがく / *だいがく / だいかく / だいごく | t: Bạn tôi học tiếng Anh ở đại học. | te: My friend is studying English at university. | x: 大学 đọc だいがく; 大 là だい, 学 là がく. | xe: 大学 is だいがく; 大 is だい and 学 is がく. | w: 大学
+q: {母|はは}から <{電話|でんわ}>が ありました。 | o: *でんわ / でんは / てんわ / でんば | t: Mẹ tôi đã gọi điện cho tôi. | te: My mother called me. | x: 電話 đọc でんわ; 話 là わ (không phải は). | xe: 電話 is でんわ; 話 is わ, not は. | w: 電話
+
+@m hyoki
+q: にわに <はな>が さいて います。 | o: {水|みず} / {木|き} / *{花|はな} / {火|ひ} | t: Trong vườn có hoa đang nở. | te: Flowers are blooming in the garden. | x: はな (hoa) = 花. 水, 木, 火 là nước, cây, lửa. | xe: はな (flower) is 花. 水, 木, 火 are water, tree, fire. | w: 花
+q: <おんな>の こが ほんを よんで います。 | o: *{女|おんな} / {男|おとこ} / {母|はは} / {安|やす} | t: Cô bé đang đọc sách. | te: A girl is reading a book. | x: おんな = 女. 安 có 女 bên trong nhưng đọc やす. | xe: おんな is 女. 安 contains 女 but is read やす.
+q: <なまえ>を おしえて ください。 | o: {名先|なさき} / {白前|しろまえ} / {古前|ふるまえ} / *{名前|なまえ} | t: Hãy cho tôi biết tên bạn. | te: Please tell me your name. | x: なまえ = 名前: 名 (tên) + 前 (trước). | xe: なまえ is 名前: 名 (name) + 前 (front). | w: 名前
+q: この うちは <ふるい>です。 | o: {白|しろ}い / *{古|ふる}い / {長|なが}い / {安|やす}い | t: Ngôi nhà này cũ. | te: This house is old. | x: ふるい = 古い. 古 hay bị nhầm với 右 và 白. | xe: ふるい is 古い. 古 is easily confused with 右 and 白. | w: 古い
+q: あの <ひと>は にほんごの せんせいです。 | o: {八|はち} / {入|いり} / *{人|ひと} / {大|だい} | t: Người kia là giáo viên tiếng Nhật. | te: That person is a Japanese teacher. | x: ひと = 人. 入 và 八 trông giống 人 nhưng đọc khác. | xe: ひと is 人. 入 and 八 look similar but are read differently. | w: 人
+
+@m bunmyaku
+q: あした、ともだちに でんわを ()。 | o: とります / あけます / もちます / *かけます | t: Ngày mai tôi sẽ gọi điện cho bạn. | te: Tomorrow I will call my friend. | x: Gọi điện là でんわを かける. とる là nhấc máy, đi với に thì sai. | xe: To make a phone call is でんわを かける. とる means to pick up, and does not fit with に. | w: かける
+q: へやが あついですから、エアコンを ()。 | o: *つけます / あけます / しめます / とります | t: Phòng nóng nên tôi bật máy lạnh. | te: The room is hot, so I turn on the air conditioner. | x: Máy móc, đèn đi với つける. あける/しめる dùng cho cửa. | xe: Machines and lights go with つける. あける/しめる are for doors and windows.
+q: わたしの へやには テレビが () あります。 | o: ひとり / いっぴき / *ひとつ / いちまい | t: Phòng tôi có một cái ti vi. | te: There is one TV in my room. | x: Đồ vật đếm bằng ひとつ. ひとり là người, いっぴき là thú nhỏ, いちまい là vật mỏng. | xe: Objects are counted with ひとつ. ひとり is for people, いっぴき for small animals, いちまい for flat things.
+q: にもつが とても ()ですから、タクシーで いきます。 | o: かるい / *おもい / ほそい / ひろい | t: Hành lý rất nặng nên tôi đi taxi. | te: The luggage is very heavy, so I go by taxi. | x: Hành lý nặng thì đi taxi: おもい. かるい là nhẹ, nghĩa ngược lại. | xe: Heavy luggage calls for a taxi: おもい. かるい means light, the opposite. | w: 重い
+q: てがみに () を はって、ポストに いれます。 | o: *きって / ぼうし / かぎ / くつした | t: Tôi dán tem lên thư rồi bỏ vào hòm thư. | te: I put a stamp on the letter and drop it in the mailbox. | x: Dán lên thư là きって (tem). | xe: What you stick on a letter is a きって (stamp). | w: 切手
+q: かぜを ひきましたから、くすりを ()。 | o: すいました / あびました / しました / *のみました | t: Tôi bị cảm nên đã uống thuốc. | te: I caught a cold, so I took medicine. | x: Uống thuốc là くすりを のむ. すう dùng cho thuốc lá, あびる đi với シャワー. | xe: Taking medicine is くすりを のむ. すう is for cigarettes and あびる goes with シャワー. | w: 薬 / 飲む
+
+@m iikae
+q: <おととい>、えいがを {見|み}ました。 | o: {一週間|いっしゅうかん} まえ / *{二日|ふつか} まえ / あさって / あした | t: Hôm kia tôi đã xem phim. | te: I watched a movie the day before yesterday. | x: おととい = hai ngày trước (ふつか まえ). あさって là ngày kia, nghĩa tương lai. | xe: おととい is two days ago (ふつか まえ). あさって is the day after tomorrow, a future time.
+q: この ほんは <やさしいです>。 | o: たかいです / むずかしいです / *むずかしく ありません / ながいです | t: Cuốn sách này dễ. | te: This book is easy. | x: Sách dễ = không khó (むずかしく ありません). むずかしい là khó, nghĩa ngược lại. | xe: An easy book is not difficult (むずかしく ありません). むずかしい means difficult, the opposite.
+q: <こうえんに だれも いません>。 | o: *こうえんに {人|ひと}が いません / こうえんに {人|ひと}が たくさん います / こうえんに {人|ひと}が ひとり います / こうえんに {子|こ}どもが います | t: Trong công viên không có ai. | te: There is nobody in the park. | x: だれも + phủ định = không có ai, tức là ひとが いません. | xe: だれも with a negative means nobody, i.e. ひとが いません.
+
+@m bunpou
+q: 「きのう どこへ いきましたか。」「どこ() いきませんでした。」 | o: を / が / *も / に | t: "Hôm qua bạn đã đi đâu?" "Tôi không đi đâu cả." | te: "Where did you go yesterday?" "I didn't go anywhere." | x: Phủ định hoàn toàn: どこも 〜ません. | xe: Total negation: どこも 〜ません. | g: 5-5
+q: ここで たばこを () ください。 | o: *すわないで / すわなくて / すいないで / すわなくで | t: Xin đừng hút thuốc ở đây. | te: Please don't smoke here. | x: Xin đừng làm: Vない + で ください. すう → すわない. | xe: Asking someone not to: V-ない + で ください. すう → すわない. | g: 13-2
+q: あしたは やすみですから、はやく () も いいです。 | o: おきる / おきて / おきない / *おきなくて | t: Mai là ngày nghỉ nên không cần dậy sớm cũng được. | te: Tomorrow is a day off, so you don't have to get up early. | x: Không cần làm cũng được: Vなくて も いいです. | xe: Don't have to: V-なくて も いいです. | g: 13-4
+q: あしたは テストですから、きょうの よる べんきょうしなければ ()。 | o: いけます / *なりません / ありません / できません | t: Mai có bài kiểm tra nên tối nay tôi phải học. | te: There is a test tomorrow, so I must study tonight. | x: Phải làm: Vなければ なりません. Không có dạng なければ いけます. | xe: Must do: V-なければ なりません. なければ いけます is not a pattern. | g: 13-3
+q: わたしの しゅみは えいがを {見|み}る () です。 | o: の / もの / *こと / ところ | t: Sở thích của tôi là xem phim. | te: My hobby is watching movies. | x: Sở thích: N は V (từ điển) こと です. | xe: Hobby: N は V (dictionary form) こと です. | g: 14-3
+q: ねる ()に、おふろに はいります。 | o: *まえ / あと / うしろ / から | t: Trước khi đi ngủ, tôi tắm bồn. | te: I take a bath before going to bed. | x: Trước khi làm gì: V (từ điển) まえに. | xe: Before doing something: V (dictionary form) まえに. | g: 14-4
+q: ごはんを () あとで、すこし さんぽしましょう。 | o: たべる / たべて / たべない / *たべた | t: Sau khi ăn cơm, ta đi dạo một chút nhé. | te: After we eat, let's take a short walk. | x: Sau khi làm: Vた あとで. | xe: After doing: V-た あとで. | g: 15-4
+q: 「もう ひるごはんを {食|た}べましたか。」「いいえ、() {食|た}べて いません。」 | o: もう / *まだ / よく / また | t: "Bạn đã ăn trưa chưa?" "Chưa, tôi vẫn chưa ăn." | te: "Have you eaten lunch yet?" "No, I haven't eaten yet." | x: Chưa làm: まだ Vて いません. もう dùng cho câu khẳng định đã xong. | xe: Not yet: まだ V-て いません. もう is for something already done. | g: 15-5
+q: ミンさんは かぜを ひいて いますから、あした がっこうへ () でしょう。 | o: きません / きた / *こない / きて | t: Minh đang bị cảm nên ngày mai có lẽ sẽ không đến trường. | te: Minh has a cold, so he probably won't come to school tomorrow. | x: 〜でしょう đi với thể thường: こない でしょう. Không dùng ます trước でしょう. | xe: 〜でしょう follows the plain form: こない でしょう. Do not put ます before it. | g: 16-4
+
+@m kumitate
+q: {毎日|まいにち}、《{手|て}を/あらって/から/ごはんを》たべます。 | star: 2 | o: {手|て}を / *あらって / ごはんを / から | t: Mỗi ngày tôi rửa tay rồi mới ăn cơm. | te: Every day I wash my hands before I eat a meal. | x: Câu đúng: 手を あらって から ごはんを たべます. Mảnh ở ★ là あらって. | xe: Correct order: 手を あらって から ごはんを たべます. The ★ piece is あらって. | g: 12-2
+q: この へやで 《ごはんを/{食|た}べて/も/いいです》か。 | star: 4 | o: ごはんを / も / {食|た}べて / *いいです | t: Tôi ăn cơm trong phòng này được không? | te: May I eat in this room? | x: Câu đúng: ごはんを 食べて も いいですか. Mảnh ở ★ là いいです. | xe: Correct order: ごはんを 食べて も いいですか. The ★ piece is いいです. | g: 11-4
+q: ここで 《しゃしんを/とらないで/ください/ね》。 | star: 1 | o: *しゃしんを / ね / とらないで / ください | t: Xin đừng chụp ảnh ở đây nhé. | te: Please don't take photos here. | x: Câu đúng: ここで しゃしんを とらないで ください ね. Mảnh ở ★ là しゃしんを. | xe: Correct order: ここで しゃしんを とらないで ください ね. The ★ piece is しゃしんを. | g: 13-2
+q: ケンタさんは 《ギターを/ひく/ことが/できます》。 | star: 3 | o: ひく / できます / *ことが / ギターを | t: Kenta chơi được guitar. | te: Kenta can play the guitar. | x: Câu đúng: ギターを ひく ことが できます. Mảnh ở ★ là ことが. | xe: Correct order: ギターを ひく ことが できます. The ★ piece is ことが. | g: 14-2
+
+@m bunshou
+@text
+title: わたしの しゅうまつ
+p: わたしの しゅうまつの はなしです。{土|ど}よう{日|び}は {雨|あめ}でした[1]、{日|にち}よう{日|び}は いい {天気|てんき}でした。
+p: {土|ど}よう{日|び}は うちで {本|ほん}を {読|よ}んだり、おんがくを [2] しました。
+p: {日|にち}よう{日|び}は {友|とも}だちと こうえんへ [3]。そこで サッカーを して、しゃしんを とりました。
+p: とても たのしかった[4]、{来週|らいしゅう}も また {行|い}きたいです。
+tr: Cuối tuần của tôi. Thứ bảy trời mưa nhưng chủ nhật thì đẹp trời. Thứ bảy tôi ở nhà, lúc đọc sách, lúc nghe nhạc. Chủ nhật tôi cùng bạn đến công viên, ở đó chơi bóng đá và chụp ảnh. Vì rất vui nên tuần sau tôi cũng muốn đi nữa. | My weekend. It was rainy on Saturday, but the weather was nice on Sunday. On Saturday I stayed home, reading books and listening to music. On Sunday I went to the park with friends, where we played soccer and took photos. It was so much fun that I want to go again next week.
+q: [1] | o: から / *が / も / を | x: "Thứ bảy mưa" và "chủ nhật đẹp trời" trái ý nhau: dùng が (nhưng). | xe: "Rainy Saturday" and "nice Sunday" contrast, so use が (but). | g: 8-4
+q: [2] | o: きいて / きく / きいた / *きいたり | x: Vたり、Vたり します: liệt kê việc làm. Trước しました phải là きいたり. | xe: Vたり、Vたり します lists actions. Right before しました it must be きいたり. | g: 15-3
+q: [3] | o: *いきました / いきませんか / いきたいです / いきましょう | x: Chuyện chủ nhật đã xảy ra rồi nên dùng quá khứ いきました. | xe: Sunday is already over, so use the past いきました.
+q: [4] | o: ですが / でした / *ですから / でしょう | x: "Vì rất vui nên muốn đi nữa": dùng ですから. たのしかったでした là sai. | xe: "Because it was fun, I want to go again": use ですから. たのしかったでした is wrong. | g: 8-5
+
+@m tanbun
+@text
+p: たなかせんせいへ
+p: すみません。けさから あたまが いたいです。きょうは びょういんへ いきました。あしたも {学校|がっこう}を {休|やす}みます。しゅくだいは ミンさんに わたしました。
+p: リン
+tr: Gửi cô Tanaka. Em xin lỗi. Từ sáng nay em bị đau đầu. Hôm nay em đã đến bệnh viện. Ngày mai em cũng nghỉ học. Bài tập em đã đưa cho bạn Minh. Linh | To Ms. Tanaka. I'm sorry. I have had a headache since this morning. I went to the hospital today. I will be absent from school tomorrow too. I gave my homework to Min. Linh
+q: リンさんは あした どうしますか。 | o: {学校|がっこう}へ {行|い}きます。 / びょういんで しゅくだいを します。 / ミンさんの うちへ {行|い}きます。 / *{学校|がっこう}を {休|やす}みます。 | x: Thư viết "あしたも 学校を 休みます". Bài tập đã đưa Minh rồi. | xe: The note says "I will be absent from school tomorrow too". The homework is already given to Min. | w: 休む
+@text
+p: ユキへ
+p: おかあさんは いまから かいものに いって きます。{五時|ごじ}ごろ かえります。ばんごはんは {六時|ろくじ}です。れいぞうこに ケーキが あります。ばんごはんの あとで たべて ください。
+p: はは
+tr: Gửi Yuki. Bây giờ mẹ đi mua sắm. Khoảng năm giờ mẹ về. Bữa tối lúc sáu giờ. Trong tủ lạnh có bánh kem. Hãy ăn sau bữa tối nhé. Mẹ | To Yuki. I'm going shopping now. I'll be back around five. Dinner is at six. There is a cake in the fridge. Please eat it after dinner. Mom
+q: ユキさんは いつ ケーキを たべますか。 | o: *ばんごはんの あとで / ばんごはんの まえに / おかあさんが かえる まえに / かいものに いく まえに | x: Thư dặn "ばんごはんの あとで たべて ください". | xe: The note says "ばんごはんの あとで たべて ください" (eat it after dinner).
+
+@m chuubun
+@text
+p: わたしは {先月|せんげつ}から、{毎週|まいしゅう} {金|きん}よう{日|び}の ゆうがたに りょうりの きょうしつへ {行|い}って います。{先生|せんせい}は {五十|ごじゅっ}さいぐらいの {女|おんな}の {人|ひと}で、とても やさしいです。
+p: きょうしつでは、いつも ちがう りょうりを つくります。{先週|せんしゅう}は カレーでした。わたしは たまねぎを きる ことが へたですから、{先生|せんせい}に ならいました。
+p: {先週|せんしゅう}の {土|ど}よう{日|び}、はじめて {友|とも}だちに カレーを つくりました。{友|とも}だちは「おいしい」と {言|い}って、たくさん {食|た}べました。
+tr: Từ tháng trước, chiều thứ sáu hàng tuần tôi đến lớp nấu ăn. Cô giáo là một phụ nữ khoảng năm mươi tuổi, rất hiền. Ở lớp lần nào cũng nấu món khác nhau. Tuần trước là món cà ri. Tôi cắt hành tây dở nên đã học hỏi cô giáo. Thứ bảy tuần trước, lần đầu tiên tôi nấu cà ri cho bạn. Bạn nói "ngon quá" và ăn rất nhiều. | Since last month I have gone to a cooking class every Friday evening. The teacher is a woman of about fifty, and she is very kind. In class we make a different dish every time. Last week it was curry. I am bad at cutting onions, so I learned from the teacher. Last Saturday I made curry for a friend for the first time. My friend said "delicious" and ate a lot.
+q: 「わたし」は {先生|せんせい}に どうして ならいましたか。 | o: {先生|せんせい}が やさしく なかったから / *たまねぎを きる ことが へただったから / カレーが すきじゃ なかったから / はじめて りょうりを したから | x: Đoạn 2: cắt hành tây dở nên học cô. Cô giáo thì hiền, không phải ngược lại. | xe: Paragraph 2: she is bad at cutting onions, so she learned from the teacher. The teacher is kind, not the opposite.
+q: {友|とも}だちは 「わたし」の カレーを どう しましたか。 | o: たべませんでした。 / ちょっと たべました。 / *おいしいと {言|い}って、たくさん {食|た}べました。 / つくりかたを ききました。 | x: Đoạn 3: bạn nói ngon và ăn nhiều. | xe: Paragraph 3: the friend said it was delicious and ate a lot.
+
+@m jouhou
+@text
+title: さくらスポーツセンター プールの おしらせ
+p: {月|げつ}よう{日|び}から {金|きん}よう{日|び}：{午前|ごぜん}{九時|くじ}から {午後|ごご}{八時|はちじ}まで
+p: {土|ど}よう{日|び}と {日|にち}よう{日|び}：{午前|ごぜん}{九時|くじ}から {午後|ごご}{五時|ごじ}まで
+p: ・{毎月|まいつき}{一日|ついたち}は やすみです。
+p: ・{大人|おとな}は {三百円|さんびゃくえん}、{子|こ}どもは {百円|ひゃくえん}です。
+p: ・{五|ご}さいより {小|ちい}さい {子|こ}どもは おかねが いりません。
+tr: Thông báo hồ bơi trung tâm thể thao Sakura. Thứ hai đến thứ sáu: 9 giờ sáng đến 8 giờ tối. Thứ bảy và chủ nhật: 9 giờ sáng đến 5 giờ chiều. Ngày mùng 1 hàng tháng nghỉ. Người lớn 300 yên, trẻ em 100 yên. Trẻ dưới 5 tuổi không mất phí. | Sakura Sports Center pool notice. Monday to Friday: 9 a.m. to 8 p.m. Saturday and Sunday: 9 a.m. to 5 p.m. Closed on the 1st of every month. Adults 300 yen, children 100 yen. Children under five do not pay.
+q: {大人|おとな}ひとりと、{三|さん}さいの {子|こ}どもひとりが プールへ {行|い}きます。ぜんぶで いくらですか。 | o: *{三百円|さんびゃくえん} / {四百円|よんひゃくえん} / {六百円|ろっぴゃくえん} / {九百円|きゅうひゃくえん} | x: Trẻ 3 tuổi nhỏ hơn 5 tuổi nên miễn phí, chỉ trả vé người lớn 300 yên. | xe: A three-year-old is under five and free, so only the adult's 300 yen is paid.
+
+@m kadai
+@l
+ask: {女|おんな}の{人|ひと}と {男|おとこ}の{人|ひと}が {話|はな}して います。ふたりは {土|ど}よう{日|び}に どこへ {行|い}きますか。 | v: Một người phụ nữ và một người đàn ông đang nói chuyện. Thứ bảy hai người sẽ đi đâu? | e: A woman and a man are talking. Where will they go on Saturday?
+line: f | ja: こんどの {土|ど}よう{日|び}、{山|やま}へ {行|い}きませんか。 | v: Thứ bảy này mình đi núi không? | e: Shall we go to the mountains this Saturday?
+line: m | ja: {山|やま}は {先週|せんしゅう} {行|い}きましたから、うみは どうですか。 | v: Núi thì tuần trước đi rồi, còn biển thì sao? | e: We went to the mountains last week, so how about the sea?
+line: f | ja: うみですか。いいですね。じゃ、あさ はやく でかけましょう。 | v: Biển à? Được đấy. Vậy sáng sớm mình khởi hành nhé. | e: The sea? Sounds good. Let's set out early in the morning.
+line: m | ja: ええ、{八時|はちじ}に えきで あいましょう。 | v: Ừ, tám giờ gặp ở nhà ga nhé. | e: Yes, let's meet at the station at eight.
+o: {山|やま} / こうえん / *うみ / デパート
+x: Núi đã đi tuần trước nên họ chọn biển. | xe: They went to the mountains last week, so they choose the sea.
+@l
+ask: {女|おんな}の{人|ひと}と {男|おとこ}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は ケーキを いくつ {買|か}いますか。 | v: Một người phụ nữ và một người đàn ông đang nói chuyện. Người đàn ông sẽ mua mấy cái bánh? | e: A woman and a man are talking. How many cakes will the man buy?
+line: f | ja: あした {友|とも}だちが {二人|ふたり} {来|き}ますから、ケーキを {買|か}って きて ください。 | v: Mai có hai người bạn đến, nên anh mua bánh kem giúp em nhé. | e: Two friends are coming tomorrow, so please buy some cake.
+line: m | ja: いくつ {買|か}いますか。わたしと あなたと {友|とも}だち {二人|ふたり}で、よっつですね。 | v: Mua mấy cái? Anh, em và hai người bạn là bốn cái nhỉ. | e: How many? Me, you and two friends makes four.
+line: f | ja: わたしは ケーキが きらいですから、いりません。 | v: Em không thích bánh kem nên không cần. | e: I don't like cake, so I don't need one.
+line: m | ja: じゃ、みっつですね。わかりました。 | v: Vậy là ba cái nhỉ. Anh hiểu rồi. | e: Then three. Got it.
+o: *{三|みっ}つ / {四|よっ}つ / {五|いつ}つ / {六|むっ}つ
+x: Cô ấy không ăn nên chỉ cần ba cái (anh và hai người bạn). | xe: She won't eat any, so three are enough (him and two friends).
+@l
+ask: {女|おんな}の{人|ひと}と {男|おとこ}の{人|ひと}が {話|はな}して います。ふたりは なんじに えきで あいますか。 | v: Một người phụ nữ và một người đàn ông đang nói chuyện. Hai người sẽ gặp nhau ở nhà ga lúc mấy giờ? | e: A woman and a man are talking. What time will they meet at the station?
+line: f | ja: えいがは {六時半|ろくじはん}からですね。{五時|ごじ}に えきで あいましょうか。 | v: Phim bắt đầu lúc sáu rưỡi nhỉ. Năm giờ mình gặp ở ga nhé? | e: The movie starts at six thirty. Shall we meet at the station at five?
+line: m | ja: {五時|ごじ}は はやいですよ。えきから えいがかんまで {十分|じゅっぷん}ですから。 | v: Năm giờ sớm quá. Từ ga đến rạp chỉ mười phút thôi mà. | e: Five is too early. It's only ten minutes from the station to the theater.
+line: f | ja: じゃ、{五時半|ごじはん}は どうですか。 | v: Vậy năm rưỡi thì sao? | e: Then how about five thirty?
+line: m | ja: ええ、そう しましょう。 | v: Ừ, vậy nhé. | e: Yes, let's do that.
+o: {四時|よじ} / {四時半|よじはん} / {五時|ごじ} / *{五時半|ごじはん}
+x: Năm giờ bị chê là sớm nên chốt năm rưỡi. | xe: Five is called too early, so they settle on five thirty.
+@l
+ask: {先生|せんせい}が {学生|がくせい}に {話|はな}して います。{学生|がくせい}は あした {何|なに}を もって {来|き}ますか。 | v: Cô giáo đang nói với học sinh. Ngày mai học sinh sẽ mang gì đến? | e: A teacher is talking to a student. What will the student bring tomorrow?
+line: f | ja: あしたは テストです。えんぴつと けしゴムを もって きて ください。ペンは だめですよ。 | v: Mai có bài kiểm tra. Em mang bút chì và cục tẩy nhé. Bút mực thì không được. | e: There is a test tomorrow. Please bring a pencil and an eraser. Pens are not allowed.
+line: m | ja: じしょは もって きても いいですか。 | v: Em mang từ điển được không ạ? | e: May I bring a dictionary?
+line: f | ja: いいえ、じしょは もって きては いけません。 | v: Không, không được mang từ điển. | e: No, you must not bring a dictionary.
+line: m | ja: わかりました。 | v: Em hiểu rồi ạ. | e: I understand.
+o: ペンと じしょ / *えんぴつと けしゴム / ペンと けしゴム / えんぴつと じしょ
+x: Chỉ được mang bút chì và tẩy; bút mực và từ điển bị cấm. | xe: Only a pencil and an eraser; pens and dictionaries are not allowed.
+@l
+ask: {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が {話|はな}して います。ゆうびんきょくは どこに ありますか。 | v: Một người đàn ông và một người phụ nữ đang nói chuyện. Bưu điện ở đâu? | e: A man and a woman are talking. Where is the post office?
+line: m | ja: すみません、ゆうびんきょくは どこですか。 | v: Xin lỗi, bưu điện ở đâu ạ? | e: Excuse me, where is the post office?
+line: f | ja: この {道|みち}を まっすぐ {行|い}って、あの {高|たか}い ビルの ところを {右|みぎ}へ まがって ください。 | v: Anh đi thẳng con đường này, đến chỗ tòa nhà cao kia thì rẽ phải. | e: Go straight down this road and turn right at that tall building.
+line: m | ja: あの {高|たか}い ビルを {右|みぎ}ですね。 | v: Tòa nhà cao kia thì rẽ phải nhỉ. | e: Right at that tall building, right?
+line: f | ja: ええ。ビルの ちかくに コンビニが あります。ゆうびんきょくは その となりです。 | v: Vâng. Gần tòa nhà có một cửa hàng tiện lợi. Bưu điện nằm cạnh đó. | e: Yes. There is a convenience store near the building. The post office is next to it.
+o: こうえんの {前|まえ} / えきの ちかく / *コンビニの となり / ぎんこうの {後|うし}ろ
+x: Bưu điện nằm cạnh cửa hàng tiện lợi gần tòa nhà cao. | xe: The post office is next to the convenience store near the tall building.
+@l
+ask: {女|おんな}の{人|ひと}と {男|おとこ}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は {日|にち}よう{日|び}の {午後|ごご}、{何|なに}を しますか。 | v: Một người phụ nữ và một người đàn ông đang nói chuyện. Chiều chủ nhật người đàn ông sẽ làm gì? | e: A woman and a man are talking. What will the man do on Sunday afternoon?
+line: f | ja: {日|にち}よう{日|び}は {何|なに}を しますか。 | v: Chủ nhật anh làm gì? | e: What will you do on Sunday?
+line: m | ja: {午前|ごぜん}は せんたくを して、{午後|ごご}は にわの そうじを します。 | v: Buổi sáng tôi giặt đồ, buổi chiều dọn vườn. | e: In the morning I'll do laundry, and in the afternoon I'll clean the garden.
+line: f | ja: たいへんですね。そのあと、えいがに {行|い}きませんか。 | v: Vất vả nhỉ. Sau đó mình đi xem phim không? | e: That sounds like a lot. Shall we go to a movie after that?
+line: m | ja: ありがとう。でも、そうじは {時間|じかん}が かかりますから、また こんど おねがいします。 | v: Cảm ơn. Nhưng dọn dẹp mất thời gian nên để lần sau nhé. | e: Thanks. But cleaning takes time, so please ask me another time.
+o: *にわの そうじを します / せんたくを します / えいがを {見|み}に {行|い}きます / かいものに {行|い}きます
+x: Giặt đồ là buổi sáng; buổi chiều là dọn vườn, và anh từ chối đi xem phim. | xe: Laundry is in the morning; the afternoon is garden cleaning, and he declines the movie.
+@l
+ask: {女|おんな}の{学生|がくせい}と {先生|せんせい}が {話|はな}して います。しゅくだいは いつまでに {出|だ}しますか。 | v: Một nữ sinh và thầy giáo đang nói chuyện. Phải nộp bài tập chậm nhất khi nào? | e: A female student and a teacher are talking. By when must the homework be handed in?
+line: f | ja: せんせい、しゅくだいは いつまでですか。 | v: Thầy ơi, bài tập đến khi nào ạ? | e: Teacher, when is the homework due?
+line: m | ja: {木|もく}よう{日|び}までですが、{木|もく}よう{日|び}は がっこうが やすみですから、{水|すい}よう{日|び}までに {出|だ}して ください。 | v: Đến thứ năm, nhưng thứ năm trường nghỉ nên em nộp trước thứ tư nhé. | e: It's due Thursday, but school is closed on Thursday, so please hand it in by Wednesday.
+line: f | ja: {水|すい}よう{日|び}ですね。わかりました。 | v: Thứ tư ạ. Em hiểu rồi. | e: Wednesday. I understand.
+o: {火|か}よう{日|び} / {木|もく}よう{日|び} / {金|きん}よう{日|び} / *{水|すい}よう{日|び}
+x: Thứ năm trường nghỉ nên hạn chót thành thứ tư. | xe: School is closed on Thursday, so the deadline becomes Wednesday.
+
+@m point
+@l
+ask: {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は どうして おそく なりましたか。 | v: Một người đàn ông và một người phụ nữ đang nói chuyện. Vì sao người đàn ông đến muộn? | e: A man and a woman are talking. Why was the man late?
+line: f | ja: おそかったですね。どうしましたか。 | v: Anh đến muộn nhỉ. Có chuyện gì thế? | e: You're late. What happened?
+line: m | ja: すみません。バスが {来|き}ませんでしたから、{駅|えき}から あるいて {来|き}ました。 | v: Xin lỗi. Xe buýt không đến nên tôi đi bộ từ ga. | e: Sorry. The bus didn't come, so I walked from the station.
+line: f | ja: たいへんでしたね。 | v: Vất vả nhỉ. | e: That must have been hard.
+o: あさ おそく おきたから / *バスが {来|こ}なかったから / {電車|でんしゃ}が とまったから / みちが わからなかったから
+x: Anh ấy nói xe buýt không đến nên phải đi bộ. | xe: He says the bus didn't come, so he walked.
+@l
+ask: {女|おんな}の{人|ひと}と {男|おとこ}の{人|ひと}が としょかんで {話|はな}して います。ほんは なんにち かりる ことが できますか。 | v: Một người phụ nữ và một người đàn ông nói chuyện ở thư viện. Sách mượn được mấy ngày? | e: A woman and a man are talking at a library. For how many days can books be borrowed?
+line: f | ja: すみません、ほんと DVDを かりたいです。 | v: Xin lỗi, tôi muốn mượn sách và đĩa DVD. | e: Excuse me, I'd like to borrow books and a DVD.
+line: m | ja: ほんは {二週間|にしゅうかん}、DVDは {一週間|いっしゅうかん} かりる ことが できます。 | v: Sách mượn được hai tuần, DVD một tuần. | e: Books can be borrowed for two weeks, and DVDs for one week.
+line: f | ja: わかりました。じゃ、ほんを {二|ふた}さつと DVDを {一|ひと}つ おねがいします。 | v: Tôi hiểu rồi. Vậy cho tôi hai cuốn sách và một đĩa DVD. | e: I see. Then two books and one DVD, please.
+o: {三日|みっか} / {五日|いつか} / {七日|なのか} / *{十四日|じゅうよっか}
+x: Sách là hai tuần (14 ngày); một tuần (7 ngày) là của DVD. | xe: Books are two weeks (14 days); one week (7 days) is for DVDs.
+@l
+ask: {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は きのう なんじに ねましたか。 | v: Một người đàn ông và một người phụ nữ đang nói chuyện. Hôm qua người đàn ông ngủ lúc mấy giờ? | e: A man and a woman are talking. What time did the man go to bed yesterday?
+line: f | ja: ねむいですか。きのう なんじに ねましたか。 | v: Anh buồn ngủ à? Hôm qua anh ngủ lúc mấy giờ? | e: Are you sleepy? What time did you go to bed yesterday?
+line: m | ja: {友|とも}だちと ゲームを して、{一時|いちじ}に ねました。 | v: Tôi chơi game với bạn rồi ngủ lúc một giờ. | e: I played games with a friend and went to bed at one.
+line: f | ja: {一時|いちじ}ですか。おそいですね。 | v: Một giờ à? Muộn nhỉ. | e: One o'clock? That's late.
+line: m | ja: ええ、でも きょうは {六時|ろくじ}に おきました。 | v: Ừ, nhưng hôm nay tôi vẫn dậy lúc sáu giờ. | e: Yes, but I still got up at six today.
+o: *{一時|いちじ} / {二時|にじ} / {六時|ろくじ} / {七時|しちじ}
+x: Ngủ lúc một giờ; sáu giờ là giờ anh ấy thức dậy. | xe: He went to bed at one; six is when he got up.
+@l
+ask: {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}の かさは どれですか。 | v: Một người đàn ông và một người phụ nữ đang nói chuyện. Cái ô của người đàn ông là cái nào? | e: A man and a woman are talking. Which one is the man's umbrella?
+line: f | ja: ここに かさが ありますよ。ケンタさんのですか。あおくて ながい かさです。 | v: Ở đây có cái ô này. Của anh Kenta phải không? Cái ô dài màu xanh. | e: Here is an umbrella. Is it yours, Kenta? It's a long blue one.
+line: m | ja: いいえ。わたしのは くろいです。 | v: Không. Của tôi màu đen. | e: No. Mine is black.
+line: f | ja: じゃ、あの くろくて ながい かさですか。 | v: Vậy cái ô dài màu đen kia à? | e: Then is it that long black one?
+line: m | ja: いいえ、それは {友|とも}だちのです。わたしのは みじかい ほうです。 | v: Không, đó là của bạn tôi. Của tôi là cái ngắn. | e: No, that's my friend's. Mine is the short one.
+o: あおくて ながい かさ / くろくて ながい かさ / *くろくて みじかい かさ / あおくて みじかい かさ
+x: Của anh ấy màu đen (không phải xanh) và là cái ngắn. | xe: His is black (not blue) and it is the short one.
+@l
+ask: {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が {話|はな}して います。{女|おんな}の{人|ひと}は たんじょうびに {何|なに}を もらいますか。 | v: Một người đàn ông và một người phụ nữ đang nói chuyện. Sinh nhật người phụ nữ sẽ nhận được gì? | e: A man and a woman are talking. What will the woman get for her birthday?
+line: m | ja: もうすぐ たんじょうびですね。{何|なに}が ほしいですか。 | v: Sắp đến sinh nhật rồi nhỉ. Chị muốn gì? | e: Your birthday is coming up. What would you like?
+line: f | ja: パソコンが ほしいですが、たかいですから、{新|あたら}しい かばんで いいです。 | v: Tôi muốn máy tính nhưng đắt nên một cái túi mới là được rồi. | e: I'd like a computer, but it's expensive, so a new bag is fine.
+line: m | ja: かばんですか。 | v: Cái túi à? | e: A bag?
+line: f | ja: ええ。いま つかって いる かばんは ふるいですから。 | v: Vâng. Cái túi tôi đang dùng đã cũ rồi. | e: Yes. The bag I'm using now is old.
+o: パソコン / *かばん / くつ / とけい
+x: Cô ấy muốn máy tính nhưng đắt, nên chọn túi mới. | xe: She wants a computer but it's expensive, so she settles for a new bag.
+@l
+ask: {女|おんな}の{人|ひと}と {男|おとこ}の{人|ひと}が としょかんで {話|はな}して います。{女|おんな}の{人|ひと}は どこで でんわを しますか。 | v: Một người phụ nữ và một người đàn ông nói chuyện ở thư viện. Người phụ nữ sẽ gọi điện ở đâu? | e: A woman and a man are talking in a library. Where will the woman make her phone call?
+line: f | ja: すみません、ここで でんわを しても いいですか。 | v: Xin lỗi, tôi gọi điện ở đây được không? | e: Excuse me, may I make a phone call here?
+line: m | ja: ここでは だめですよ。ドアの {外|そと}で かけて ください。 | v: Ở đây thì không được. Hãy gọi bên ngoài cửa. | e: Not here. Please make it outside the door.
+line: f | ja: ドアの {外|そと}ですね。わかりました。 | v: Bên ngoài cửa nhỉ. Tôi hiểu rồi. | e: Outside the door. I understand.
+o: としょかんの {中|なか} / かいだんの {上|うえ} / きっさてんの {中|なか} / *ドアの {外|そと}
+x: Trong thư viện cấm gọi điện, nên cô ra ngoài cửa. | xe: Calls are not allowed inside the library, so she goes outside the door.
+
+@m hatsuwa
+@l
+ask: みちが わかりません。とおりの {人|ひと}に ききます。{何|なん}と {言|い}いますか。 | v: Bạn không biết đường. Bạn hỏi người đi đường. Bạn nói gì? | e: You don't know the way. You ask a passerby. What do you say?
+scene: place:street who:2 arrow:1 | v: Một người đứng ở góc đường hỏi người qua đường. | e: A person on a street corner asks a passerby.
+opt: *すみません、{駅|えき}は どこですか。 | v: Xin lỗi, nhà ga ở đâu ạ? | e: Excuse me, where is the station?
+opt: ありがとうございました。 | v: Cảm ơn nhiều. | e: Thank you very much.
+opt: いって らっしゃい。 | v: Đi nhé (nói với người ra khỏi nhà). | e: Take care (said to someone leaving home).
+x: Hỏi đường: mở lời bằng すみません rồi hỏi どこですか. Hai câu kia không phải câu hỏi. | xe: To ask the way, start with すみません and ask どこですか. The others are not questions.
+@l
+ask: {友|とも}だちの うちで トイレを つかいたいです。{何|なん}と {言|い}いますか。 | v: Ở nhà bạn, bạn muốn dùng nhà vệ sinh. Bạn nói gì? | e: At a friend's house you want to use the toilet. What do you say?
+scene: place:house who:2 arrow:1 | v: Khách đứng trong phòng khách, nói với chủ nhà. | e: A guest in the living room speaks to the host.
+opt: トイレを かりて ください。 | v: Bạn hãy mượn nhà vệ sinh đi. | e: Please borrow the toilet.
+opt: *すみません、トイレを かして ください。 | v: Xin lỗi, cho mình dùng nhà vệ sinh nhé. | e: Excuse me, may I use the toilet?
+opt: トイレは あそこですよ。 | v: Nhà vệ sinh ở đằng kia đấy. | e: The toilet is over there.
+x: Xin dùng đồ của người khác: かして ください (cho tôi mượn). かりて ください là bảo người kia mượn. | xe: To ask to use something: かして ください (lend me). かりて ください tells the other person to borrow.
+@l
+ask: ともだちが あなたの うちに {来|き}ました。{何|なん}と {言|い}いますか。 | v: Bạn của bạn đến nhà bạn. Bạn nói gì? | e: A friend has come to your house. What do you say?
+scene: place:house who:2 arrow:1 | v: Chủ nhà mở cửa đón bạn ở lối vào. | e: The host opens the door to greet a friend at the entrance.
+opt: ただいま。 | v: Mình về rồi (về nhà mình). | e: I'm home (said at your own home).
+opt: *どうぞ、あがって ください。 | v: Mời vào nhà. | e: Please come in.
+opt: おじゃまします。 | v: Xin làm phiền (khách nói khi vào nhà). | e: Excuse me for coming in (said by the guest).
+x: Chủ nhà mời vào: あがって ください. おじゃまします là lời của khách. | xe: The host says あがって ください. おじゃまします is what the guest says.
+@l
+ask: レストランで {食|た}べる ものを きめました。{何|なん}と {言|い}いますか。 | v: Ở nhà hàng, bạn đã chọn xong món. Bạn nói gì? | e: At a restaurant you have chosen your food. What do you say?
+scene: place:restaurant who:2 arrow:1 prop:menu | v: Khách chỉ vào một món trên thực đơn với nhân viên. | e: A customer points to a dish on the menu for the waiter.
+opt: *これを おねがいします。 | v: Cho tôi món này. | e: This one, please.
+opt: これを どうぞ。 | v: Mời bạn món này. | e: Here, this is for you.
+opt: これは ありません。 | v: Cái này không có. | e: There isn't any of this.
+x: Gọi món: Nを おねがいします. どうぞ là lời mời người khác. | xe: To order: N を おねがいします. どうぞ is offering something to someone.
+@l
+ask: しゅくだいを わすれました。せんせいに {言|い}います。{何|なん}と {言|い}いますか。 | v: Bạn quên làm bài tập. Bạn nói với thầy cô. Bạn nói gì? | e: You forgot your homework. You tell your teacher. What do you say?
+scene: place:school who:2 arrow:1 | v: Học sinh cúi đầu trước giáo viên ở hành lang trường. | e: A student bows before a teacher in a school hallway.
+opt: おめでとうございます。 | v: Chúc mừng. | e: Congratulations.
+opt: どういたしまして。 | v: Không có gì. | e: You're welcome.
+opt: *すみません、しゅくだいを わすれました。 | v: Em xin lỗi, em quên bài tập ạ. | e: I'm sorry, I forgot my homework.
+x: Nhận lỗi bằng すみません. おめでとう và どういたしまして không hợp. | xe: Apologize with すみません. おめでとう and どういたしまして do not fit.
+
+@m sokuji
+@l
+line: f | ja: きのうの パーティーは どうでしたか。 | v: Bữa tiệc hôm qua thế nào? | e: How was the party yesterday?
+opt: ええ、パーティーでした。 | v: Ừ, là bữa tiệc. | e: Yes, it was a party.
+opt: *とても たのしかったです。 | v: Rất vui. | e: It was a lot of fun.
+opt: いいえ、いきません。 | v: Không, tôi không đi. | e: No, I won't go.
+x: どうでしたか hỏi cảm tưởng, trả lời bằng tính từ quá khứ. | xe: どうでしたか asks for an impression; answer with a past adjective.
+@l
+line: m | ja: この ペン、かりても いいですか。 | v: Tôi mượn cây bút này được không? | e: May I borrow this pen?
+opt: いいえ、かりません。 | v: Không, tôi sẽ không mượn. | e: No, I won't borrow it.
+opt: はい、かして ください。 | v: Vâng, hãy cho tôi mượn. | e: Yes, please lend it to me.
+opt: *ええ、どうぞ。 | v: Được, mời bạn dùng. | e: Sure, go ahead.
+x: Xin phép Vても いいですか: đồng ý bằng ええ、どうぞ. | xe: To a Vても いいですか request, agree with ええ、どうぞ.
+@l
+line: f | ja: せんしゅうは どこかへ {行|い}きましたか。 | v: Tuần trước bạn có đi đâu không? | e: Did you go anywhere last week?
+opt: *いいえ、どこへも {行|い}きませんでした。 | v: Không, tôi không đi đâu cả. | e: No, I didn't go anywhere.
+opt: ええ、どこも {行|い}きます。 | v: Ừ, tôi đi mọi nơi. | e: Yes, I go everywhere.
+opt: はい、うみでした。 | v: Vâng, là biển. | e: Yes, it was the sea.
+x: Phủ định hoàn toàn: どこへも 〜ませんでした. | xe: Total negation: どこへも 〜ませんでした.
+@l
+line: m | ja: {山|やま}は えいごで {何|なん}と いいますか。 | v: Núi tiếng Anh gọi là gì? | e: What do you call 山 in English?
+opt: ええ、えいごです。 | v: Ừ, là tiếng Anh. | e: Yes, it's English.
+opt: *「マウンテン」と いいます。 | v: Gọi là "mountain". | e: It's called "mountain".
+opt: いいえ、{山|やま}です。 | v: Không, là núi. | e: No, it's a mountain.
+x: 何と いいますか hỏi tên gọi; trả lời bằng 〜と いいます. | xe: 何と いいますか asks for a name; answer with 〜と いいます.
+@l
+line: f | ja: おそく なって すみません。 | v: Xin lỗi vì tôi đến muộn. | e: I'm sorry I'm late.
+opt: はい、おそく なります。 | v: Vâng, tôi sẽ muộn. | e: Yes, I will be late.
+opt: いいえ、ありがとう。 | v: Không, cảm ơn. | e: No, thank you.
+opt: *いいえ、だいじょうぶですよ。 | v: Không sao đâu. | e: No, it's all right.
+x: Lời xin lỗi: đáp lại bằng いいえ、だいじょうぶです. | xe: Reply to an apology with いいえ、だいじょうぶです.
+@l
+line: m | ja: おなかが すきましたね。 | v: Đói bụng rồi nhỉ. | e: I'm hungry, aren't you?
+opt: *ええ、なにか {食|た}べましょうか。 | v: Ừ, mình ăn gì đó nhé? | e: Yes, shall we eat something?
+opt: ええ、いただきます。 | v: Ừ, tôi xin phép ăn. | e: Yes, I'll dig in.
+opt: いいえ、おなかが すきです。 | v: Không, tôi đang đói. | e: No, I'm hungry.
+x: Đồng tình rồi rủ ăn: ええ、Vましょうか. いただきます chỉ nói khi bắt đầu ăn. | xe: Agree and suggest eating: ええ、Vましょうか. いただきます is only said when starting to eat.

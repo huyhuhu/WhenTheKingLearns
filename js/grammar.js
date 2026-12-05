@@ -1095,6 +1095,17 @@
 
   App.grammar = {
     mapCard: mapCard,
+    dueNow: function (pids) {
+      var now = Date.now(), n = 0;
+      for (var i = 0; i < pids.length; i++) {
+        var r = rec(pids[i]);
+        if (!r || r[0] >= TOP || r[1] <= now) continue;
+        r[1] = now; r[4] = now; n++;
+      }
+      return n;
+    },
+    patternLink: function (pid) { return P(pid) ? plink(pid) : ''; },
+    patternName: function (pid) { return P(pid) ? P(pid).f : ''; },
     mapTap: function (n) { mapSel = mapSel === n ? 0 : n; App.render(); },
     canLearn: function () { var n = D() && nextLesson(); return !!n && !lockReason(n); },
     stats: function () {

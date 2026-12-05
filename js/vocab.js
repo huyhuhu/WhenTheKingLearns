@@ -1091,6 +1091,18 @@
   App.romaji = { toKana: toKana, same: function (a, b) { return strictKey(a) === strictKey(b); }, loose: looseKey };
   App.vocabApi = {
     mapOpen: mapOpen,
+    // Tu da hoc bi sai o Luyen de: den han ngay, giu nguyen bac; tra ve so tu da doi
+    dueNow: function (ids) {
+      var now = Date.now(), n = 0;
+      for (var i = 0; i < ids.length; i++) {
+        var w = D().words[ids[i]], r = w && rec(w);
+        if (!r || r[0] >= BURNED || r[1] <= now) continue;
+        r[1] = now; r[4] = now; n++;
+      }
+      return n;
+    },
+    wordLink: function (id) { var w = D().words[id]; return w ? wlink(w) : ''; },
+    word: function (id) { return D().words[id]; },
     landState: function (n) { return landState(n); },
     regionName: regionName,
     region: region,

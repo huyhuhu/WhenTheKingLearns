@@ -23,6 +23,9 @@
     ['大仏', 'Đại Phật Nara', 'Great Buddha of Nara', 'daibutsu', 836, 1566, 3], ['清水の舞台', 'Vũ đài Thanh Thuỷ', 'Kiyomizu Stage', 'kiyomizu', 830, 1523, 1],
     ['鳳凰堂', 'Phượng Hoàng đường', 'Phoenix Hall', 'phoenix', 832, 1538, 1], ['首里城', 'Thành Shuri', 'Shuri Castle', 'shuri', 1769, 2031, 16]];
   var WONDER_GOAL = 50;
+  var MARTIAL = [[0, 'Thủ thổ', 'Holding the Land', '守土'], [1, 'Xuất chinh', 'On Campaign', '出征'], [3, 'Khai cương', 'Frontier Breaker', '開疆'],
+    [6, 'Bình định Thương Dữ', 'Pacifier of the Azure Isles', '平定']];
+  var CAPITAL = 6;
   var REALM = [[0, 'Kinh kỳ', 'Capital Domain', '京畿'], [3, 'Tiểu quốc', 'Small Kingdom', '小国'], [6, 'Vương quốc', 'Kingdom', '王国'],
     [10, 'Đại quốc', 'Great Nation', '大国'], [16, 'Thiên hạ thống nhất', 'All Under Heaven United', '天下統一']];
 
@@ -232,7 +235,7 @@
     { id: 'tim', rank: 8, bg: '#6b3fa0', fg: '#fffdf8', name: ['Tím hoàng bào', 'Royal purple'] },
     { id: 'den', rank: 9, bg: '#1b1b1f', fg: '#e6c35c', ring: true, name: ['Mực đen viền vàng', 'Ink and gold'] }
   ];
-  var CAP = { flip: 100, right: 300, quiz: 100, perfect: 150, listen: 30, vright: 200, game: 50, gright: 150, ggame: 50 };
+  var CAP = { flip: 100, right: 300, quiz: 100, perfect: 150, listen: 30, vright: 200, game: 50, gright: 150, ggame: 50, exbattle: 60, raid: 50 };
 
   function questXp() {
     var k = S(), xp = 0, d, i;
@@ -258,6 +261,9 @@
     var gs = grammarStats();
     xp += 10 * gs.learned + 40 * gs.lessons + 10 * gs.landmark + 100 * gs.fin + (gs.fin >= gs.lessonTotal ? 500 : 0);
     xp += 15 * size(sn.repair) + 100 * size(sn.wonder);
+    // Vuong thanh: 500 khi ha, them 500 vi binh dinh ca nuoc
+    var es = examStats();
+    xp += 200 * (es.taken - (es.capital ? 1 : 0)) + (es.capital ? 1000 : 0) + 50 * es.stars;
     return xp + achXp() + questXp();
   }
   function rankOf(xp) {
@@ -379,6 +385,35 @@
     return out;
   }
 
+  // Ban ghi thanh trong progress.exam.f: [so sao, diem cao nhat, so lan danh, luc ha lan dau]
+  function examStats() {
+    var e = App.progress().exam || {}, f = e.f || {}, out = { open: !!e.open, taken: 0, stars: 0, gold: 0, capital: false, forts: [] };
+    for (var i = 1; i <= CAPITAL; i++) {
+      var r = f[i] || [0, 0, 0, 0];
+      out.forts.push(r);
+      if (r[3]) out.taken++;
+      out.stars += r[0];
+      if (r[0] >= 3) out.gold++;
+    }
+    out.capital = !!(f[CAPITAL] && f[CAPITAL][3]);
+    return out;
+  }
+  function martial() {
+    var n = examStats().taken, r = 0;
+    for (var i = 0; i < MARTIAL.length; i++) if (n >= MARTIAL[i][0]) r = i;
+    return { n: n, kanji: MARTIAL[r][3], name: L([MARTIAL[r][1], MARTIAL[r][2]]) };
+  }
+  // Ky thi JLPT: Chu nhat dau tien cua thang 7 va thang 12
+  function daysToJlpt(now) {
+    for (var add = 0; add < 13; add++) {
+      var m = new Date(now.getFullYear(), now.getMonth() + add, 1);
+      if (m.getMonth() !== 6 && m.getMonth() !== 11) continue;
+      var exam = addDays(m, (7 - m.getDay()) % 7), diff = Math.round((exam - parseKey(dkey(now))) / 864e5);
+      if (diff >= 0) return diff;
+    }
+    return 999;
+  }
+
   // ---------- ngu canh danh gia ----------
   function context() {
     var k = S(), days = studyDays(), c = sumCounters(), sess = allSessions(), i;
@@ -421,6 +456,7 @@
     ctx.remainingKanji = allKanji().length - ctx.known;
     ctx.v = vocabStats();
     ctx.g = grammarStats();
+    ctx.e = examStats();
     ctx.mapOpen = rankOf(totalXp()) >= MAP_RANK;
     return ctx;
   }
@@ -431,8 +467,11 @@
     ['闘', 'Đấu trường', 'Arena'], ['札', 'Thư khố', 'Archive'], ['筆', 'Thư pháp', 'Calligraphy'],
     ['音', 'Âm luật', 'Sound'], ['律', 'Kỷ luật', 'Discipline'], ['時', 'Thời khắc', 'Moments'],
     ['交', 'Ngoại giao', 'Diplomacy'], ['宮', 'Cung điện', 'Palace'], ['令', 'Chiếu chỉ', 'Decrees'],
-    ['民', 'Thần dân', 'Subjects'], ['疆', 'Bờ cõi', 'Frontier'], ['築', 'Kiến thiết', 'Building'], ['秘', 'Bí mật', 'Secrets']
+    ['民', 'Thần dân', 'Subjects'], ['疆', 'Bờ cõi', 'Frontier'], ['築', 'Kiến thiết', 'Building'], ['秘', 'Bí mật', 'Secrets'],
+    ['征', 'Viễn chinh', 'Campaigns']
   ];
+  // Thu tu hien tab: Bi mat luon o cuoi
+  var CAT_ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 15];
   var ACH = [];
   var ACH_BY_ID = {};
   function def(id, cat, g, r, name, desc, val, goal, hint) {
@@ -663,7 +702,25 @@
     function (x) { return x.g.restored; }, 1, ['Đổ nát rồi lại dựng xây', 'From ruin, rise again']);
   def('N24', 14, null, 1, ['Đỉnh thiên thủ', 'Top of the Keep'], ['Hoàn thiện quần thể Thiên thủ các', 'Finish the Castle Keep complex'], function (x) { return x.g.keep ? 1 : 0; }, 1, ['Nơi cao nhất của toà thành', 'The highest point of the castle']);
 
-  var HIDDEN = { N23: 1, N24: 1, V19: 1, V20: 1, B15: 1, B16: 1, T1: 1, T2: 1, T4: 1, T5: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, H7: 1, H8: 1 };
+  def('E1', 16, null, 0, ['Giương buồm', 'Setting Sail'], ['Hoàn thành trận đầu tiên', 'Finish your first battle'], cnt('exbattle'), 1);
+  tier('E', 2, 16, 'ET', [0, 1, 2], [1, 3, 5], ['Hạ thành', 'Fortress Taken'],
+    function (n) { return ['Hạ ' + n + ' thành trì', 'Take ' + n + (n > 1 ? ' fortresses' : ' fortress')]; }, function (x) { return x.e.taken; });
+  def('E5', 16, null, 2, ['Chinh Đông tướng quân', 'General of the Eastern Campaign'], ['Hạ vương thành Thương Dữ', 'Take the Azure royal castle'], function (x) { return x.e.capital ? 1 : 0; }, 1);
+  def('E6', 16, null, 1, ['Toàn thắng', 'Total Victory'], ['Một thành đạt 3 sao', 'Earn 3 stars at one fortress'], function (x) { return x.e.gold; }, 1);
+  def('E7', 16, null, 3, ['Uy chấn tứ phương', 'Feared in All Directions'], ['Cả 6 thành N5 đạt 3 sao', 'Earn 3 stars at all 6 N5 fortresses'], function (x) { return x.e.gold; }, CAPITAL);
+  def('E8', 16, null, 1, ['Không mặt trận nào vỡ', 'No Front Falls'], ['Đỗ một trận mà mọi phần đều trên 2/3 điểm tối đa', 'Pass a battle with every section above 2/3 of its maximum'], fl('E8'), 1);
+  def('E9', 16, null, 2, ['Tai thính', 'Keen Ears'], ['Phần nghe đúng toàn bộ trong một trận', 'Get every listening question right in a battle'], fl('E9'), 1);
+  def('E10', 16, null, 1, ['Thần tốc', 'Lightning Campaign'], ['Đỗ một trận mà hai phần đầu đều còn dư ít nhất 1/3 thời gian', 'Pass a battle with at least 1/3 of the time left in both timed sections'], fl('E10'), 1);
+  def('E11', 16, null, 1, ['Bất khuất', 'Unyielding'], ['Hạ một thành sau ít nhất 3 lần rút quân', 'Take a fortress after at least 3 retreats'], fl('E11'), 1);
+  tier('E', 12, 16, 'ER', [0, 1], [50, 300], ['Đột kích', 'Raider'],
+    function (n) { return [n + ' lượt Đột kích', n + ' raids']; }, cnt('raid'));
+  def('E14', 16, null, 0, ['Tra xét kỹ càng', 'Thorough Inquiry'], ['Xem lại đáp án của 5 trận', 'Review the answers of 5 battles'], seenSize('exrev'), 5);
+  def('E15', 16, null, 1, ['Trước giờ định mệnh', 'Eve of Destiny'], ['Hoàn thành một trận trong 7 ngày trước kỳ thi JLPT', 'Finish a battle within 7 days before a JLPT exam day'], fl('E15'), 1,
+    ['Trận đánh thật', 'The real battle']);
+  def('E16', 16, null, 2, ['Lật ngược thế cờ', 'Turning the Tide'], ['Đỗ một trận khi phần Phá cổng dưới 1/3 số câu', 'Pass a battle with under 1/3 right in the gate stage'], fl('E16'), 1,
+    ['Từ bờ vực', 'From the brink']);
+
+  var HIDDEN = { E15: 1, E16: 1, N23: 1, N24: 1, V19: 1, V20: 1, B15: 1, B16: 1, T1: 1, T2: 1, T4: 1, T5: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, H7: 1, H8: 1 };
 
   // ---------- Chieu chi va Nghi su ----------
   var QUESTS = [
@@ -699,6 +756,9 @@
     ['QM10', 1, 'gram', 'Tu bổ hết công trình đến hạn', 'Repair every building that is due', 1, function (d) { return d.grepair || 0; }, function (x) { return x.g.due > 0; }],
     ['QH9', 2, 'gram', 'Một lượt Xếp gạch đạt từ 10 hàng', 'Lay 10 rows in one Master Mason round', 10, function (d) { return d.mxBricks || 0; }, function (x) { return x.g.lessons >= 2; }],
     ['QH10', 2, 'gram', 'Gõ chia đúng 20 câu ngữ pháp', 'Type 20 conjugations correctly', 20, function (d) { return d.gconj || 0; }, function (x) { return x.g.lessons >= 4; }],
+    ['QE11', 0, 'exam', 'Một lượt Đột kích', 'Do 1 raid', 1, function (d) { return d.raid || 0; }, function (x) { return x.e.open; }],
+    ['QM11', 1, 'exam', 'Ba lượt Đột kích ở ba dạng khác nhau', 'Raid 3 different question types', 3, function (d) { return size(d.rkinds); }, function (x) { return x.e.open; }],
+    ['QH11', 2, 'exam', 'Hoàn thành một giai đoạn công thành', 'Finish one siege stage', 1, function (d) { return d.exphase || 0; }, function (x) { return x.e.open && x.e.gold < CAPITAL; }],
     ['QH8', 2, 'word', 'Bắt 3 tội phạm trên Bảng truy nã', 'Catch 3 subjects on the wanted board', 3, function (d) { return d.caught || 0; }, function (x) { return x.v.wanted >= 3; }]
   ];
   var WEEKLY = [
@@ -723,6 +783,7 @@
     ['W17', 'gram', 'Khởi công 3 bài ngữ pháp mới', 'Break ground on 3 new grammar lessons', 3, function (w) { return w.d.glesson || 0; },
       function (x) { return x.g.lessonTotal - x.g.lessons >= 3 && !!(App.grammar && App.grammar.canLearn()); }],
     ['W18', 'gram', 'Trả lời đúng 200 câu ngữ pháp', 'Answer 200 grammar questions correctly', 200, function (w) { return w.d.gright || 0; }, function (x) { return x.g.lessons >= 2; }],
+    ['W19', 'exam', 'Hoàn thành một trận đủ ba giai đoạn', 'Finish a battle through all three stages', 1, function (w) { return w.d.exbattle || 0; }, function (x) { return x.e.open; }],
     ['W15', 'word', 'Trả lời đúng 300 câu Triều kiến', 'Answer 300 audience questions correctly', 300, function (w) { return w.d.vright || 0; }, function (x) { return x.v.learned >= 60; }]
   ];
   var QUEST_BY_ID = {};
@@ -1251,6 +1312,33 @@
         if (e.g === 'treasury' && e.total && e.right === e.total) flag('V15');
         if (e.g === 'feast' && !e.miss && e.ms < 60000) flag('V18');
         break;
+      case 'exam:phase':
+        learn(); dayInc('exphase');
+        break;
+      case 'exam:end':
+        learn(); inc('exbattle'); dayInc('exbattle'); addXp('exbattle', 30);
+        if (e.first) {
+          var gain = e.id === CAPITAL ? 1000 : 200;
+          dayXp(gain);
+          queue.push({ kind: 'bonus', glyph: '征', r: e.id === CAPITAL ? 3 : 2, label: T('Viễn chinh', 'Campaigns'), title: T('Hạ thành ', 'Fortress taken: ') + (e.name || ''), xp: gain });
+        }
+        if (e.newStars > 0) {
+          dayXp(50 * e.newStars);
+          queue.push({ kind: 'bonus', glyph: '★', r: 1, label: T('Sao chiến công', 'Battle stars'), title: T('Thêm ' + e.newStars + ' sao', e.newStars + ' new stars'), xp: 50 * e.newStars });
+        }
+        if (e.pass && e.a > 80 && e.l > 40) flag('E8');
+        if (e.l === 60) flag('E9');
+        if (e.pass && !e.timeout && e.secs[0] <= 800 && e.secs[1] <= 1600) flag('E10');
+        if (e.first && e.attempts >= 4) flag('E11');
+        if (daysToJlpt(new Date()) <= 7) flag('E15');
+        if (e.pass && e.p0 < 1 / 3) flag('E16');
+        break;
+      case 'exam:raid':
+        learn(); inc('raid'); dayInc('raid'); daySet('rkinds', e.kind); addXp('raid', 5);
+        break;
+      case 'exam:review':
+        seenSet('exrev')[e.id + '-' + e.at] = 1;
+        break;
       case 'map:calm':
         seenSet('calm')[today()] = 1;
         break;
@@ -1412,6 +1500,24 @@
     if (!any && !grammarStats().lessons) return '';
     return '<div class="card"><h3>' + T('SẢNH KỲ QUAN', 'HALL OF WONDERS') + ' <small class="muted">' + any + '/' + list.length + '</small></h3><div class="kwonders">' + items + '</div></div>';
   }
+  // Dien hang tuong, sanh chien ky va bao vat cua vuong thanh
+  function campaignHall() {
+    var es = examStats(), D = window.EXAM_DATA && window.EXAM_DATA.n5, ES = window.EScene;
+    if (!es.taken || !D || !ES) return '';
+    var gens = '', flags = '';
+    for (var i = 0; i < es.forts.length; i++) {
+      var f = es.forts[i], ex = D.exams[i];
+      if (!f[3] || !ex) continue;
+      gens += '<span class="kgen">' + ES.general(i + 1, { king: i + 1 === CAPITAL, yield: true }) + '<small>' + h(L(ex.gen)) + '</small></span>';
+      flags += '<span class="kflag' + (f[0] >= 3 ? ' gold' : '') + '"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M6 2V46" class="kpole"/><path d="M6 4H36L30 14L36 24H6Z" class="kcloth"/>' +
+        '<text x="20" y="19">' + (i + 1) + '</text></svg><small>' + h(L(ex.fort)) + '</small></span>';
+    }
+    var treasure = es.capital ? '<div class="ktreasure"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 24Q16 12 24 9Q32 12 31 24Z" class="kjade"/><circle cx="24" cy="15" r="2.5" class="kjade-k"/>' +
+      '<rect x="8" y="24" width="32" height="18" rx="2" class="kjade"/><text x="24" y="38">璽</text></svg><span><b>' + T('Ngọc tỷ Thương Dữ', 'Azure Jade Seal') + '</b><small>' + T('Bảo vật của vương thành, thu được khi bình định Thương Dữ quốc', 'Treasure of the royal castle, won by pacifying the Azure Isles') + '</small></span></div>' : '';
+    return '<div class="card"><h3>' + T('CHIẾN CÔNG VIỄN CHINH', 'CAMPAIGN TROPHIES') + ' <small class="muted">' + es.taken + '/' + CAPITAL + '</small></h3>' +
+      '<p class="note">' + T('Điện hàng tướng', 'Hall of surrendered generals') + '</p><div class="kgens">' + gens + '</div>' +
+      '<p class="note">' + T('Sảnh chiến kỳ', 'Hall of banners') + '</p><div class="kflags">' + flags + '</div>' + treasure + '</div>';
+  }
   function viewProfile() {
     var k = S(), ctx = context(), xp = totalXp(), r = rankOf(xp), i;
     var titles = '<option value="">' + T('— Không đeo danh hiệu —', '— No title —') + '</option>';
@@ -1437,16 +1543,18 @@
       '<div class="body"><small>' + T('Bậc ', 'Rank ') + (r + 1) + '/10 · ' + jp(RANKS[r][3]) + '</small><h1>' + h(rankName(r)) + '</h1>' +
       (ctx.mapOpen ? '<small class="krealm">' + T('Quốc thế: ', 'Realm: ') + jp(realm().kanji) + ' ' + h(realm().name) + ' · ' + ctx.v.annexN + '/' + ctx.v.regions + T(' vùng sáp nhập', ' lands annexed') + '</small>' : '') +
       (ctx.g.lessons ? '<small class="krealm">' + T('Văn trị: ', 'Civic glory: ') + jp(civic().kanji) + ' ' + h(civic().name) + ' · ' + ctx.g.fin + '/' + ctx.g.lessonTotal + T(' quần thể hoàn thiện', ' complexes finished') + '</small>' : '') +
+      (ctx.e.open ? '<small class="krealm">' + T('Võ công: ', 'Martial glory: ') + jp(martial().kanji) + ' ' + h(martial().name) + ' · ' + ctx.e.taken + '/' + CAPITAL + T(' thành đã hạ', ' fortresses taken') + '</small>' : '') +
       '<label class="ktitle">' + T('Danh hiệu', 'Title') + ' <select class="field" data-change="kTitle">' + titles + '</select></label>' + xpBar(xp, r) + '</div></div>' +
       '<div class="card"><h3>' + T('MÀU ẤN TÍN', 'SEAL COLOR') + '</h3><div class="swatches">' + sw + '</div></div>' +
-      '<div class="kstats">' + st + '</div>' + wonderHall() + ledgerCard() + questCard() + calendar();
+      '<div class="kstats">' + st + '</div>' + wonderHall() + campaignHall() + ledgerCard() + questCard() + calendar();
   }
   function viewSeals() {
     var k = S(), ctx = context(), i, j;
     if (freshAch()) { newCut = k.seenAch; catTab = -1; filter = 'all'; }
     k.seenAch = Date.now();
     var tabs = '<button class="' + (catTab < 0 ? 'on' : '') + '" data-act="kCat" data-c="-1">' + T('Tất cả', 'All') + '</button>';
-    for (i = 0; i < CATS.length; i++) {
+    for (var o = 0; o < CAT_ORDER.length; o++) {
+      i = CAT_ORDER[o];
       var tot = 0, got = 0;
       for (var j = 0; j < ACH.length; j++) if (ACH[j].cat === i) { tot++; if (k.unlocked[ACH[j].id]) got++; }
       tabs += '<button class="' + (catTab === i ? 'on' : '') + '" data-act="kCat" data-c="' + i + '">' + jp(CATS[i][0]) + ' ' + h(L([CATS[i][1], CATS[i][2]])) + ' <small>' + got + '/' + tot + '</small></button>';
@@ -1516,5 +1624,5 @@
   });
 
   // Phuc vu kiem thu tu dong.
-  App.king = { wonder: wonder, wonders: wonders, civic: civic, best: function (name) { return S().best[name] || 0; }, boss: boss, realm: realm, context: context, totalXp: totalXp, rankOf: rankOf, evaluate: evaluate, ACH: ACH, QUESTS: QUEST_BY_ID, WEEKLY: WEEK_BY_ID, merge: mergeKing, dailyIds: dailyIds, weekStats: weekStats, dayStats: dayStats, deviceId: function () { return deviceId; } };
+  App.king = { wonder: wonder, wonders: wonders, civic: civic, martial: martial, best: function (name) { return S().best[name] || 0; }, boss: boss, realm: realm, context: context, totalXp: totalXp, rankOf: rankOf, evaluate: evaluate, ACH: ACH, QUESTS: QUEST_BY_ID, WEEKLY: WEEK_BY_ID, merge: mergeKing, dailyIds: dailyIds, weekStats: weekStats, dayStats: dayStats, deviceId: function () { return deviceId; } };
 })();

@@ -1,0 +1,277 @@
+# Đề 2: Hải môn quan, cửa biển của Thương Dữ quốc. Định dạng xem 01.txt.
+
+@exam
+fort: Hải môn quan | Sea Gate Pass
+gen: Nữ tướng Thuỷ Liên | Lady General Thuy Lien
+taunt: Sóng của ta nuốt trọn mọi chiến thuyền. Ngươi dám bước qua cổng biển sao? | My waves swallow every warship. Dare you cross the sea gate?
+
+@m kanji
+q: <{店|みせ}>で ぎゅうにゅうを かいました。 | o: てん / *みせ / みぜ / いせ | t: Tôi đã mua sữa ở cửa hàng. | te: I bought milk at the shop. | x: 店 đứng một mình đọc みせ; てん chỉ xuất hiện trong từ ghép. | xe: 店 alone is みせ; てん appears only in compounds. | w: 店
+q: あした <{電車|でんしゃ}>に のります。 | o: *でんしゃ / でんじゃ / てんしゃ / でんぐるま | t: Ngày mai tôi sẽ đi tàu điện. | te: I will take the train tomorrow. | x: 電車 đọc でんしゃ, chữ しゃ không bị đục thành じゃ. | xe: 電車 is でんしゃ; the しゃ is not voiced to じゃ. | w: 電車
+q: <{駅|えき}>まで あるきます。 | o: えぎ / えっき / *えき / いき | t: Tôi đi bộ đến nhà ga. | te: I walk to the station. | x: 駅 đọc えき, không có âm đục hay tiểu âm. | xe: 駅 is えき, with no voicing or small っ. | w: 駅
+q: この シャツは <{八百円|はっぴゃくえん}>です。 | o: はちひゃくえん / はちびゃくえん / はっひゃくえん / *はっぴゃくえん | t: Cái áo này tám trăm yên. | te: This shirt is eight hundred yen. | x: 八百 đọc はっぴゃく: 八 thành はっ và ひゃく biến thành ぴゃく. | xe: 八百 is はっぴゃく: 八 becomes はっ and ひゃく turns into ぴゃく.
+q: この スーパーの やさいは <{安|やす}い>です。 | o: あんい / *やすい / やさい / いすい | t: Rau ở siêu thị này rẻ. | te: The vegetables at this supermarket are cheap. | x: 安い đọc やすい. Đừng nhầm với やさい (rau). | xe: 安い is やすい. Don't confuse it with やさい (vegetables). | w: 安い
+q: この <{道|みち}>を まっすぐ {行|い}って ください。 | o: *みち / どう / とう / いち | t: Hãy đi thẳng con đường này. | te: Please go straight along this road. | x: 道 đứng một mình đọc みち; どう là âm Hán trong từ ghép. | xe: 道 alone is みち; どう is the Sino-Japanese reading in compounds. | w: 道
+q: この かさは <{千円|せんえん}>です。 | o: ぜんえん / ちえん / *せんえん / せんいん | t: Cái ô này một nghìn yên. | te: This umbrella is a thousand yen. | x: 千 đọc せん, 円 đọc えん, không biến âm. | xe: 千 is せん and 円 is えん, with no sound change.
+
+@m hyoki
+q: <でんしゃ>で がっこうへ いきます。 | o: {電話|でんわ} / {電気|でんき} / {車道|しゃどう} / *{電車|でんしゃ} | t: Tôi đến trường bằng tàu điện. | te: I go to school by train. | x: でんしゃ = 電車. 電話 và 電気 cùng có 電 nhưng đọc khác. | xe: でんしゃ is 電車. 電話 and 電気 also start with 電 but are read differently. | w: 電車
+q: <えき>の まえで ともだちを まって います。 | o: *{駅|えき} / {店|みせ} / {道|みち} / {国|くに} | t: Tôi đang đợi bạn trước nhà ga. | te: I am waiting for my friend in front of the station. | x: えき = 駅. Ba chữ còn lại đọc là みせ, みち, くに. | xe: えき is 駅. The others are みせ, みち and くに. | w: 駅
+q: ここで きっぷを <かいます>。 | o: {会|あ}います / {書|か}きます / *{買|か}います / {行|い}きます | t: Tôi mua vé ở đây. | te: I buy the ticket here. | x: Mua vé là 買う. 書く (viết) đọc là かきます nên không khớp. | xe: Buying a ticket is 買う. 書く (write) is かきます, so it doesn't match. | w: 買う
+q: この さかなは <おおきい>です。 | o: {小|ちい}さい / {多|おお}い / {少|すく}ない / *{大|おお}きい | t: Con cá này lớn. | te: This fish is big. | x: おおきい = 大きい. 多い là おおい (nhiều), không có き. | xe: おおきい is 大きい. 多い is おおい (many), with no き.
+q: パンを <ふたつ> ください。 | o: {一|ひと}つ / *{二|ふた}つ / {三|みっ}つ / {四|よっ}つ | t: Cho tôi hai cái bánh mì. | te: Two pieces of bread, please. | x: ふたつ = 二つ. Số đếm đặc biệt: ひとつ, ふたつ, みっつ, よっつ. | xe: ふたつ is 二つ. The native counters are ひとつ, ふたつ, みっつ, よっつ.
+
+@m bunmyaku
+q: この ふくは () ですから、かいません。 | o: やすい / *たかい / おいしい / すてき | t: Cái áo này đắt nên tôi không mua. | te: This outfit is expensive, so I won't buy it. | x: Lý do không mua là vì đắt (たかい). やすい (rẻ) thì lại dễ mua. | xe: The reason for not buying is that it is expensive (たかい). If it were やすい (cheap), you would buy it. | w: 高い
+q: つぎの {駅|えき}で {電車|でんしゃ}を () ください。 | o: のって / あけて / つけて / *おりて | t: Hãy xuống tàu ở ga tiếp theo. | te: Please get off the train at the next station. | x: Xuống tàu là 電車を おりる. のる đi với に (電車に のる). | xe: Getting off is 電車を おりる. のる goes with に (電車に のる). | w: 降りる
+q: レストランで メニューを () から、ちゅうもんしました。 | o: *{見|み}て / {書|か}いて / {聞|き}いて / {入|はい}って | t: Ở nhà hàng, tôi xem thực đơn rồi mới gọi món. | te: At the restaurant I looked at the menu and then ordered. | x: Xem (みる) thực đơn rồi mới gọi món. 書く, 聞く, 入る không hợp với メニュー. | xe: You look at (みる) the menu before ordering. 書く, 聞く and 入る don't fit メニュー. | g: 12-2
+q: スーパーで やさいを () きました。 | o: うって / ならって / *かって / あらって | t: Tôi đã mua rau ở siêu thị rồi về. | te: I bought vegetables at the supermarket and came back. | x: Ở siêu thị thì mua (かう). うる (bán) là việc của cửa hàng. | xe: At a supermarket you buy (かう). うる (sell) is what the shop does. | w: 買う
+q: あの () で ひるごはんを たべましょう。 | o: *しょくどう / としょかん / ゆうびんきょく / びょういん | t: Mình ăn trưa ở nhà ăn kia nhé. | te: Let's have lunch at that cafeteria. | x: Nơi ăn cơm là しょくどう. Ba từ còn lại là thư viện, bưu điện, bệnh viện. | xe: A place to eat is しょくどう. The others are a library, a post office and a hospital.
+q: この かばんは () ですから、わたしが もちましょう。 | o: かるい / ひろい / *おもい / あまい | t: Cái túi này nặng nên để tôi cầm. | te: This bag is heavy, so I'll carry it. | x: Nặng (おもい) thì mới nói "để tôi cầm". かるい (nhẹ) thì không cần. | xe: You offer to carry it because it is heavy (おもい). If it were かるい (light), there'd be no need. | w: 重い
+
+@m iikae
+q: この パンは <やすいです>。 | o: *この パンは たかく ありません / この パンは ちいさいです / この パンは まだ あります / この パンは たくさん あります | t: Bánh mì này rẻ. | te: This bread is cheap. | x: やすい (rẻ) = たかく ありません (không đắt). | xe: やすい (cheap) means たかく ありません (not expensive). | w: 安い | g: 6-3
+q: ここから {駅|えき}まで <ちかいです>。 | o: {駅|えき}は ここから とても とおいです / {駅|えき}は ここに ありません / {駅|えき}まで ながく かかります / *{駅|えき}まで すぐです | t: Từ đây đến ga gần. | te: The station is close from here. | x: ちかい (gần) = すぐです (đến ngay). とおい là xa. | xe: ちかい (close) means すぐです (right there). とおい is far. | w: 近い
+q: この みせでは <ごはんを {食|た}べる ことが できます>。 | o: この みせで ごはんを うって います / *この みせで ごはんを {食|た}べても いいです / この みせで ごはんを つくらなければ なりません / この みせで ごはんを {食|た}べては いけません | t: Ở cửa hàng này có thể ăn cơm. | te: You can eat a meal at this shop. | x: Có thể ăn = ăn cũng được (Vても いいです). Vては いけません là bị cấm. | xe: "Can eat" means eating is fine (Vても いいです). Vては いけません is a prohibition. | g: 14-2/11-4
+
+@m bunpou
+q: わたしは レストラン() ひるごはんを {食|た}べます。 | o: を / に / *で / が | t: Tôi ăn trưa ở nhà hàng. | te: I eat lunch at a restaurant. | x: Nơi diễn ra hành động dùng で. に dùng cho nơi tồn tại (あります, います). | xe: The place where an action happens takes で. に is for where something exists (あります, います). | g: 4-5
+q: 「この シャツと その シャツと、() が すきですか。」「こちらが すきです。」 | o: *どちら / どこ / いつ / いくら | t: "Cái áo này và cái áo kia, bạn thích cái nào hơn?" "Tôi thích cái này." | te: "Which do you like, this shirt or that one?" "I like this one." | x: Chọn một trong hai thứ dùng どちら. どこ, いつ, いくら hỏi nơi, lúc, giá. | xe: Choosing between two things uses どちら. どこ, いつ and いくら ask place, time and price. | g: 9-5
+q: この ラーメンは やす()、おいしいです。 | o: いて / で / かった / *くて | t: Mì này rẻ và ngon. | te: This ramen is cheap and tasty. | x: Nối tính từ い: bỏ い rồi thêm くて. | xe: To join い-adjectives, drop い and add くて. | w: 安い | g: 12-3
+q: ごはんを {食|た}べる () に、{手|て}を あらいます。 | o: あと / *まえ / まで / から | t: Trước khi ăn cơm, tôi rửa tay. | te: I wash my hands before eating. | x: Vる まえに = trước khi V. あと đi với Vた (たべた あとで). | xe: Vる まえに means "before V". あと goes with Vた (たべた あとで). | g: 14-4
+q: わたしは はしで ごはんを {食|た}べる () が できます。 | o: もの / とき / *こと / ほう | t: Tôi có thể ăn cơm bằng đũa. | te: I can eat rice with chopsticks. | x: Khả năng: Vる ことが できます. | xe: Ability: Vる ことが できます. | g: 14-2
+q: いま {駅|えき}で ともだちを まって ()。 | o: *います / あります / いけません / ましょう | t: Bây giờ tôi đang đợi bạn ở nhà ga. | te: I am waiting for my friend at the station now. | x: Đang làm gì: Vて います. あります dùng cho vật, không đi với Vて. | xe: An ongoing action is Vて います. あります is for things and doesn't follow Vて. | g: 11-3
+q: この ケーキは あまり あま() ありません。 | o: い / *く / かった / くて | t: Cái bánh này không ngọt lắm. | te: This cake is not very sweet. | x: Phủ định tính từ い: bỏ い rồi thêm く + ありません. | xe: To negate an い-adjective, drop い and add く + ありません. | g: 6-3
+q: レストランの {中|なか}では しゃしんを とらない () ください。 | o: に / を / が / *で | t: Trong nhà hàng, xin đừng chụp ảnh. | te: Please don't take photos inside the restaurant. | x: Nhờ đừng làm: Vない で ください. | xe: Asking someone not to do something: Vない で ください. | g: 13-2
+q: 「にもつが おもいですね。わたしが もち() か。」「ええ、おねがいします。」 | o: ませんでした / *ましょう / ました / たい | t: "Hành lý nặng nhỉ. Để tôi xách nhé?" "Vâng, nhờ bạn." | te: "That luggage is heavy. Shall I carry it?" "Yes, please." | x: Đề nghị giúp người khác: Vましょうか. | xe: Offering to help someone: Vましょうか. | g: 5-4
+
+@m kumitate
+q: あの 《{店|みせ}/は/ラーメンが/おいしい》です。 | star: 3 | o: は / *ラーメンが / おいしい / {店|みせ} | t: Quán kia mì ramen ngon. | te: That shop's ramen is delicious. | x: Câu đúng: あの 店は ラーメンが おいしいです. Mảnh ở ★ là ラーメンが. | xe: Correct order: あの 店は ラーメンが おいしいです. The ★ piece is ラーメンが.
+q: これは 《{駅|えき}の/{前|まえ}で/{買|か}った/パン》です。 | star: 3 | o: {駅|えき}の / {前|まえ}で / パン / *{買|か}った | t: Đây là cái bánh mì tôi mua trước nhà ga. | te: This is the bread I bought in front of the station. | x: Mệnh đề bổ nghĩa đứng trước danh từ: 駅の 前で 買った パン. Mảnh ở ★ là 買った. | xe: The modifying clause precedes the noun: 駅の 前で 買った パン. The ★ piece is 買った. | g: 16-1
+q: 《あの/{白|しろ}い/シャツは/いくらですか》。 | star: 2 | o: *{白|しろ}い / あの / いくらですか / シャツは | t: Cái áo trắng kia bao nhiêu tiền? | te: How much is that white shirt? | x: Câu đúng: あの 白い シャツは いくらですか. Mảnh ở ★ là 白い. | xe: Correct order: あの 白い シャツは いくらですか. The ★ piece is 白い. | g: 3-1
+q: きっぷを 《{電車|でんしゃ}が/{来|く}る/{前|まえ}に/{買|か}います》。 | star: 2 | o: {電車|でんしゃ}が / {前|まえ}に / *{来|く}る / {買|か}います | t: Tôi mua vé trước khi tàu đến. | te: I buy the ticket before the train comes. | x: Câu đúng: きっぷを 電車が 来る 前に 買います. Mảnh ở ★ là 来る. | xe: Correct order: きっぷを 電車が 来る 前に 買います. The ★ piece is 来る. | g: 14-4
+
+@m bunshou
+@text
+title: かいもの
+p: {土|ど}よう{日|び}に {友|とも}だちと デパートへ かいものに {行|い}きました。デパートは {駅|えき}の {前|まえ}に あります。わたしたちは バス[1] {行|い}きました。
+p: デパートは とても ひろくて、{人|ひと}が たくさん いました。わたしは {白|しろ}い くつ[2]、{友|とも}だちは かばんを {買|か}いました。
+p: それから、レストランで ひるごはんを {食|た}べました。カレーは あまり [3]が、ケーキは とても おいしかったです。
+p: かえりは {雨|あめ}が ふって いました[4]、タクシーで かえりました。
+tr: Mua sắm. Thứ bảy tôi cùng bạn đi trung tâm thương mại mua sắm. Trung tâm thương mại ở trước nhà ga. Chúng tôi đi bằng xe buýt. Nơi đó rất rộng và có nhiều người. Tôi mua đôi giày trắng, bạn tôi mua túi xách. Sau đó chúng tôi ăn trưa ở nhà hàng. Món cà ri không ngon lắm, nhưng bánh ngọt rất ngon. Lúc về trời đang mưa nên chúng tôi đi taxi. | Shopping. On Saturday I went shopping at a department store with a friend. The department store is in front of the station. We went by bus. It was very big and crowded. I bought white shoes and my friend bought a bag. After that we ate lunch at a restaurant. The curry was not very good, but the cake was very tasty. It was raining on the way home, so we took a taxi.
+q: [1] | o: が / から / *で / を | x: Phương tiện đi lại dùng で: バスで いきました. | xe: A means of transport takes で: バスで いきました. | g: 4-5
+q: [2] | o: *を / に / で / が | x: Tân ngữ của かいました (mua) dùng を: くつを. | xe: The object of かいました (bought) takes を: くつを. | g: 4-2
+q: [3] | o: おいしかったです / おいしいでした / おいしくないでした / *おいしくなかったです | x: あまり đi với phủ định; chuyện đã qua nên dùng くなかったです. おいしくないでした là sai. | xe: あまり goes with a negative; it is past, so use くなかったです. おいしくないでした is wrong. | g: 6-3/6-4
+q: [4] | o: と / *から / も / まで | x: Chỉ lý do: Vました から、〜 (trời mưa nên đi taxi). | xe: Giving a reason: Vました から、〜 (it rained, so we took a taxi). | g: 8-5
+
+@m tanbun
+@text
+p: ハナへ
+p: パンと ぎゅうにゅうを {買|か}って きて ください。たまごは うちに ありますから、いりません。{駅|えき}の ちかくの スーパーは {安|やす}いですよ。わたしは {六時|ろくじ}に かえります。
+p: ママ
+tr: Gửi Hana. Con mua giúp mẹ bánh mì và sữa nhé. Trứng ở nhà có rồi nên không cần. Siêu thị gần nhà ga rẻ đấy. Mẹ sẽ về lúc sáu giờ. Mẹ | To Hana. Please buy bread and milk. We have eggs at home, so we don't need them. The supermarket near the station is cheap. I will be home at six. Mom
+q: ハナさんは なにを {買|か}って きますか。 | o: *パンと ぎゅうにゅう / パンと たまご / ぎゅうにゅうと たまご / パンと ぎゅうにゅうと たまご | x: Thư nhờ mua bánh mì và sữa; trứng đã có ở nhà nên không mua. | xe: The note asks for bread and milk; there are already eggs at home, so no eggs.
+@text
+p: わたしの うちから {会社|かいしゃ}まで、{電車|でんしゃ}で {四十分|よんじゅっぷん}です。いつもは {七時|しちじ}の {電車|でんしゃ}に のりますが、きょうは おきるのが おそかったですから、{七時十分|しちじじゅっぷん}の {電車|でんしゃ}に のりました。{電車|でんしゃ}の {中|なか}は {人|ひと}が {多|おお}かったです。
+tr: Từ nhà đến công ty đi tàu điện mất bốn mươi phút. Bình thường tôi đi chuyến bảy giờ, nhưng hôm nay dậy muộn nên tôi đi chuyến bảy giờ mười phút. Trong tàu có nhiều người. | It takes forty minutes by train from my home to the office. I usually take the seven o'clock train, but today I got up late, so I took the 7:10 train. The train was crowded.
+q: 「わたし」は きょう {何時|なんじ}の {電車|でんしゃ}に のりましたか。 | o: {七時|しちじ} / *{七時十分|しちじじゅっぷん} / {七時四十分|しちじよんじゅっぷん} / {八時|はちじ} | x: Thường đi 7:00 nhưng hôm nay dậy muộn nên đi 7:10. 40 phút là thời gian đi tàu. | xe: Usually 7:00, but today the writer got up late and took the 7:10. Forty minutes is the ride length.
+
+@m chuubun
+@text
+p: わたしの うちの ちかくに ラーメンやが あります。{駅|えき}の {西|にし}がわに あって、{毎日|まいにち} {人|ひと}が たくさん {来|き}ます。ラーメンは {一|いっ}ぱい {八百円|はっぴゃくえん}ですが、とても おいしいです。
+p: ラーメンやの {中|なか}は {小|ちい}さくて、いすが {八|やっ}つ だけです。それで、よるは {四十分|よんじゅっぷん}ぐらい まつ ことも あります。
+p: ですから、{先週|せんしゅう}の {土|ど}よう{日|び}は {午後|ごご}{二時|にじ}に {行|い}きました。{人|ひと}が {少|すく}なくて、すぐ {食|た}べる ことが できました。
+tr: Gần nhà tôi có một quán mì ramen. Quán ở phía tây nhà ga, ngày nào cũng có nhiều người đến. Một bát ramen giá tám trăm yên nhưng rất ngon. Bên trong quán nhỏ, chỉ có tám cái ghế. Vì vậy buổi tối có khi phải đợi khoảng bốn mươi phút. Cho nên thứ bảy tuần trước tôi đến lúc hai giờ chiều. Ít người nên tôi ăn được ngay. | There is a ramen shop near my home. It is on the west side of the station, and many people come every day. A bowl of ramen is 800 yen, but it is very tasty. Inside the shop is small, with only eight chairs. So in the evening I sometimes wait about forty minutes. That is why last Saturday I went at two in the afternoon. There were few people, so I could eat right away.
+q: 「わたし」は どうして {午後|ごご}{二時|にじ}に ラーメンやへ {行|い}きましたか。 | o: ラーメンが やすく なる じかんですから。 / ともだちと あう やくそくが ありますから。 / よるは みせが やすみですから。 / *{人|ひと}が {少|すく}ない じかんですから。 | x: Đoạn 2 và 3: buổi tối phải đợi lâu nên đi lúc hai giờ khi ít người. | xe: Paragraphs 2 and 3: evenings mean a long wait, so he went at two when it was less crowded.
+q: ラーメンやに ついて、ただしい ものは どれですか。 | o: ラーメンは {一|いっ}ぱい {五百円|ごひゃくえん}です。 / ラーメンやの {中|なか}は ひろくて、いすが たくさん あります。 / *{駅|えき}の {西|にし}がわに あります。 / {毎日|まいにち} {人|ひと}が すくないです。 | x: Đoạn 1: quán ở phía tây nhà ga. Giá là 800 yên, quán nhỏ, ngày nào cũng đông. | xe: Paragraph 1: the shop is on the west side of the station. It costs 800 yen, is small, and is busy every day.
+
+@m jouhou
+@text
+title: スーパー さくら セール
+p: {十月|じゅうがつ}{五日|いつか}（{土|ど}）と {六日|むいか}（{日|にち}）だけ
+p: {午前|ごぜん}{九時|くじ}から {午後|ごご}{七時|しちじ}まで
+p: ・{魚|さかな}は ぜんぶ {半分|はんぶん}の ねだんです。
+p: ・{五千円|ごせんえん}いじょう {買|か}った {人|ひと}に、くだものを {一|ひと}つ あげます。
+tr: Siêu thị Sakura giảm giá. Chỉ ngày thứ bảy 5/10 và chủ nhật 6/10. Từ 9 giờ sáng đến 7 giờ tối. Cá giảm còn một nửa giá. Ai mua từ 5.000 yên trở lên được tặng một quả trái cây. | Supermarket Sakura sale. Only Saturday, October 5 and Sunday, October 6. From 9 a.m. to 7 p.m. All fish is half price. Anyone who buys 5,000 yen or more gets one piece of fruit.
+q: ケンさんは {日|にち}よう{日|び}の {午前|ごぜん}{十一時|じゅういちじ}に スーパーへ {行|い}って、{六千円|ろくせんえん}の にくを {買|か}います。どう なりますか。 | o: *くだものを {一|ひと}つ もらいます。 / にくが {半分|はんぶん}の ねだんに なります。 / スーパーは まだ あいて いません。 / {魚|さかな}を {一|ひと}つ もらいます。 | x: Chủ nhật 11 giờ sáng cửa hàng đã mở; mua 6.000 yên (từ 5.000 trở lên) nên được trái cây. Chỉ có cá giảm nửa giá. | xe: At 11 a.m. on Sunday the shop is open; 6,000 yen is over 5,000, so he gets fruit. Only fish is half price.
+
+@m kadai
+@l
+ask: レストランで {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は {何|なに}を {飲|の}みますか。 | v: Ở nhà hàng, một người đàn ông và một người phụ nữ đang nói chuyện. Người đàn ông sẽ uống gì? | e: A man and a woman are talking at a restaurant. What will the man drink?
+line: f | ja: わたしは コーヒーに します。ケンさんは。 | v: Tôi chọn cà phê. Còn anh Ken? | e: I'll have coffee. And you, Ken?
+line: m | ja: ぼくは コーヒーを {飲|の}みたいですが、さっき {飲|の}みましたから、ジュースに します。 | v: Tôi muốn uống cà phê nhưng vừa uống xong nên chọn nước ép. | e: I'd like coffee, but I just had some, so I'll have juice.
+line: f | ja: ケーキは {食|た}べませんか。 | v: Anh có ăn bánh không? | e: Won't you have cake?
+line: m | ja: ケーキは いりません。 | v: Bánh thì tôi không cần. | e: I don't need cake.
+o: コーヒー / コーヒーと ケーキ / *ジュース / ジュースと ケーキ
+x: Anh ấy vừa uống cà phê nên chọn nước ép, và từ chối bánh (いりません = không cần). | xe: He just had coffee so he picks juice, and declines the cake (いりません = no need).
+@l
+ask: デパートで {女|おんな}の{人|ひと}と みせの {人|ひと}が {話|はな}して います。{女|おんな}の{人|ひと}は どの シャツを {買|か}いますか。 | v: Ở trung tâm thương mại, một người phụ nữ và nhân viên cửa hàng đang nói chuyện. Người phụ nữ sẽ mua cái áo nào? | e: A woman and a shop clerk are talking at a department store. Which shirt will the woman buy?
+line: f | ja: すみません、この シャツの {大|おお}きい ものは ありますか。 | v: Xin lỗi, cái áo này có size lớn không ạ? | e: Excuse me, do you have a bigger size of this shirt?
+line: m | ja: はい。{白|しろ}いのと あかいのが ありますよ。 | v: Có. Có cái trắng và cái đỏ ạ. | e: Yes. We have a white one and a red one.
+line: f | ja: {白|しろ}いのは {高|たか}いですね。あかいのは いくらですか。 | v: Cái trắng đắt nhỉ. Cái đỏ bao nhiêu ạ? | e: The white one is expensive. How much is the red one?
+line: m | ja: あかいのは {千五百円|せんごひゃくえん}です。 | v: Cái đỏ một nghìn năm trăm yên. | e: The red one is 1,500 yen.
+line: f | ja: じゃ、あかいのに します。 | v: Vậy tôi lấy cái đỏ. | e: Then I'll take the red one.
+o: *あかい シャツ / {白|しろ}い シャツ / あおい シャツ / くろい シャツ
+x: Cuối cùng chị nói "じゃ、あかいのに します". Cái trắng đắt nên không chọn. | xe: At the end she says "じゃ、あかいのに します". The white one is expensive, so she doesn't choose it.
+@l
+ask: {駅|えき}で {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は {何|なん}ばんせんで {電車|でんしゃ}に のりますか。 | v: Ở nhà ga, một người đàn ông và một người phụ nữ đang nói chuyện. Người đàn ông sẽ lên tàu ở đường ray số mấy? | e: A man and a woman are talking at a station. From which platform will the man take the train?
+line: m | ja: すみません、さくらえきへ {行|い}く {電車|でんしゃ}は {何|なん}ばんせんですか。 | v: Xin lỗi, tàu đi ga Sakura ở đường ray số mấy ạ? | e: Excuse me, which platform is the train to Sakura Station?
+line: f | ja: ふつうは {二|に}ばんせんですが、きょうは {四|よん}ばんせんです。 | v: Thường là đường số hai, nhưng hôm nay là đường số bốn. | e: It's usually platform two, but today it's platform four.
+line: m | ja: {四|よん}ばんせんですね。わかりました。 | v: Đường số bốn nhỉ. Tôi hiểu rồi. | e: Platform four. I understand.
+o: {一|いち}ばんせん / {二|に}ばんせん / {三|さん}ばんせん / *{四|よん}ばんせん
+x: Thường là số 2 nhưng hôm nay đổi thành số 4. Đừng chọn số 2. | xe: It's usually platform 2 but today it is platform 4. Don't pick 2.
+@l
+ask: {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は スーパーで {何|なに}を {買|か}いますか。 | v: Một người đàn ông và một người phụ nữ đang nói chuyện. Người đàn ông sẽ mua gì ở siêu thị? | e: A man and a woman are talking. What will the man buy at the supermarket?
+line: f | ja: カレーを つくりますから、にくと やさいを {買|か}って きて ください。 | v: Em nấu cà ri nên anh mua thịt và rau về giúp em. | e: I'm making curry, so please buy meat and vegetables.
+line: m | ja: くだものも {買|か}いましょうか。 | v: Anh mua cả trái cây nhé? | e: Shall I buy fruit too?
+line: f | ja: くだものは うちに ありますから、いりません。 | v: Trái cây ở nhà có rồi, không cần. | e: We have fruit at home, so no need.
+line: m | ja: わかりました。パンは。 | v: Hiểu rồi. Còn bánh mì? | e: Got it. What about bread?
+line: f | ja: パンも ありますよ。 | v: Bánh mì cũng có rồi. | e: We have bread too.
+o: にくと くだもの / やさいと パン / くだものと パン / *にくと やさい
+x: Chỉ cần thịt và rau; trái cây và bánh mì đã có ở nhà. | xe: Only meat and vegetables are needed; fruit and bread are already at home.
+@l
+ask: {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が {話|はな}して います。ふたりは あした {何|なに}で レストランへ {行|い}きますか。 | v: Một người đàn ông và một người phụ nữ đang nói chuyện. Ngày mai hai người sẽ đến nhà hàng bằng gì? | e: A man and a woman are talking. How will they get to the restaurant tomorrow?
+line: f | ja: あした レストランへ {行|い}きますね。バスで {行|い}きましょうか。 | v: Mai mình đến nhà hàng nhỉ. Mình đi xe buýt nhé? | e: We're going to the restaurant tomorrow. Shall we take the bus?
+line: m | ja: バスは {人|ひと}が {多|おお}いですから、{電車|でんしゃ}で {行|い}きませんか。 | v: Xe buýt đông người lắm, mình đi tàu điện nhé? | e: The bus has lots of people, so how about the train?
+line: f | ja: でも、{電車|でんしゃ}の {駅|えき}から レストランまで {二十分|にじゅっぷん} あるきますよ。 | v: Nhưng từ ga tàu điện đến nhà hàng phải đi bộ hai mươi phút đấy. | e: But it's a twenty-minute walk from the train station to the restaurant.
+line: m | ja: そうですか。ちかてつは、レストランの {前|まえ}に {駅|えき}が ありますよ。 | v: Vậy à. Tàu điện ngầm thì có ga ngay trước nhà hàng đấy. | e: I see. The subway has a station right in front of the restaurant.
+line: f | ja: じゃ、ちかてつで {行|い}きましょう。 | v: Vậy mình đi tàu điện ngầm nhé. | e: Then let's take the subway.
+o: バス / {電車|でんしゃ} / *ちかてつ / タクシー
+x: Xe buýt đông, ga tàu điện xa nhà hàng nên chọn tàu điện ngầm. | xe: The bus is crowded and the train station is far, so they pick the subway.
+@l
+ask: {男|おとこ}の{人|ひと}と {駅|えき}の {人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は きっぷを ぜんぶで {何|なん}まい {買|か}いますか。 | v: Một người đàn ông và nhân viên nhà ga đang nói chuyện. Người đàn ông mua tất cả mấy vé? | e: A man and a station clerk are talking. How many tickets will the man buy in total?
+line: m | ja: すみません、おとなの きっぷを {二|に}まい ください。 | v: Xin lỗi, cho tôi hai vé người lớn. | e: Excuse me, two adult tickets, please.
+line: f | ja: こどもの きっぷは いりませんか。 | v: Anh có cần vé trẻ em không ạ? | e: Do you need a child's ticket?
+line: m | ja: あ、{一|いち}まい おねがいします。こどもが {一人|ひとり} います。 | v: À, cho tôi một vé. Tôi có một đứa con. | e: Oh, one, please. I have one child.
+line: f | ja: はい。おとな {二|に}まいと こども {一|いち}まいですね。 | v: Vâng. Hai vé người lớn và một vé trẻ em nhỉ. | e: Yes. Two adults and one child.
+o: {二|に}まい / *{三|さん}まい / {四|よん}まい / {五|ご}まい
+x: Người lớn 2 vé cộng trẻ em 1 vé là 3 vé. | xe: Two adult tickets plus one child ticket makes three.
+@l
+ask: {男|おとこ}の{人|ひと}と {女|おんな}の{人|ひと}が レストランの {前|まえ}で {話|はな}して います。ふたりは これから {何|なに}を しますか。 | v: Một người đàn ông và một người phụ nữ đang nói chuyện trước nhà hàng. Bây giờ hai người sẽ làm gì? | e: A man and a woman are talking in front of a restaurant. What will they do now?
+line: f | ja: レストランは いっぱいですね。 | v: Nhà hàng đông kín nhỉ. | e: The restaurant is full.
+line: m | ja: ええ。{四十分|よんじゅっぷん}ぐらい まちますか。 | v: Ừ. Mình đợi khoảng bốn mươi phút nhé? | e: Yes. Shall we wait about forty minutes?
+line: f | ja: ほかの みせへ {行|い}きませんか。{駅|えき}の うらに ラーメンやが ありますよ。 | v: Mình đi quán khác nhé? Phía sau ga có quán ramen đấy. | e: Why don't we go to another place? There's a ramen shop behind the station.
+line: m | ja: いいですね。そうしましょう。 | v: Hay đấy. Làm vậy đi. | e: Good idea. Let's do that.
+o: *ほかの みせへ {行|い}きます / ここで まちます / うちへ かえります / {電車|でんしゃ}に のります
+x: Họ bỏ ý định đợi và chọn đi quán ramen khác. | xe: They drop the idea of waiting and go to another shop, the ramen place.
+
+@m point
+@l
+ask: {女|おんな}の{人|ひと}と {男|おとこ}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は どうして きのう スーパーへ {行|い}きませんでしたか。 | v: Một người phụ nữ và một người đàn ông đang nói chuyện. Vì sao hôm qua người đàn ông không đi siêu thị? | e: A woman and a man are talking. Why didn't the man go to the supermarket yesterday?
+line: f | ja: きのうは どうして スーパーへ {行|い}きませんでしたか。{雨|あめ}ですか。 | v: Hôm qua sao anh không đi siêu thị? Vì trời mưa à? | e: Why didn't you go to the supermarket yesterday? Was it the rain?
+line: m | ja: いいえ、{雨|あめ}じゃ ありません。スーパーが やすみでしたから。 | v: Không, không phải mưa. Vì siêu thị nghỉ. | e: No, it wasn't the rain. The supermarket was closed.
+o: *スーパーが やすみだったから / {雨|あめ}が ふって いたから / お{金|かね}が なかったから / {友|とも}だちと {会|あ}ったから
+x: Anh ấy phủ nhận lý do mưa; lý do thật là siêu thị nghỉ. | xe: He denies the rain; the real reason is that the supermarket was closed.
+@l
+ask: {男|おとこ}の{人|ひと}が レストランに {電話|でんわ}を して います。{男|おとこ}の{人|ひと}は あした {何人|なんにん}で レストランへ {行|い}きますか。 | v: Một người đàn ông gọi điện đến nhà hàng. Ngày mai anh ấy sẽ đến nhà hàng với mấy người? | e: A man is phoning a restaurant. How many people will go to the restaurant tomorrow?
+line: f | ja: はい、レストラン さくらです。 | v: Vâng, nhà hàng Sakura xin nghe. | e: Hello, this is Restaurant Sakura.
+line: m | ja: あしたの よる、{五人|ごにん}で {行|い}きたいです。 | v: Tối mai tôi muốn đến với năm người. | e: I'd like to come tomorrow evening with five people.
+line: f | ja: はい、{五人|ごにん}ですね。 | v: Vâng, năm người nhỉ. | e: Yes, five people.
+line: m | ja: あ、{友|とも}だちが {一人|ひとり} {来|き}ますから、{六人|ろくにん}に して ください。 | v: À, có thêm một người bạn đến nên cho tôi sáu người. | e: Oh, one more friend is coming, so please make it six.
+line: f | ja: はい、{六人|ろくにん}ですね。 | v: Vâng, sáu người nhỉ. | e: Yes, six people.
+o: {五人|ごにん} / *{六人|ろくにん} / {七人|!ななにん} / {八人|はちにん}
+x: Ban đầu 5 người, thêm 1 bạn nên đổi thành 6 người. | xe: First five, then one more friend comes, so it becomes six.
+@l
+ask: {男|おとこ}の{人|ひと}と {駅|えき}の {人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は {何時|なんじ}の {電車|でんしゃ}に のりますか。 | v: Một người đàn ông và nhân viên nhà ga đang nói chuyện. Người đàn ông sẽ đi chuyến tàu mấy giờ? | e: A man and a station clerk are talking. What time's train will the man take?
+line: m | ja: すみません、あさひえきへ {行|い}く {電車|でんしゃ}は {何時|なんじ}に ありますか。 | v: Xin lỗi, tàu đi ga Asahi có lúc mấy giờ ạ? | e: Excuse me, what time is the train to Asahi Station?
+line: f | ja: {九時|くじ}{十分|じゅっぷん}の {電車|でんしゃ}は もう でました。つぎは {九時|くじ}{四十分|よんじゅっぷん}です。 | v: Chuyến 9 giờ 10 đã chạy rồi. Chuyến tiếp theo là 9 giờ 40. | e: The 9:10 train has already left. The next one is at 9:40.
+line: m | ja: {九時|くじ}{四十分|よんじゅっぷん}ですね。ありがとうございます。 | v: 9 giờ 40 nhỉ. Cảm ơn chị. | e: 9:40, then. Thank you.
+o: {九時|くじ} / {九時十分|くじじゅっぷん} / *{九時四十分|くじよんじゅっぷん} / {十時|じゅうじ}
+x: 9:10 đã chạy mất, chuyến kế tiếp là 9:40. | xe: The 9:10 train already left; the next one is 9:40.
+@l
+ask: {男|おとこ}の{人|ひと}と みせの {人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は ぜんぶで いくら はらいますか。 | v: Một người đàn ông và nhân viên quán đang nói chuyện. Người đàn ông trả tất cả bao nhiêu tiền? | e: A man and a shop clerk are talking. How much will the man pay in total?
+line: m | ja: ラーメンを {二|ふた}つと、ぎょうざを {一|ひと}つ ください。 | v: Cho tôi hai bát ramen và một phần sủi cảo. | e: Two ramen and one order of gyoza, please.
+line: f | ja: はい。ラーメンは ひとつ {六百円|ろっぴゃくえん}、ぎょうざは {三百円|さんびゃくえん}です。 | v: Vâng. Ramen sáu trăm yên một bát, sủi cảo ba trăm yên. | e: Sure. Ramen is 600 yen each and gyoza is 300 yen.
+line: m | ja: はい、おねがいします。 | v: Vâng, nhờ chị. | e: Okay, please.
+o: {千二百円|せんにひゃくえん} / *{千五百円|せんごひゃくえん} / {千八百円|せんはっぴゃくえん} / {二千円|にせんえん}
+x: 600 x 2 + 300 = 1.500 yên. | xe: 600 x 2 + 300 = 1,500 yen.
+@l
+ask: {女|おんな}の{人|ひと}と {男|おとこ}の{人|ひと}が {話|はな}して います。{女|おんな}の{人|ひと}は どこで ひるごはんを {食|た}べますか。 | v: Một người phụ nữ và một người đàn ông đang nói chuyện. Người phụ nữ sẽ ăn trưa ở đâu? | e: A woman and a man are talking. Where will the woman eat lunch?
+line: m | ja: ひるごはんは どこで {食|た}べますか。{駅|えき}の {前|まえ}の レストランですか。 | v: Chị ăn trưa ở đâu? Ở nhà hàng trước ga à? | e: Where will you have lunch? At the restaurant in front of the station?
+line: f | ja: あそこは {高|たか}いですから、{駅|えき}の {中|なか}の しょくどうに します。 | v: Chỗ đó đắt nên tôi chọn nhà ăn trong ga. | e: It's expensive there, so I'll go to the cafeteria inside the station.
+line: m | ja: デパートの レストランも {安|やす}いですよ。 | v: Nhà hàng trong trung tâm thương mại cũng rẻ đấy. | e: The restaurant in the department store is cheap too.
+line: f | ja: そうですか。でも、しょくどうに します。 | v: Vậy à. Nhưng tôi vẫn chọn nhà ăn. | e: Is that so. Still, I'll go with the cafeteria.
+o: {駅|えき}の {前|まえ}の レストラン / デパートの レストラン / うち / *{駅|えき}の {中|なか}の しょくどう
+x: Chị chê nhà hàng trước ga đắt và vẫn giữ quyết định chọn nhà ăn trong ga. | xe: She finds the restaurant in front of the station expensive and sticks with the cafeteria inside the station.
+@l
+ask: {女|おんな}の{人|ひと}と {男|おとこ}の{人|ひと}が {話|はな}して います。{男|おとこ}の{人|ひと}は くだものの {中|なか}で {何|なに}が いちばん すきですか。 | v: Một người phụ nữ và một người đàn ông đang nói chuyện. Trong các loại trái cây, người đàn ông thích gì nhất? | e: A woman and a man are talking. Which fruit does the man like best?
+line: f | ja: ケンさんは くだものの {中|なか}で {何|なに}が いちばん すきですか。 | v: Anh Ken thích loại trái cây nào nhất? | e: Ken, which fruit do you like best?
+line: m | ja: みかんも すきですが、いちごが いちばん すきです。 | v: Tôi cũng thích quýt nhưng thích dâu tây nhất. | e: I like mandarins too, but I like strawberries best.
+line: f | ja: わたしは りんごが いちばん すきです。 | v: Còn tôi thích táo nhất. | e: I like apples best.
+o: *いちご / みかん / りんご / バナナ
+x: Anh Ken nói いちごが いちばん; りんご là món chị thích nhất. | xe: Ken says いちごが いちばん; りんご is the woman's favorite.
+
+@m hatsuwa
+@l
+ask: レストランで お{水|みず}が ほしいです。{何|なん}と {言|い}いますか。 | v: Ở nhà hàng, bạn muốn xin nước. Bạn nói gì? | e: At a restaurant you want some water. What do you say?
+scene: place:restaurant who:2 arrow:1 | v: Khách ngồi ở bàn, giơ tay gọi nhân viên. | e: A customer at a table raises a hand to call a waiter.
+opt: お{水|みず}を あげましょうか。 | v: Để tôi cho bạn nước nhé? | e: Shall I give you water?
+opt: *すみません、お{水|みず}を ください。 | v: Xin lỗi, cho tôi xin nước. | e: Excuse me, may I have some water?
+opt: お{水|みず}は いりません。 | v: Tôi không cần nước. | e: I don't need water.
+x: Xin thứ gì thì nói N を ください. あげましょうか là lời của người cho. | xe: To ask for something, say N を ください. あげましょうか is what the giver says.
+@l
+ask: {駅|えき}へ {行|い}く {道|みち}が わかりません。しらない {人|ひと}に ききます。{何|なん}と {言|い}いますか。 | v: Bạn không biết đường đến ga. Bạn hỏi một người lạ. Bạn nói gì? | e: You don't know the way to the station. You ask a stranger. What do you say?
+scene: place:street who:2 arrow:1 | v: Một người dừng lại hỏi đường người đi bên cạnh. | e: One person stops to ask a passerby for directions.
+opt: すみません、{駅|えき}は いくらですか。 | v: Xin lỗi, nhà ga giá bao nhiêu? | e: Excuse me, how much is the station?
+opt: すみません、{駅|えき}へ {行|い}きませんか。 | v: Xin lỗi, cùng đi ga không? | e: Excuse me, shall we go to the station?
+opt: *すみません、{駅|えき}は どこですか。 | v: Xin lỗi, nhà ga ở đâu ạ? | e: Excuse me, where is the station?
+x: Hỏi vị trí dùng どこですか. いくら hỏi giá; Vませんか là lời rủ. | xe: Ask for a location with どこですか. いくら asks a price; Vませんか is an invitation.
+@l
+ask: {友|とも}だちの うちで ごはんを {食|た}べます。{食|た}べる まえに {何|なん}と {言|い}いますか。 | v: Bạn ăn cơm ở nhà bạn mình. Trước khi ăn bạn nói gì? | e: You are eating at a friend's house. What do you say before eating?
+scene: place:house who:2 arrow:1 | v: Hai người ngồi vào bàn ăn trong nhà. | e: Two people sit down at a table in a house.
+opt: *いただきます。 | v: Mời mọi người ăn (trước bữa ăn). | e: Said before eating.
+opt: ごちそうさまでした。 | v: Cảm ơn vì bữa ăn (sau bữa ăn). | e: Said after eating.
+opt: いってきます。 | v: Con đi đây. | e: Said when leaving home.
+x: Trước bữa ăn nói いただきます; sau bữa ăn nói ごちそうさまでした. | xe: Before a meal say いただきます; after it say ごちそうさまでした.
+@l
+ask: バスの {中|なか}で、となりの せきが あいて います。{友|とも}だちに {何|なん}と {言|い}いますか。 | v: Trên xe buýt, ghế bên cạnh còn trống. Bạn nói gì với bạn mình? | e: On a bus, the seat next to you is empty. What do you say to your friend?
+scene: place:street who:2 arrow:1 | v: Hai người trên xe buýt, một người chỉ vào ghế trống. | e: Two people on a bus; one points to the empty seat.
+opt: ここに すわっては いけません。 | v: Không được ngồi ở đây. | e: You must not sit here.
+opt: ここは {高|たか}いですね。 | v: Ở đây đắt nhỉ. | e: It's expensive here.
+opt: *どうぞ、ここに すわって ください。 | v: Mời bạn ngồi đây. | e: Please sit here.
+x: Mời người khác ngồi: どうぞ + Vて ください. Vては いけません là cấm. | xe: To invite someone to sit: どうぞ + Vて ください. Vては いけません is a prohibition.
+@l
+ask: せんせいの はなしが よく わかりませんでした。{何|なん}と {言|い}いますか。 | v: Bạn không hiểu rõ lời thầy cô nói. Bạn nói gì? | e: You didn't understand what the teacher said. What do you say?
+scene: place:classroom who:2 arrow:1 | v: Một học sinh giơ tay hỏi thầy giáo đứng trước bảng. | e: A student raises a hand to ask the teacher at the board.
+opt: おなじ ことを ならいました。 | v: Em đã học điều giống vậy. | e: I learned the same thing.
+opt: *もう いちど おねがいします。 | v: Xin thầy nói lại một lần nữa. | e: One more time, please.
+opt: どういたしまして。 | v: Không có gì. | e: You're welcome.
+x: Muốn nghe lại thì nói もう いちど おねがいします. どういたしまして là đáp lại lời cảm ơn. | xe: To ask for a repeat say もう いちど おねがいします. どういたしまして answers thanks.
+
+@m sokuji
+@l
+line: f | ja: いらっしゃいませ。{何人|なんにん}ですか。 | v: Xin chào quý khách. Mấy người ạ? | e: Welcome. How many in your party?
+opt: {二|に}じです。 | v: Hai giờ. | e: It's two o'clock.
+opt: {二|に}まいです。 | v: Hai tờ. | e: Two sheets.
+opt: *{二人|ふたり}です。 | v: Hai người. | e: Two people.
+x: 何人 hỏi số người, trả lời bằng ふたり. | xe: 何人 asks how many people; answer with ふたり.
+@l
+line: m | ja: あの みせの ラーメンは どうでしたか。 | v: Mì ramen của quán đó thế nào? | e: How was the ramen at that shop?
+opt: *とても おいしかったです。 | v: Rất ngon. | e: It was very tasty.
+opt: ラーメンを {食|た}べます。 | v: Tôi ăn ramen. | e: I eat ramen.
+opt: {友|とも}だちと {行|い}きます。 | v: Tôi đi với bạn. | e: I'll go with a friend.
+x: どうでしたか hỏi cảm nhận, trả lời bằng tính từ. | xe: どうでしたか asks for an impression; answer with an adjective.
+@l
+line: f | ja: この バスは {駅|えき}に とまりますか。 | v: Xe buýt này có dừng ở ga không? | e: Does this bus stop at the station?
+opt: はい、バスです。 | v: Vâng, là xe buýt. | e: Yes, it's a bus.
+opt: *ええ、とまりますよ。 | v: Có, nó dừng đấy. | e: Yes, it does.
+opt: いいえ、{買|か}いました。 | v: Không, tôi đã mua. | e: No, I bought it.
+x: Câu hỏi Có/Không thì trả lời ええ hoặc いいえ kèm động từ phù hợp. | xe: Answer a yes/no question with ええ or いいえ plus a fitting verb.
+@l
+line: m | ja: コーヒーは ホットに しますか、アイスに しますか。 | v: Cà phê nóng hay đá ạ? | e: Would you like your coffee hot or iced?
+opt: コーヒーが すきです。 | v: Tôi thích cà phê. | e: I like coffee.
+opt: ケーキを おねがいします。 | v: Cho tôi bánh. | e: A cake, please.
+opt: *アイスに します。 | v: Tôi chọn đá. | e: I'll have it iced.
+x: Câu hỏi chọn A か B か thì chọn một: アイスに します. | xe: For an A か B か question, pick one: アイスに します.
+@l
+line: f | ja: ここに すわっても いいですか。 | v: Tôi ngồi đây được không? | e: May I sit here?
+opt: はい、すわりました。 | v: Vâng, tôi đã ngồi. | e: Yes, I sat down.
+opt: *ええ、どうぞ。 | v: Vâng, xin mời. | e: Sure, go ahead.
+opt: いいえ、すわりません。 | v: Không, tôi sẽ không ngồi. | e: No, I won't sit.
+x: Xin phép Vても いいですか thì đồng ý bằng ええ、どうぞ. | xe: Answer a Vても いいですか request with ええ、どうぞ.
+@l
+line: m | ja: もう ひるごはんを {食|た}べましたか。 | v: Bạn đã ăn trưa chưa? | e: Have you eaten lunch yet?
+opt: *いいえ、まだです。 | v: Chưa, vẫn chưa. | e: No, not yet.
+opt: いいえ、おいしいです。 | v: Không, ngon. | e: No, it's tasty.
+opt: はい、これからです。 | v: Vâng, bây giờ mới bắt đầu. | e: Yes, from now.
+x: もう ～ましたか: chưa làm thì đáp いいえ、まだです. | xe: For もう ～ましたか, if not yet say いいえ、まだです.

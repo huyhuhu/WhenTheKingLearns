@@ -1,0 +1,142 @@
+# Kho Đột kích A: kanji, hyoki, bunmyaku, iikae, bunpou, kumitate và đọc hiểu.
+
+@raid
+
+@m kanji
+q: <{今月|こんげつ}>は {雨|あめ}の {日|ひ}が {多|おお}いです。 | o: こんがつ / *こんげつ / いまつき / こんつき | t: Tháng này có nhiều ngày mưa. | te: There are many rainy days this month. | x: 今 đọc こん, 月 đọc げつ khi nói "tháng". Đừng đọc がつ: がつ chỉ đi sau số, như 一月. | xe: 今 is こん and 月 is げつ in this word. がつ only follows a number, as in 一月. | w: 今月
+q: <{八日|ようか}>に {友|とも}だちと {会|あ}います。 | o: はちにち / やっか / はつか / *ようか | t: Ngày mùng 8 tôi gặp bạn. | te: I'm meeting a friend on the 8th. | x: Ngày 8 đọc ようか (bất quy tắc). はつか là ngày 20 nên rất dễ nhầm. | xe: The 8th is ようか (irregular). はつか is the 20th, so it is an easy mix-up. | w: 八日
+q: <{外国|がいこく}>の {友|とも}だちが {来|き}ます。 | o: *がいこく / そとくに / げこく / がいごく | t: Bạn ở nước ngoài sẽ đến. | te: A friend from abroad is coming. | x: 外 đọc がい, 国 đọc こく (không đục thành ごく). | xe: 外 is がい and 国 is こく, with no voicing to ごく. | w: 外国
+q: <{少|すこ}し> {話|はな}しませんか。 | o: すくし / しょうし / *すこし / すこす | t: Mình nói chuyện một chút nhé? | te: Shall we talk for a little while? | x: 少し = すこし. 少ない mới đọc すくない, đừng lẫn hai từ. | xe: 少し is すこし. 少ない is a different word, すくない. | w: 少し
+q: <{二十日|はつか}>は {休|やす}みです。 | o: ふつか / *はつか / はたち / にじゅうか | t: Ngày 20 là ngày nghỉ. | te: The 20th is a day off. | x: Ngày 20 đọc はつか. はたち là 20 tuổi, ふつか là ngày 2. | xe: The 20th is はつか. はたち means twenty years old and ふつか is the 2nd. | w: 二十日
+q: <{一人|ひとり}>で えいがを {見|み}に {行|い}きました。 | o: ひとつ / いちひと / ふたり / *ひとり | t: Tôi đã đi xem phim một mình. | te: I went to see a movie by myself. | x: 一人 = ひとり (1 người). ふたり là 二人, ひとつ là 一つ (1 cái). | xe: 一人 is ひとり (one person). ふたり is 二人 and ひとつ is 一つ (one thing). | w: 一人
+q: お<{金|かね}>が ありません。 | o: *かね / きん / かん / かな | t: Tôi không có tiền. | te: I have no money. | x: Khi nói "tiền" 金 đọc かね (お金). きん là vàng hoặc thứ Sáu. | xe: 金 is かね in お金 (money). きん means gold or Friday. | w: お金
+q: <{四時|よじ}>に おきます。 | o: よんじ / しじ / *よじ / よじかん | t: Tôi dậy lúc 4 giờ. | te: I get up at four o'clock. | x: 4 giờ là よじ. Bẫy: số 4 trước 時 không đọc よん hay し. | xe: Four o'clock is よじ. Trap: the 4 before 時 is neither よん nor し.
+
+@m hyoki
+q: <しろ>い シャツを {買|か}いました。 | o: {百|ひゃく} / {目|め} / *{白|しろ} / {日|ひ} | t: Tôi đã mua một chiếc áo sơ mi trắng. | te: I bought a white shirt. | x: しろ = 白. 百 (ひゃく) chỉ hơn 白 một nét nên dễ nhìn nhầm. | xe: しろ is 白. 百 (ひゃく) has just one extra stroke, so it is easy to misread. | w: 白い
+q: <あし>が いたいです。 | o: *{足|あし} / {手|て} / {口|くち} / {耳|みみ} | t: Chân tôi đau. | te: My leg hurts. | x: あし = 足 (chân). 手 là tay (て). | xe: あし is 足 (leg, foot). 手 is the hand (て). | w: 足
+q: {友|とも}だちと <さかな>を {食|た}べます。 | o: {水|みず} / *{魚|さかな} / {花|はな} / {雨|あめ} | t: Tôi ăn cá cùng bạn. | te: I eat fish with a friend. | x: さかな = 魚. 花 (はな) là hoa, hai chữ khác nghĩa hoàn toàn. | xe: さかな is 魚. 花 (はな) means flower and is quite different. | w: 魚
+q: あの <かわ>で {友|とも}だちと あそびました。 | o: {三|さん} / {山|やま} / {水|みず} / *{川|かわ} | t: Tôi đã chơi với bạn ở con sông kia. | te: I played with a friend at that river. | x: かわ = 川. 三 (さん) trông gần giống nhưng chỉ có ba nét ngang. | xe: かわ is 川. 三 (さん) looks similar but is three horizontal lines. | w: 川
+q: <にし>の ほうに {山|やま}が {見|み}えます。 | o: {北|きた} / *{西|にし} / {四|し} / {南|みなみ} | t: Phía tây nhìn thấy núi. | te: You can see mountains to the west. | x: にし = 西. 四 (し/よん) trông giống 西 nhưng là số 4. | xe: にし is 西. 四 (し/よん) looks like 西 but is the number four. | w: 西
+q: <でんしゃ>で {学校|がっこう}へ {行|い}きます。 | o: {電話|でんわ} / {電気|でんき} / *{電車|でんしゃ} / {会社|かいしゃ} | t: Tôi đi học bằng tàu điện. | te: I go to school by train. | x: でんしゃ = 電車. Cùng có 電 nhưng 電話 là điện thoại, 電気 là điện. | xe: でんしゃ is 電車. 電話 (phone) and 電気 (electricity) share 電 but differ in meaning. | w: 電車
+q: <あたらしい> かばんを {買|か}いました。 | o: *{新|あたら}しい / {古|ふる}い / {安|やす}い / {高|たか}い | t: Tôi đã mua một chiếc túi mới. | te: I bought a new bag. | x: あたらしい = 新しい. Chữ 新 có 立 và 木, đừng nhầm với 古い (cũ). | xe: あたらしい is 新しい. Do not mix it up with 古い (old). | w: 新しい
+q: ここで ゆっくり <はなしましょう>。 | o: {読|よ}みましょう / {聞|き}きましょう / {見|み}ましょう / *{話|はな}しましょう | t: Ở đây mình nói chuyện thong thả nhé. | te: Let's talk slowly here. | x: はなす = 話す (nói chuyện). 読む, 聞く, 見る là đọc, nghe, xem. | xe: はなす is 話す (talk). 読む, 聞く, 見る mean read, listen, look. | w: 話す
+
+@m bunmyaku
+q: あついですから、エアコンを () ください。 | o: あけて / けして / *つけて / しめて | t: Trời nóng nên hãy bật máy lạnh lên. | te: It's hot, so please turn on the air conditioner. | x: Máy móc, đèn thì bật là つける. けす là tắt, あける/しめる dùng cho cửa. | xe: Machines and lights are turned on with つける. けす turns off; あける/しめる are for doors and windows. | w: つける
+q: つかれましたから、ここで すこし () ましょう。 | o: *やすみ / あらい / ならい / うり | t: Mệt rồi nên mình nghỉ một chút ở đây nhé. | te: I'm tired, so let's rest here for a bit. | x: つかれた thì nghỉ (やすむ). Thể ましょう dùng gốc やすみ. | xe: When tired you rest (やすむ). ましょう attaches to the stem やすみ. | w: 休む
+q: {友|とも}だちに てがみを {三|さん}() かきました。 | o: ほん / さつ / だい / *まい | t: Tôi đã viết ba lá thư cho bạn. | te: I wrote three letters to a friend. | x: Thư, giấy là vật mỏng nên đếm bằng まい. ほん (vật dài) và さつ (sách) sai. | xe: Letters and paper are flat, counted with まい. ほん (long things) and さつ (books) are wrong.
+q: かぜを ひいて、() を のみました。 | o: えんぴつ / *くすり / くつ / ぼうし | t: Tôi bị cảm nên đã uống thuốc. | te: I caught a cold, so I took medicine. | x: のむ đi với đồ uống hoặc くすり (thuốc). Thuốc uống cũng dùng のむ, không phải たべる. | xe: のむ goes with drinks and also くすり (medicine). Medicine uses のむ, not たべる.
+q: この にもつは () ですから、ひとりで もてません。 | o: かるい / ひくい / *おもい / うすい | t: Hành lý này nặng nên một mình tôi không mang nổi. | te: This luggage is heavy, so I can't carry it by myself. | x: Không mang nổi một mình thì là nặng (おもい). かるい là nhẹ, trái nghĩa. | xe: If you can't carry it alone, it's heavy (おもい). かるい means light, the opposite. | w: 重い
+q: あの みせは やすくて おいしいですから、いつも () です。 | o: *にぎやか / ひま / しずか / きれい | t: Quán đó rẻ và ngon nên lúc nào cũng đông vui. | te: That shop is cheap and tasty, so it's always lively. | x: Quán rẻ và ngon thì đông khách: にぎやか. ひま (rảnh) và しずか (yên tĩnh) trái với ý. | xe: A cheap, tasty shop is busy: にぎやか. ひま (quiet, free) and しずか (calm) contradict this. | w: にぎやか
+q: しゅくだいが () から、きょうは どこへも いけません。 | o: すくない / *おおい / ひくい / かるい | t: Bài tập nhiều nên hôm nay tôi không đi đâu được. | te: I have a lot of homework, so I can't go anywhere today. | x: Không đi đâu được vì bài tập nhiều (おおい). すくない là ít, ngược nghĩa. | xe: You can't go out because there is a lot of homework (おおい). すくない means few, the opposite. | w: 多い
+q: {雨|あめ}が ふって いますから、() を さして ください。 | o: くつ / ぼうし / かばん / *かさ | t: Trời đang mưa nên hãy che ô. | te: It's raining, so please put up an umbrella. | x: かさを さす = che ô. くつ đi với はく, ぼうし đi với かぶる. | xe: かさを さす means to hold up an umbrella. くつ goes with はく and ぼうし with かぶる. | w: 傘
+
+@m iikae
+q: <{先週|せんしゅう}>、えいがを {見|み}ました。 | o: *この まえの しゅうに / つぎの しゅうに / この しゅうに / ふつか まえに | t: Tuần trước tôi đã xem phim. | te: I saw a movie last week. | x: 先週 = tuần trước (この まえの しゅう). つぎの しゅう là tuần sau (来週). | xe: 先週 is last week (この まえの しゅう). つぎの しゅう is next week (来週). | w: 先週
+q: この へやは <せまいです>。 | o: ひろいです / *ひろく ありません / あかるいです / あかるく ありません | t: Căn phòng này chật. | te: This room is small. | x: せまい (chật) = ひろく ありません (không rộng). ひろいです là nghĩa ngược lại. | xe: せまい (cramped) means ひろく ありません (not spacious). ひろいです is the opposite. | w: 狭い
+q: あしたは <{学校|がっこう}が やすみです>。 | o: がっこうが あります / がっこうで べんきょうします / *がっこうへ いきません / がっこうへ いきます | t: Ngày mai trường nghỉ. | te: School is closed tomorrow. | x: Trường nghỉ thì không đi học (いきません). Bẫy: やすみ ở đây là ngày nghỉ, không phải "nghỉ ngơi". | xe: If school is closed, you don't go (いきません). Trap: やすみ here means a day off, not "rest".
+q: ユキさんは <りょうりが じょうずです>。 | o: りょうりを つくる ことが できません / りょうりが きらいです / りょうりを たべる ことが できません / *おいしい りょうりを つくる ことが できます | t: Yuki nấu ăn giỏi. | te: Yuki is good at cooking. | x: じょうず = làm tốt, làm được giỏi. Đáp án đúng nói chị ấy nấu được món ngon. | xe: じょうず means skilled. The correct option says she can make tasty dishes.
+q: わたしは <まいあさ> しんぶんを {読|よ}みます。 | o: *あさは いつも / あさは ときどき / ひるは いつも / きのうの あさ | t: Sáng nào tôi cũng đọc báo. | te: I read the newspaper every morning. | x: まいあさ = あさは いつも (buổi sáng lúc nào cũng). ときどき chỉ là thỉnh thoảng. | xe: まいあさ means あさは いつも (always in the morning). ときどき only means sometimes. | w: 毎朝
+q: この テストは <やさしいです>。 | o: むずかしいです / ながく ありません / *むずかしく ありません / あたらしく ありません | t: Bài kiểm tra này dễ. | te: This test is easy. | x: やさしい (dễ) = むずかしく ありません (không khó). Đừng chọn むずかしいです, trái nghĩa. | xe: やさしい (easy) means むずかしく ありません (not difficult). むずかしいです is the opposite. | w: 易しい
+
+@m bunpou
+q: きのうは {雨|あめ}でしたから、どこ()、いきませんでした。 | o: を / で / *も / が | t: Hôm qua trời mưa nên tôi không đi đâu cả. | te: It rained yesterday, so I didn't go anywhere. | x: "Không ... đâu cả" dùng どこ + も + phủ định. Đừng dùng を/が. | xe: "Not anywhere" is どこ + も + a negative verb. を/が do not work. | g: 5-5
+q: くだものの {中|なか}() りんごが いちばん すきです。 | o: に / *で / が / を | t: Trong các loại trái cây, tôi thích táo nhất. | te: Of all fruits, I like apples best. | x: "Trong phạm vi ... nhất" dùng 〜の {中|なか}で. Bẫy: nhiều người chọn に vì liên tưởng "ở trong". | xe: "Out of ..." uses 〜の中で. A common trap is に, from thinking "inside". | g: 9-4
+q: {先生|せんせい}の {話|はなし}() わかりません。 | o: を / に / で / *が | t: Tôi không hiểu lời thầy nói. | te: I don't understand what the teacher says. | x: わかる đi với が, không dùng を như động từ thường. | xe: わかる takes が, not を like most verbs. | g: 8-3
+q: ユキさんは () ひとです。 | o: *しんせつな / しんせつの / しんせつに / しんせつだ | t: Yuki là người tốt bụng. | te: Yuki is a kind person. | x: な-adj đứng trước danh từ thì thêm な: しんせつな ひと. Không dùng の hay だ. | xe: A な-adjective before a noun takes な: しんせつな ひと. Not の or だ. | g: 6-5
+q: へやの なかでは くつを () ください。 | o: はいて / はかなくて / *はかないで / はかなかった | t: Trong phòng xin đừng đi giày. | te: Please don't wear shoes in the room. | x: "Xin đừng ..." là Vない + で ください. はく → はかない. | xe: "Please don't ..." is V-ない + で ください. はく becomes はかない. | g: 13-2
+q: あしたは はやく おきなければ ()。 | o: いけます / *なりません / ありません / できません | t: Ngày mai tôi phải dậy sớm. | te: I have to get up early tomorrow. | x: "Phải làm" là Vなければ なりません (hoặc いけません). Không có なければ ありません. | xe: "Have to" is V-なければ なりません (or いけません). なければ ありません does not exist. | g: 13-3
+q: ごはんを () まえに、てを あらいます。 | o: *たべる / たべた / たべて / たべない | t: Trước khi ăn cơm, tôi rửa tay. | te: I wash my hands before eating. | x: 〜まえに luôn đi với thể từ điển, kể cả khi việc đã xảy ra trong quá khứ. | xe: 〜まえに always takes the dictionary form, even for past events. | g: 14-4
+q: 「しゅくだいは もう しましたか。」「いいえ、まだ ()。」 | o: しません / しませんでした / しました / *して いません | t: "Em làm bài tập chưa?" "Chưa, em vẫn chưa làm." | te: "Have you done your homework yet?" "No, not yet." | x: "Chưa làm" là まだ Vて いません. Không dùng しません hay しませんでした. | xe: "Not yet" is まだ V-て いません. しません and しませんでした do not fit. | g: 15-5
+q: ひまな ()、えいがを みに いきます。 | o: から / まえ / *とき / あと | t: Lúc rảnh, tôi đi xem phim. | te: When I'm free, I go to see movies. | x: "Khi ..." sau な-adj dùng 〜な とき. まえ/あと cần động từ, không ghép với ひまな. | xe: "When ..." after a な-adjective is 〜な とき. まえ/あと need a verb, not ひまな. | g: 16-5
+q: にちようびは せんたくを したり、かいものに () します。 | o: いった / いって / いく / *いったり | t: Chủ nhật tôi lúc thì giặt đồ, lúc thì đi mua sắm. | te: On Sundays I do laundry, go shopping, and so on. | x: Vたり Vたり します cần lặp lại たり ở cả hai động từ. | xe: Vたり Vたり します needs たり on both verbs. | g: 15-3
+
+@m kumitate
+q: ここで 《しゃしんを/とって/は/いけません》。 | star: 2 | o: は / *とって / いけません / しゃしんを | t: Ở đây không được chụp ảnh. | te: You must not take photos here. | x: Câu đúng: しゃしんを とっては いけません. Mảnh ở ★ là とって. | xe: Correct order: しゃしんを とっては いけません. The ★ piece is とって. | g: 11-5
+q: あしたは 《{雨|あめ}/に/なる/でしょう》。 | star: 3 | o: でしょう / に / *なる / {雨|あめ} | t: Ngày mai chắc là trời sẽ mưa. | te: It will probably rain tomorrow. | x: Câu đúng: 雨に なる でしょう. Mảnh ở ★ là なる. | xe: Correct order: 雨に なる でしょう. The ★ piece is なる. | g: 16-4
+q: わたしは 《{日本語|にほんご}/を/{話|はな}す/ことが》 できます。 | star: 1 | o: ことが / {話|はな}す / を / *{日本語|にほんご} | t: Tôi nói được tiếng Nhật. | te: I can speak Japanese. | x: Câu đúng: 日本語を 話す ことが できます. Mảnh ở ★ là 日本語. | xe: Correct order: 日本語を 話す ことが できます. The ★ piece is 日本語. | g: 14-2
+q: きょうは 《どこ/へも/{行|い}きたく/ありません》。 | star: 4 | o: へも / {行|い}きたく / どこ / *ありません | t: Hôm nay tôi không muốn đi đâu cả. | te: I don't want to go anywhere today. | x: Câu đúng: どこへも 行きたく ありません. Mảnh ở ★ là ありません. | xe: Correct order: どこへも 行きたく ありません. The ★ piece is ありません. | g: 5-5/10-2
+q: {先生|せんせい}に 《しつもんを/して/も/いいですか》？ | star: 3 | o: いいですか / しつもんを / *も / して | t: Em hỏi thầy một câu được không ạ? | te: May I ask the teacher a question? | x: Câu đúng: しつもんを しても いいですか. Mảnh ở ★ là も. | xe: Correct order: しつもんを しても いいですか. The ★ piece is も. | g: 11-4
+q: ごはんを 《{食|た}べた/あとで/シャワーを/あびます》。 | star: 2 | o: *あとで / {食|た}べた / あびます / シャワーを | t: Ăn cơm xong tôi tắm vòi sen. | te: After eating I take a shower. | x: Câu đúng: ごはんを 食べた あとで シャワーを あびます. Mảnh ở ★ là あとで. | xe: Correct order: ごはんを 食べた あとで シャワーを あびます. The ★ piece is あとで. | g: 15-4
+
+@m bunshou
+@text
+title: わたしの しゅうまつ
+p: わたしは いつも ともだち[1] かいものに {行|い}きます。きのうは デパート[2] あおい セーターを {買|か}いました。
+p: セーターは {高|たか}かったです[3]、とても きれいですから、うれしいです。
+p: {来週|らいしゅう}は ともだちの たんじょうびです。プレゼントに ケーキを [4]です。
+tr: Cuối tuần của tôi. Tôi luôn đi mua sắm với bạn. Hôm qua tôi mua một chiếc áo len màu xanh ở cửa hàng bách hóa. Áo đắt nhưng rất đẹp nên tôi vui. Tuần sau là sinh nhật bạn tôi. Tôi muốn làm bánh làm quà. | My weekend. I always go shopping with a friend. Yesterday I bought a blue sweater at a department store. It was expensive, but it is very pretty, so I'm happy. Next week is my friend's birthday. I want to make a cake as a present.
+q: [1] | o: に / を / *と / が | x: "Đi mua sắm cùng bạn" là ともだちと. に/を/が không hợp với ý đi cùng. | xe: "Go shopping with a friend" is ともだちと. に/を/が do not express going together. | g: 5-1
+q: [2] | o: *で / を / と / が | x: Nơi diễn ra hành động mua sắm dùng で: デパートで. | xe: The place where an action happens takes で: デパートで. | g: 4-5
+q: [3] | o: から / まで / *が / も | x: "Đắt nhưng đẹp" hai vế trái ý nên dùng が. から (vì) sẽ vô lý. | xe: "Expensive but pretty" contrasts, so use が. から (because) makes no sense here. | g: 8-4
+q: [4] | o: つくりに / つくって / *つくりたい / つくる | x: "Muốn làm" là Vたい: つくりたいです. Các dạng khác không đi với です ở đây. | xe: "Want to make" is V-たい: つくりたいです. The other forms do not work before です here. | g: 10-2
+
+@text
+title: やすみの ひ
+p: きのうは やすみでした。あさは {雨|あめ}でしたが、{午後|ごご}は いい {天気|てんき}[1] なりました。ともだちと {山|やま}へ {行|い}きました。
+p: {山|やま}の うえは、まち[2] ずっと さむかったです。かえる [3]、ともだちと ラーメンを {食|た}べました。
+p: とても [4] {一日|いちにち}でした。
+tr: Ngày nghỉ. Hôm qua là ngày nghỉ. Buổi sáng trời mưa nhưng buổi chiều trời đẹp lên. Tôi đã đi núi cùng bạn. Trên núi lạnh hơn nhiều so với thành phố. Trước khi về, tôi ăn mì ramen với bạn. Đó là một ngày rất vui. | A day off. Yesterday was a day off. It rained in the morning, but the weather turned nice in the afternoon. I went to the mountains with a friend. It was much colder at the top than in town. Before going home, I ate ramen with my friend. It was a very fun day.
+q: [1] | o: *に / が / を / で | x: "Trở nên ..." dùng N に なります: いい てんきに なりました. | xe: "Become ..." uses N に なります: いい てんきに なりました. | g: 16-3
+q: [2] | o: から / まで / だけ / *より | x: So sánh hơn dùng より: まちより ずっと さむい (lạnh hơn thành phố nhiều). | xe: Comparison uses より: まちより ずっと さむい (much colder than town). | g: 9-1
+q: [3] | o: *まえに / あとで / から / だけ | x: かえる (từ điển) + まえに = "trước khi về". あとで phải đi với Vた. | xe: かえる (dictionary form) + まえに means "before going home". あとで needs Vた. | g: 14-4
+q: [4] | o: *たのしい / たのしく / たのしいな / たのしくて | x: Tính từ い bổ nghĩa danh từ giữ nguyên dạng từ điển: たのしい 一日. | xe: An い-adjective modifying a noun stays in dictionary form: たのしい 一日. | g: 6-5
+
+@m tanbun
+@text
+p: ケンタさんへ
+p: {来週|らいしゅう}の きんようびに うちで パーティーを します。{六時|ろくじ}に {来|き}て ください。のみものは わたしが {買|か}いますから、おかしを {買|か}って きて ください。
+p: ユキ
+tr: Gửi Kenta. Thứ Sáu tuần sau mình tổ chức tiệc ở nhà. Hãy đến lúc 6 giờ. Đồ uống mình sẽ mua nên cậu mua giúp bánh kẹo mang đến nhé. Yuki | To Kenta. We're having a party at my place next Friday. Please come at six. I'll buy the drinks, so please buy some sweets and bring them. Yuki
+q: ケンタさんは パーティーに なにを もって いきますか。 | o: *おかし / のみもの / おかしと のみもの / なにも もって いきません | x: Đồ uống Yuki mua; Kenta chỉ cần mua bánh kẹo mang đi. | xe: Yuki buys the drinks; Kenta only needs to bring sweets.
+@text
+p: きょうは {九時|くじ}に {学校|がっこう}へ {行|い}きました。{日本語|にほんご}の じゅぎょうが {二時間|にじかん} ありました。ひるごはんの あとで、ともだちと としょかんで べんきょうしました。{四時|よじ}に うちへ かえりました。
+tr: Hôm nay tôi đến trường lúc 9 giờ. Có hai tiếng học tiếng Nhật. Sau bữa trưa, tôi học với bạn ở thư viện. Tôi về nhà lúc 4 giờ. | Today I went to school at nine. I had two hours of Japanese class. After lunch I studied with a friend at the library. I went home at four.
+q: 「わたし」は {何時|なんじ}に うちへ かえりましたか。 | o: {二時|にじ} / {三時|さんじ} / *{四時|よじ} / {五時|ごじ} | x: Bài viết "4 giờ về nhà". 二時間 là hai tiếng học, không phải giờ về. | xe: The text says "went home at four". 二時間 is the length of class, not the time of leaving.
+@text
+p: ケンタへ
+p: {母|はは}は かいものに {行|い}って きます。ごはんは れいぞうこの {中|なか}に あります。{食|た}べる まえに、{手|て}を あらって ください。しゅくだいは ごはんの あとで して ください。{六時|ろくじ}に かえります。
+tr: Gửi Kenta. Mẹ đi mua sắm một lát rồi về. Cơm ở trong tủ lạnh. Trước khi ăn, con rửa tay nhé. Bài tập thì làm sau bữa cơm. Mẹ về lúc 6 giờ. | To Kenta. I'm going shopping and will be back. Your meal is in the fridge. Wash your hands before you eat. Do your homework after the meal. I'll be home at six.
+q: ケンタさんは ごはんの あとで なにを しますか。 | o: かいものに いきます / *しゅくだいを します / てを あらいます / ごはんを つくります | x: Rửa tay là trước khi ăn; sau bữa cơm là làm bài tập. | xe: Washing hands comes before eating; after the meal he does homework.
+@text
+p: ユキさんへ
+p: {先月|せんげつ}、{日本|にほん}の {北|きた}に {行|い}きました。とても さむくて、ゆきが たくさん ふって いました。でも、{食|た}べものが おいしくて、{人|ひと}も やさしかったです。また {行|い}きたいです。
+p: リン
+tr: Gửi Yuki. Tháng trước tôi đã đến phía bắc Nhật Bản. Trời rất lạnh và tuyết rơi nhiều. Nhưng đồ ăn ngon, người dân cũng tốt bụng. Tôi muốn đi lần nữa. Linh | To Yuki. Last month I went to the north of Japan. It was very cold and a lot of snow was falling. But the food was delicious and the people were kind. I want to go again. Linh
+q: リンさんは どうして また {行|い}きたいですか。 | o: ゆきが すきですから / さむく ありませんでしたから / ともだちが いますから / *たべものが おいしくて、ひとも やさしかったですから | x: Lý do nằm sau でも: đồ ăn ngon và người tốt. Bẫy: "tuyết" và "lạnh" chỉ là điều kiện, không phải lý do. | xe: The reason follows でも: tasty food and kind people. Trap: the snow and cold are just conditions, not reasons.
+
+@m chuubun
+@text
+p: わたしは まいあさ {六時|ろくじ}に おきて、いぬと さんぽに {行|い}きます。いぬの なまえは ポチです。ポチは {大|おお}きいですが、とても しずかです。
+p: {七時|しちじ}に かぞくで あさごはんを {食|た}べます。{父|ちち}は コーヒーだけ のみますが、{母|はは}と わたしは パンと たまごを {食|た}べます。
+p: {八時|はちじ}に いえを でて、でんしゃで {学校|がっこう}へ {行|い}きます。{学校|がっこう}まで {三十分|さんじゅっぷん} かかります。
+tr: Sáng nào tôi cũng dậy lúc 6 giờ và đi dạo với chó. Con chó tên là Pochi. Pochi to nhưng rất ngoan và yên lặng. Lúc 7 giờ cả nhà ăn sáng. Bố chỉ uống cà phê, còn mẹ và tôi ăn bánh mì và trứng. Lúc 8 giờ tôi ra khỏi nhà và đi tàu điện đến trường. Đến trường mất 30 phút. | Every morning I get up at six and go for a walk with my dog. The dog's name is Pochi. Pochi is big, but very quiet. At seven the family eats breakfast. My father only drinks coffee, but my mother and I eat bread and eggs. At eight I leave the house and go to school by train. It takes thirty minutes to school.
+q: コーヒーだけ のむのは だれですか。 | o: わたし / *ちち / はは / ポチ | x: "Bố chỉ uống cà phê". Mẹ và "tôi" ăn bánh mì và trứng. | xe: "My father only drinks coffee". My mother and "I" eat bread and eggs.
+q: 「わたし」は うちを でて、{学校|がっこう}まで {何分|なんぷん} かかりますか。 | o: {十分|じゅっぷん} / {二十分|にじゅっぷん} / *{三十分|さんじゅっぷん} / {四十分|よんじゅっぷん} | x: Câu cuối: đến trường mất 30 phút. | xe: The last sentence says it takes thirty minutes to school.
+@text
+p: ケンタさんは {先月|せんげつ}から {駅|えき}の {前|まえ}の レストランで はたらいて います。げつようびから きんようびまで、{午後|ごご}{五時|ごじ}から {九時|くじ}までです。どようびと にちようびは やすみです。
+p: しごとの あとで、ケンタさんは レストランで ごはんを {食|た}べる ことが できます。おかねは いりません。
+p: ケンタさんは {来月|らいげつ}、{国|くに}へ かえります。ですから、ここで はたらくのは {今月|こんげつ}までです。
+tr: Kenta làm việc ở một nhà hàng trước ga từ tháng trước. Từ thứ Hai đến thứ Sáu, anh làm từ 5 giờ chiều đến 9 giờ tối. Thứ Bảy và Chủ nhật là ngày nghỉ. Sau giờ làm, Kenta có thể ăn cơm ở nhà hàng và không mất tiền. Tháng sau Kenta về nước, vì vậy anh chỉ làm ở đây đến hết tháng này. | Kenta has worked at a restaurant in front of the station since last month. From Monday to Friday he works from 5 p.m. to 9 p.m. Saturday and Sunday are days off. After work, Kenta can eat at the restaurant, and it costs nothing. Next month Kenta goes back to his country, so he works here only until the end of this month.
+q: ケンタさんは いつ はたらきますか。 | o: *げつようびから きんようびまで / まいにち / どようびと にちようび / ひるから よるまで | x: Đoạn 1: làm từ thứ Hai đến thứ Sáu. Thứ Bảy, Chủ nhật nghỉ. | xe: Paragraph 1: he works Monday to Friday. Saturday and Sunday are off.
+q: ケンタさんは いつまで この レストランで はたらきますか。 | o: {今週|こんしゅう}まで / *{今月|こんげつ}まで / {来月|らいげつ}まで / {来年|らいねん}まで | x: Đoạn 3: anh chỉ làm đến hết tháng này. 来月 là tháng anh về nước. | xe: Paragraph 3: he works only until the end of this month. 来月 is when he goes home.
+
+@m jouhou
+@text
+title: としょかんの おしらせ
+p: げつようびから どようびまで：{午前|ごぜん}{九時|くじ}から {午後|ごご}{六時|ろくじ}まで
+p: にちようびと やすみの {日|ひ}：{午前|ごぜん}{十時|じゅうじ}から {午後|ごご}{四時|よじ}まで
+p: ・ほんは {一人|ひとり} {五|ご}さつまで かりる ことが できます。
+p: ・かりた ほんは {二週間|にしゅうかん}までに かえして ください。
+p: ・ここでは {大|おお}きい こえで {話|はな}しては いけません。
+tr: Thông báo của thư viện. Thứ Hai đến thứ Bảy: 9 giờ sáng đến 6 giờ chiều. Chủ nhật và ngày lễ: 10 giờ sáng đến 4 giờ chiều. Mỗi người mượn tối đa 5 quyển. Sách đã mượn hãy trả trong vòng hai tuần. Ở đây không được nói to. | Library notice. Monday to Saturday: 9 a.m. to 6 p.m. Sundays and holidays: 10 a.m. to 4 p.m. You may borrow up to five books each. Please return borrowed books within two weeks. Do not talk loudly here.
+q: この おしらせと あって いる ものは どれですか。 | o: ほんは なんさつでも かりる ことが できます / かりた ほんは いつ かえしても いいです / *にちようびは ごご よじまで あいて います / にちようびも げつようびと おなじ じかんに あきます | x: Chủ nhật mở đến 4 giờ chiều. Mượn tối đa 5 quyển, trả trong 2 tuần, và giờ Chủ nhật khác ngày thường. | xe: On Sundays it is open until 4 p.m. The limit is five books, return within two weeks, and Sunday hours differ.
+@text
+title: ケーキの みせ
+p: ・ショートケーキ {四百円|よんひゃくえん}
+p: ・チーズケーキ {四百五十円|よんひゃくごじゅうえん}
+p: ・チョコレートケーキ {五百円|ごひゃくえん}
+p: ・{三|みっ}つ {買|か}うと、ぜんぶで {百円|ひゃくえん} やすく なります。
+tr: Tiệm bánh. Bánh kem dâu 400 yên. Bánh phô mai 450 yên. Bánh sô cô la 500 yên. Mua 3 cái thì tổng cộng được giảm 100 yên. | Cake shop. Shortcake 400 yen. Cheesecake 450 yen. Chocolate cake 500 yen. If you buy three, the total is 100 yen cheaper.
+q: ユキさんは ショートケーキと チーズケーキと チョコレートケーキを ひとつずつ {買|か}います。ぜんぶで いくらですか。 | o: {千百五十円|せんひゃくごじゅうえん} / *{千二百五十円|せんにひゃくごじゅうえん} / {千三百円|せんさんびゃくえん} / {千三百五十円|せんさんびゃくごじゅうえん} | x: 400 + 450 + 500 = 1350 yên, mua 3 cái giảm 100 yên nên còn 1250 yên. Bẫy: quên giảm giá sẽ ra 1350. | xe: 400 + 450 + 500 = 1350 yen, minus 100 for buying three gives 1250. Trap: forgetting the discount gives 1350.
