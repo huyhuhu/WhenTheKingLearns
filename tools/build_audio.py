@@ -62,7 +62,11 @@ def speech_text(word, ex):
     def pick(m):
         base, ruby = m.group(1), m.group(2)
         w = word.replace("～", "")
-        return ruby if w in base or base in w else base
+        if not (w in base or base in w):
+            return base
+        # Kana dinh vao tro tu dung truoc se bi doc nham (今朝はれいど -> はれ)
+        prev = m.string[m.start() - 1] if m.start() else ""
+        return (" " if "ぁ" <= prev <= "ゖ" else "") + ruby
     return re.sub(r"\{([^|}]+)\|([^}]+)\}", pick, ex)
 
 
