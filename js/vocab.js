@@ -640,7 +640,7 @@
         var cs = shuffle(Object.keys(COUNTERS).filter(function (x) { return x !== c; })).slice(0, 3).concat([c]);
         cs = shuffle(cs);
         qs.push({ prompt: jp(item), ask: h(mean(w)) + ' · ' + T('Đếm bằng đơn vị nào?', 'Which counter?'), say: rd, after: after, ans: cs.indexOf(c),
-          opts: cs.map(function (x) { return jp(x) + '<small>' + h(App.L([COUNTERS[x][0], COUNTERS[x][1]])) + '</small>'; }) });
+          opts: cs.map(function (x) { return jp(x); }) });
       } else {
         var ro = readingOpts(c, n);
         qs.push({ prompt: jp(w[0]) + ' ' + jp(num), ask: h(mean(w)) + ' · ' + T('Đọc thế nào?', 'How is it read?'), say: rd, after: after, ans: ro.indexOf(rd),
