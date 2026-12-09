@@ -121,8 +121,16 @@
 .vmap .cloudline { fill: none; stroke: #e6c35c; stroke-width: 3; }
 .vmap .vcloud { fill: url(#vCloud); pointer-events: none; opacity: 0.8; }
 .vmap .gbld { opacity: 0; pointer-events: none; transition: opacity 0.35s; }
-.vmap .gbld.on { opacity: 1; pointer-events: auto; }
-.vmap .gbld .gb { overflow: visible; }
+.vmap.bon .gbld { opacity: 1; pointer-events: auto; }
+.vmap .gbld .gb, .vmap .vemb .gb { overflow: visible; }
+.vmap .gsh { fill: #000; opacity: 0.35; pointer-events: none; }
+.vmap .gban rect { fill: var(--label-halo); stroke: var(--g-ink); stroke-width: 1; opacity: 0.8; vector-effect: non-scaling-stroke; }
+.vmap .gbld.sel .gban rect { stroke: var(--accent); stroke-width: 2; }
+.vmap .gban text { fill: var(--label); stroke: none; font-weight: 800; }
+.vmap .gban .nm { font-family: system-ui, sans-serif; font-weight: 700; }
+.vmap.bon .vlab.hb { opacity: 0; pointer-events: none; }
+.vmap circle.vcnt { fill: var(--accent); stroke: var(--label-halo); stroke-width: 3; }
+.vmap text.vcnt { fill: var(--accent-ink); stroke: none; font-family: system-ui, sans-serif; font-weight: 800; }
 .vmap .gwm { opacity: 0; transition: opacity 0.35s; pointer-events: none; }
 .vmap.z2 .gwm { opacity: 1; }
 .vkey .sw-moss { border-color: #5f8f3a; background: repeating-linear-gradient(45deg, transparent 0 3px, #5f8f3a 3px 5px); }

@@ -19,10 +19,10 @@
     ['蔵', 'Kho lẫm', 'Storehouses', 'Kho lẫm cần biết cái gì ở đâu: trên, dưới, trong, cạnh.', 'In the storehouses you must know what is where.', ['store', 'store', 'house', 'store', 'hall']],
     ['道場', 'Võ đường', 'Dojo', 'Ở võ đường, ai giỏi ai kém, thích gì ghét gì đều phải nói rõ.', 'At the dojo you say plainly who is skilled and what you like.', ['hall', 'house', 'gate', 'tower', 'store', 'house']],
     ['市場', 'Chợ phiên', 'Market', 'Chợ phiên là nơi so hàng, so giá: cái nào rẻ hơn, ngon nhất.', 'At the market you compare: which is cheaper, which is best.', ['stall', 'stall', 'house', 'store', 'stall']],
-    ['神社', 'Đền thần', 'Shrine', 'Ở đền thần, người ta cầu ước: muốn có, muốn làm.', 'At the shrine people make wishes: what they want, what they want to do.', ['torii', 'shrine', 'house', 'torii']],
-    ['奉行所', 'Phủ đường', 'Magistrate', 'Phủ đường ra lệnh, cho phép và cấm đoán.', 'The magistrate gives orders, permits and forbids.', ['gate', 'hall', 'house', 'tower', 'store']],
+    ['神社', 'Đền thần', 'Shrine', 'Ở đền thần, người ta cầu ước: muốn có, muốn làm.', 'At the shrine people make wishes: what they want, what they want to do.', ['torii', 'shrine', 'house', 'torii'], 1],
+    ['奉行所', 'Phủ đường', 'Magistrate', 'Phủ đường ra lệnh, cho phép và cấm đoán.', 'The magistrate gives orders, permits and forbids.', ['gate', 'hall', 'house', 'tower', 'store'], 1],
     ['工房', 'Xưởng thủ công', 'Workshop', 'Thợ thủ công làm việc theo thứ tự: làm cái này rồi đến cái kia.', 'Craftsmen work in order: this first, then that.', ['house', 'store', 'house', 'hall']],
-    ['寺', 'Chùa', 'Temple', 'Chùa có giới luật: điều không được làm, điều phải làm.', 'The temple has rules: what you must not do and what you must.', ['gate', 'pagoda', 'hall', 'bell']],
+    ['寺', 'Chùa', 'Temple', 'Chùa có giới luật: điều không được làm, điều phải làm.', 'The temple has rules: what you must not do and what you must.', ['gate', 'pagoda', 'hall', 'bell'], 1],
     ['学問所', 'Học đường', 'Academy', 'Học đường dạy người ta làm được gì và thích làm gì.', 'The academy teaches what you can do and what you love doing.', ['hall', 'house', 'tower', 'house', 'store']],
     ['港', 'Bến cảng', 'Harbor', 'Bến cảng kể chuyện những chuyến đi đã qua.', 'The harbor tells stories of journeys past.', ['store', 'tower', 'house', 'store', 'gate']],
     ['天守閣', 'Thiên thủ các', 'Castle Keep', 'Thiên thủ các là đỉnh cao của toà thành: mọi thứ đổi thay ở đây.', 'The keep is the height of the castle: here everything changes.', ['castle', 'gate', 'tower', 'hall', 'store']]
@@ -598,10 +598,11 @@
       var kind = st === 'wild' ? 'wild' : !cs ? 'empty' : cs.st === 'mark' ? (st === 'peace' ? 'thinh' : 'mark') : cs.st;
       var blds = [];
       if (n) {
-        var ids = D().lessons[n - 1], now = Date.now();
-        for (var i = 0; i < ids.length; i++) blds.push({ pid: ids[i], svg: building(ids[i], { lv: Math.max(1, lv(ids[i])), moss: moss(ids[i], now) }) });
+        var ids = D().lessons[n - 1], now = Date.now(), main = COMPLEX[n - 1][6] || 0;
+        for (var i = 0; i < ids.length; i++) blds.push({ pid: ids[i], main: i === main, svg: building(ids[i], { lv: Math.max(1, lv(ids[i])), moss: moss(ids[i], now) }) });
       }
-      out.push({ st: kind, moss: cs ? cs.moss > 0 : false, kanji: R[0], name: App.isEn() ? R[7] : R[2], blds: blds, n: n });
+      out.push({ st: kind, moss: cs ? cs.moss > 0 : false, kanji: R[0], name: App.isEn() ? R[7] : R[2], blds: blds, n: n,
+        icon: n ? building(D().lessons[n - 1][COMPLEX[n - 1][6] || 0], { lv: DONE_LV }) : '' });
     }
     return out;
   }

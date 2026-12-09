@@ -3,8 +3,10 @@
   'use strict';
   var App = window.App, M = window.MAP_JAPAN;
   if (!M) return;
-  var view = null, onTap = null, frame = 0, lastSvg = null, lastK = 0, boxes = null, pending = 0, anim = 0;
-  var LABEL_MAX = 22, LABEL_FS = 52, GOLD = '#d4a017', WOOD = '#b8874a', BLD_PX = 140;
+  var view = null, onTap = null, frame = 0, lastSvg = null, lastK = 0, boxes = null, polys = null, lakes = null, plans = {}, pending = 0, anim = 0;
+  var LABEL_MAX = 22, LABEL_FS = 52, GOLD = '#d4a017', WOOD = '#b8874a';
+  // BU: co toa nha chuan (don vi ban do); cum nha hien khi toa phu dat BLD_PX tren man hinh
+  var BU = 40, MAIN_K = 1.25, SIDE_K = 0.85, BLD_PX = 22, BAN_PX = 10;
   var TINT = { war: 0.3, held: 0.55, annex: 0.85, peace: 0.85 };
   var BTINT = { build: 0.45, done: 0.75, mark: 0.85, thinh: 0.85 };
   var handlers = {}, MODE_DEF = { vocab: 'land', grammar: 'build' };
@@ -22,17 +24,17 @@
     svg.setAttribute('viewBox', view.join(' '));
     // Chu lon dan theo do phong to den LABEL_MAX px tren man hinh roi giu nguyen
     var ppu = svg.getBoundingClientRect().width / view[2], k = Math.min(1, LABEL_MAX / (LABEL_FS * ppu));
-    var cls = 'vmap' + (svg.getAttribute('data-build') ? ' build' : '') + (view[2] < M.w / 1.7 ? ' z2' : ''), ta = zoomed() ? 'none' : 'pan-y';
+    var build = svg.getAttribute('data-build'), bon = build && BU * SIDE_K * ppu >= BLD_PX;
+    var cls = 'vmap' + (build ? ' build' : '') + (view[2] < M.w / 1.7 ? ' z2' : '') + (bon ? ' bon' : ''), ta = zoomed() ? 'none' : 'pan-y';
     if (svg.getAttribute('class') !== cls) svg.setAttribute('class', cls);
     if (svg.style.touchAction !== ta) svg.style.touchAction = ta;
-    showBuildings(svg, ppu);
     // Keo ngang khong doi ti le thi khong can dat lai nhan, tranh ve lai thua
     if (svg === lastSvg && k === lastK) return;
     lastSvg = svg; lastK = k;
-    var labs = svg.querySelectorAll('.vlab');
+    var labs = svg.querySelectorAll('.vlab, .gban'), kb = Math.min(1, BAN_PX / (BU * 0.42 * ppu));
     for (var i = 0; i < labs.length; i++) {
-      var x = labs[i].getAttribute('data-x'), y = labs[i].getAttribute('data-y');
-      labs[i].setAttribute('transform', k < 1 ? 'translate(' + x + ' ' + y + ') scale(' + k.toFixed(3) + ') translate(' + -x + ' ' + -y + ')' : '');
+      var x = labs[i].getAttribute('data-x'), y = labs[i].getAttribute('data-y'), kk = labs[i].getAttribute('class') === 'gban' ? kb : k;
+      labs[i].setAttribute('transform', kk < 1 ? 'translate(' + x + ' ' + y + ') scale(' + kk.toFixed(3) + ') translate(' + -x + ' ' + -y + ')' : '');
     }
   }
   function schedule() {
@@ -133,13 +135,13 @@
     }, opt);
   }
 
-  // Khung bao cua phan dat lon nhat trong vung, tinh tu chuoi path M/l/h/v
-  function bbox(d) {
-    var re = /([MmLlHhVvZz])|(-?\d*\.?\d+)/g, m, cmd = 'M', x = 0, y = 0, sx = 0, sy = 0, nums = [], subs = [], cur = null;
+  // Cac vong khep kin cua chuoi path M/l/h/v, moi vong la mang diem [x, y]
+  function rings(d) {
+    var re = /([MmLlHhVvZz])|(-?\d*\.?\d+)/g, m, cmd = 'M', x = 0, y = 0, sx = 0, sy = 0, nums = [], out = [], cur = null;
     function pt(px, py) {
       x = px; y = py;
-      if (!cur) { cur = [x, y, x, y]; subs.push(cur); }
-      cur[0] = Math.min(cur[0], x); cur[1] = Math.min(cur[1], y); cur[2] = Math.max(cur[2], x); cur[3] = Math.max(cur[3], y);
+      if (!cur) { cur = []; out.push(cur); }
+      cur.push([x, y]);
     }
     function flush() {
       var i, rel = cmd === cmd.toLowerCase();
@@ -159,25 +161,94 @@
       else nums.push(parseFloat(m[2]));
     }
     flush();
-    var best = subs[0] || [0, 0, 0, 0];
-    for (var i = 1; i < subs.length; i++) if ((subs[i][2] - subs[i][0]) * (subs[i][3] - subs[i][1]) > (best[2] - best[0]) * (best[3] - best[1])) best = subs[i];
-    return best;
+    return out;
+  }
+  function area(p) {
+    var a = 0;
+    for (var i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j][0] + p[i][0]) * (p[j][1] - p[i][1]);
+    return Math.abs(a / 2);
+  }
+  function inside(p, x, y) {
+    var c = false;
+    for (var i = 0, j = p.length - 1; i < p.length; j = i++) {
+      if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c;
+    }
+    return c;
+  }
+  function edgeDist(p, x, y) {
+    var best = Infinity;
+    for (var i = 0, j = p.length - 1; i < p.length; j = i++) {
+      var ax = p[j][0], ay = p[j][1], dx = p[i][0] - ax, dy = p[i][1] - ay, l = dx * dx + dy * dy;
+      var t = l ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l)) : 0, ex = ax + t * dx - x, ey = ay + t * dy - y;
+      best = Math.min(best, ex * ex + ey * ey);
+    }
+    return Math.sqrt(best);
+  }
+  // Phan dat lon nhat cua vung
+  function poly(n) {
+    if (!polys) {
+      polys = [];
+      for (var i = 0; i < M.regions.length; i++) {
+        var rs = rings(M.regions[i].d), best = rs[0] || [[0, 0]];
+        for (var k = 1; k < rs.length; k++) if (area(rs[k]) > area(best)) best = rs[k];
+        polys.push(best);
+      }
+    }
+    return polys[n - 1];
   }
   function box(n) {
-    if (!boxes) { boxes = []; for (var i = 0; i < M.regions.length; i++) boxes.push(bbox(M.regions[i].d)); }
+    if (!boxes) {
+      boxes = [];
+      for (var i = 1; i <= M.regions.length; i++) {
+        var p = poly(i), b = [Infinity, Infinity, -Infinity, -Infinity];
+        for (var k = 0; k < p.length; k++) { b[0] = Math.min(b[0], p[k][0]); b[1] = Math.min(b[1], p[k][1]); b[2] = Math.max(b[2], p[k][0]); b[3] = Math.max(b[3], p[k][1]); }
+        boxes.push(b);
+      }
+    }
     return boxes[n - 1];
   }
-  function showBuildings(svg, ppu) {
-    var groups = svg.querySelectorAll('.gbld');
-    if (!groups.length) return;
-    var need = Math.min(BLD_PX, svg.getBoundingClientRect().width * 0.35);
-    for (var i = 0; i < groups.length; i++) {
-      var n = +groups[i].getAttribute('data-r'), b = box(n), on = (b[2] - b[0]) * ppu >= need, cls = 'gbld' + (on ? ' on' : '');
-      if (groups[i].getAttribute('class') === cls) continue;
-      groups[i].setAttribute('class', cls);
-      var lab = svg.querySelector('.vlab[data-r="' + n + '"]');
-      if (lab) lab.style.opacity = on ? '0.3' : '';
+  function hash(x, y) { var v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v); }
+  // Hai toa khong chong len nhau; elip det vi toa sau duoc phep khuat mot phan sau toa truoc
+  function apart(a, sa, b, sb) {
+    var ax = (sa + sb) * 0.36, dx = (a[0] - b[0]) / ax, dy = (a[1] - b[1]) / (ax * 0.55);
+    return dx * dx + dy * dy >= 1;
+  }
+  // Tam nhin cua 6 vi tri [x, y, co]: toa chinh o diem xa bien nhat, toa phu xep sat quanh
+  function plan(n) {
+    if (plans[n]) return plans[n];
+    var p = poly(n), b = box(n), step = Math.max(2, Math.min(BU / 4, (b[2] - b[0]) / 16, (b[3] - b[1]) / 16)), pts = [], best = null, x, y, i, j, k;
+    if (!lakes) lakes = rings(M.lakes);
+    for (y = b[1] + step / 2; y < b[3]; y += step) {
+      for (x = b[0] + step / 2; x < b[2]; x += step) {
+        if (!inside(p, x, y)) continue;
+        var d = edgeDist(p, x, y), wet = false;
+        for (k = 0; k < lakes.length && !wet; k++) { wet = inside(lakes[k], x, y); d = Math.min(d, edgeDist(lakes[k], x, y)); }
+        if (wet) continue;
+        pts.push([x, y, d]);
+        if (!best || d > best[2]) best = pts[pts.length - 1];
+      }
     }
+    var c = best || [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0], spots = [[c[0], c[1], BU * MAIN_K]], s = BU * SIDE_K;
+    for (i = 1; i < 6; i++) {
+      var pick = null, cost = Infinity;
+      for (k = 0; k < pts.length; k++) {
+        var q = pts[k], ok = true;
+        for (j = 0; j < spots.length && ok; j++) ok = apart(q, s, spots[j], spots[j][2]);
+        if (!ok) continue;
+        var dx = (q[0] - c[0]) / BU, dy = (q[1] - c[1]) / (BU * 0.6);
+        var v = Math.sqrt(dx * dx + dy * dy) + hash(q[0], q[1]) * 0.35 + (q[2] < s * 0.4 ? 1.5 : 0);
+        if (v < cost) { cost = v; pick = q; }
+      }
+      // Vung qua nho: xoay vong quanh tam, chap nhan tran ra ngoai bien
+      for (k = 0; !pick && k < 80; k++) {
+        var a = k * 2.4, rr = BU * (0.8 + k * 0.05), q2 = [c[0] + Math.cos(a) * rr, c[1] + Math.sin(a) * rr * 0.6], ok2 = true;
+        for (j = 0; j < spots.length && ok2; j++) ok2 = apart(q2, s, spots[j], spots[j][2]);
+        if (ok2) pick = q2;
+      }
+      spots.push([(pick || c)[0] + (pick ? 0 : i * BU), (pick || c)[1], s]);
+    }
+    plans[n] = spots;
+    return spots;
   }
   function animateTo(target) {
     var from = view.slice(), t0 = Date.now(), dur = reduced ? 0 : 450, id = ++anim;
@@ -195,9 +266,9 @@
     var svg = document.getElementById('vMap');
     if (!svg || !n) return;
     if (!view) view = full();
-    var b = box(n), px = svg.getBoundingClientRect().width || 350, need = Math.min(BLD_PX, px * 0.35) * 1.35;
-    var w = Math.max(M.w / 12, Math.min(M.w, (b[2] - b[0]) * px / need)), h = w * M.h / M.w;
-    animateTo([(b[0] + b[2]) / 2 - w / 2, (b[1] + b[3]) / 2 - h / 2, w, h]);
+    var b = box(n), c = plan(n)[0], px = svg.getBoundingClientRect().width || 350, need = BLD_PX / (BU * SIDE_K);
+    var w = Math.min(M.w, px / need / 1.2, Math.max(px / need / 2.2, (b[2] - b[0]) * 1.4)), h = w * M.h / M.w;
+    animateTo([c[0] - w / 2, c[1] - h / 2, w, h]);
   }
   function mode(entry) {
     var m = null;
@@ -236,17 +307,34 @@
     var land = dark ? '#3b362e' : '#efe5cf';
     return { empty: land, build: mix(WOOD, land, BTINT.build), done: mix('#c2452d', land, BTINT.done), mark: mix(GOLD, land, BTINT.mark), thinh: mix(GOLD, land, BTINT.thinh) };
   }
-  // Cong trinh xep thanh luoi quanh tam vung; chi hien khi vung du lon tren man hinh
-  function buildingMarks(n, list) {
-    var b = box(n), cnt = list.length, cols = Math.min(3, cnt), rows = Math.ceil(cnt / cols);
-    var s = Math.max(10, Math.min(60, Math.min(b[2] - b[0], b[3] - b[1]) / 3)), out = '';
-    var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2 + s * 0.2;
-    for (var i = 0; i < cnt; i++) {
-      var row = Math.floor(i / cols), inRow = row === rows - 1 ? cnt - row * cols : cols, col = i - row * cols;
-      var x = cx + (col - (inRow - 1) / 2) * s * 1.02 - s / 2, y = cy + (row - rows / 2) * s * 0.92;
-      out += '<a href="#/grammar/p/' + list[i].pid + '">' + list[i].svg.replace('<svg ', '<svg x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s.toFixed(1) + '" height="' + s.toFixed(1) + '" ') + '</a>';
+  function placeIn(svg, x, y, s) {
+    return svg.replace('<svg ', '<svg x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s.toFixed(1) + '" height="' + s.toFixed(1) + '" ');
+  }
+  // Day cua toa nam duoi tam nhin 0.3 co; anh 100x100 co mat dat o y = 92
+  function buildingMarks(n, L, sel) {
+    var P = plan(n), list = L.blds, items = [], out = '', side = 1, i, low = -Infinity, x0 = Infinity, x1 = -Infinity;
+    for (i = 0; i < list.length; i++) {
+      var sp = list[i].main ? P[0] : P[Math.min(side++, P.length - 1)];
+      items.push({ b: list[i], x: sp[0], fy: sp[1] + sp[2] * 0.3, s: sp[2] });
     }
-    return '<g class="gbld" data-r="' + n + '">' + out + '</g>';
+    items.sort(function (a, b) { return a.fy - b.fy; });
+    for (i = 0; i < items.length; i++) {
+      var it = items[i], s = it.s;
+      low = Math.max(low, it.fy); x0 = Math.min(x0, it.x - s * 0.36); x1 = Math.max(x1, it.x + s * 0.36);
+      out += '<ellipse class="gsh" cx="' + it.x.toFixed(1) + '" cy="' + it.fy.toFixed(1) + '" rx="' + (s * 0.38).toFixed(1) + '" ry="' + (s * 0.1).toFixed(1) + '"/>' +
+        '<a href="#/grammar/p/' + it.b.pid + '">' + placeIn(it.b.svg, it.x - s / 2, it.fy - s * 0.92, s) + '</a>';
+    }
+    var fs = BU * 0.42, w = (L.kanji.length + L.name.length * 0.55 + 1.6) * fs, cx = (x0 + x1) / 2, by = low + BU * 0.32;
+    out += '<g class="gban" data-x="' + cx.toFixed(1) + '" data-y="' + by.toFixed(1) + '"><rect x="' + (cx - w / 2).toFixed(1) + '" y="' + (by - fs * 0.75).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (fs * 1.5).toFixed(1) + '" rx="' + (fs * 0.35).toFixed(1) + '"/>' +
+      '<text x="' + cx.toFixed(1) + '" y="' + (by + fs * 0.36).toFixed(1) + '" style="font-size:' + fs.toFixed(1) + 'px">' + App.h(L.kanji) + ' <tspan class="nm">' + App.h(L.name) + '</tspan></text></g>';
+    return '<g class="gbld' + (sel ? ' sel' : '') + '" data-r="' + n + '">' + out + '</g>';
+  }
+  // Bieu tuong toa chinh + so toa, dat ngay tren chu kanji cua nhan vung
+  function emblem(x, y0, fs, L) {
+    var E = fs * 1.5, fy = y0 - fs * 0.6, r = fs * 0.26, bx = x + E * 0.36, bcy = fy - E * 0.62;
+    return '<g class="vemb"><ellipse class="gsh" cx="' + x + '" cy="' + fy.toFixed(1) + '" rx="' + (E * 0.38).toFixed(1) + '" ry="' + (E * 0.1).toFixed(1) + '"/>' +
+      placeIn(L.icon, x - E / 2, fy - E * 0.92, E) + '<circle class="vcnt" cx="' + bx.toFixed(1) + '" cy="' + bcy.toFixed(1) + '" r="' + r.toFixed(1) + '"/>' +
+      '<text class="vcnt" x="' + bx.toFixed(1) + '" y="' + (bcy + r * 0.4).toFixed(1) + '" style="font-size:' + (r * 1.2).toFixed(1) + 'px">' + L.blds.length + '</text></g>';
   }
 
   // lands[i] = { st, due, kanji, name, moss, blds }; opts = { sel, locked, mode, wonders }
@@ -277,10 +365,11 @@
       if (st === 'peace' || st === 'mark' || st === 'thinh') peace += '<path class="vpeace" d="' + g.d + '"/>';
       if (st === 'thinh') peace += '<path class="vcloud" d="' + g.d + '"/>';
       if (opts.locked) continue;
-      if (build) { if (L.moss) moss += '<path class="vmossfill" d="' + g.d + '"/>'; if (L.blds && L.blds.length) blds += buildingMarks(n, L.blds); }
+      if (build) { if (L.moss) moss += '<path class="vmossfill" d="' + g.d + '"/>'; if (L.blds && L.blds.length) blds += buildingMarks(n, L, opts.sel === n); }
       else if (L.due) siege += '<path class="vsiegefill" d="' + g.d + '"/>';
       var chars = L.kanji.split(''), fs = chars.length > 2 ? 44 : 52, y0 = g.y - (chars.length - 1) * fs / 2;
-      var lab = '<g class="vlab' + (opts.sel === n ? ' on' : opts.sel ? ' dim' : '') + '" data-r="' + n + '" data-x="' + g.x + '" data-y="' + g.y + '">';
+      var hb = build && L.icon && L.blds && L.blds.length;
+      var lab = '<g class="vlab' + (opts.sel === n ? ' on' : opts.sel ? ' dim' : '') + (hb ? ' hb' : '') + '" data-r="' + n + '" data-x="' + g.x + '" data-y="' + g.y + '">' + (hb ? emblem(g.x, y0, fs, L) : '');
       for (var c = 0; c < chars.length; c++) lab += '<text class="vk" x="' + g.x + '" y="' + (y0 + c * fs + fs * 0.36) + '" style="font-size:' + fs + 'px">' + chars[c] + '</text>';
       lab += '<text class="vn" x="' + g.x + '" y="' + (y0 + chars.length * fs + 8) + '">' + h(L.name) + '</text></g>';
       if (opts.sel === n) selLab = lab; else labels += lab;
