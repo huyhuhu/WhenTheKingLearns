@@ -457,6 +457,12 @@
     ctx.v = vocabStats();
     ctx.g = grammarStats();
     ctx.e = examStats();
+    ctx.done = {
+      k: ctx.remainingKanji === 0,
+      v: ctx.v.total > 0 && ctx.v.burned === ctx.v.total,
+      g: ctx.g.total > 0 && ctx.g.landmark === ctx.g.total,
+      e: ctx.e.gold === CAPITAL
+    };
     ctx.mapOpen = rankOf(totalXp()) >= MAP_RANK;
     return ctx;
   }
@@ -786,11 +792,19 @@
     ['W19', 'exam', 'Hoàn thành một trận đủ ba giai đoạn', 'Finish a battle through all three stages', 1, function (w) { return w.d.exbattle || 0; }, function (x) { return x.e.open; }],
     ['W15', 'word', 'Trả lời đúng 300 câu Triều kiến', 'Answer 300 audience questions correctly', 300, function (w) { return w.d.vright || 0; }, function (x) { return x.v.learned >= 60; }]
   ];
+  var TYPE_MOD = { flash: 'k', list: 'k', quiz: 'k', vocab: 'k', stroke: 'k', new: 'k', word: 'v', gram: 'g', exam: 'e', QE8: 'v', QE10: 'g' };
+  function modOf(id, type) { return TYPE_MOD[id] || TYPE_MOD[type] || null; }
   var QUEST_BY_ID = {};
-  QUESTS.forEach(function (q) { QUEST_BY_ID[q[0]] = { id: q[0], tier: q[1], type: q[2], text: [q[3], q[4]], goal: q[5], prog: q[6], ok: q[7], xp: [15, 30, 50][q[1]] }; });
+  QUESTS.forEach(function (q) { QUEST_BY_ID[q[0]] = { id: q[0], tier: q[1], type: q[2], mod: modOf(q[0], q[2]), text: [q[3], q[4]], goal: q[5], prog: q[6], ok: q[7], xp: [15, 30, 50][q[1]] }; });
   var WEEK_BY_ID = {};
-  WEEKLY.forEach(function (q) { WEEK_BY_ID[q[0]] = { id: q[0], type: q[1], text: [q[2], q[3]], goal: q[4], prog: q[5], ok: q[6], xp: 100 }; });
+  WEEKLY.forEach(function (q) { WEEK_BY_ID[q[0]] = { id: q[0], type: q[1], mod: modOf(q[0], q[1]), text: [q[2], q[3]], goal: q[4], prog: q[5], ok: q[6], xp: 100 }; });
   function qgoal(q) { return typeof q.goal === 'function' ? q.goal() : q.goal; }
+  // Bo nhiem vu cua mang da hoan thanh; neu bo het thi giu nguyen de van du 3 nhiem vu
+  function pool(byId, ctx, w, keep) {
+    var c = Object.keys(byId).map(function (id) { return byId[id]; }).filter(function (q) { return keep(q) && (!q.ok || q.ok(ctx, w)); });
+    var fresh = c.filter(function (q) { return !ctx.done[q.mod]; });
+    return fresh.length ? fresh : c;
+  }
 
   function choose(cands, r, used) {
     var free = cands.filter(function (q) { return !used[q.type]; });
@@ -819,7 +833,7 @@
     if (!k.qsel[date]) {
       var r = rng(seedOf(date)), used = {}, ids = [];
       for (var t = 0; t < 3; t++) {
-        var c = QUESTS.map(function (q) { return QUEST_BY_ID[q[0]]; }).filter(function (q) { return q.tier === t && (!q.ok || q.ok(ctx)); });
+        var c = pool(QUEST_BY_ID, ctx, null, function (q) { return q.tier === t; });
         var q = choose(c, r, used);
         if (q) { ids.push(q.id); used[q.type] = 1; }
       }
@@ -833,7 +847,7 @@
     var k = S();
     if (!k.wsel[wk]) {
       var r = rng(seedOf('W' + wk)), used = {}, ids = [];
-      var c = WEEKLY.map(function (q) { return WEEK_BY_ID[q[0]]; }).filter(function (q) { return !q.ok || q.ok(ctx, w); });
+      var c = pool(WEEK_BY_ID, ctx, w, function () { return true; });
       for (var t = 0; t < 3; t++) {
         var q = choose(c.filter(function (x) { return ids.indexOf(x.id) < 0; }), r, used);
         if (q) { ids.push(q.id); used[q.type] = 1; }
@@ -849,9 +863,7 @@
     if (k.reroll[date] || (k.quests[date] || []).indexOf(id) >= 0 || !q) return;
     var used = {};
     list.forEach(function (x) { if (x !== id) used[QUEST_BY_ID[x].type] = 1; });
-    var c = QUESTS.map(function (x) { return QUEST_BY_ID[x[0]]; }).filter(function (x) {
-      return x.tier === q.tier && list.indexOf(x.id) < 0 && (!x.ok || x.ok(ctx));
-    });
+    var c = pool(QUEST_BY_ID, ctx, null, function (x) { return x.tier === q.tier && list.indexOf(x.id) < 0; });
     var pickd = choose(c, rng(seedOf(date + 'r')), used);
     if (pickd) k.reroll[date] = [id, pickd.id, Date.now()];
   }
@@ -860,7 +872,7 @@
     if (k.wreroll[wk] || (k.wquests[wk] || []).indexOf(id) >= 0) return;
     var used = {};
     list.forEach(function (x) { if (x !== id) used[WEEK_BY_ID[x].type] = 1; });
-    var c = WEEKLY.map(function (x) { return WEEK_BY_ID[x[0]]; }).filter(function (x) { return list.indexOf(x.id) < 0 && (!x.ok || x.ok(ctx, w)); });
+    var c = pool(WEEK_BY_ID, ctx, w, function (x) { return list.indexOf(x.id) < 0; });
     var pickd = choose(c, rng(seedOf(wk + 'r')), used);
     if (pickd) k.wreroll[wk] = [id, pickd.id, Date.now()];
   }
