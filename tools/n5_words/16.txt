@@ -33,7 +33,7 @@
 時々|ときどき|adv|thỉnh thoảng|sometimes|{時々|ときどき}{映画|えいが}を{見|み}ます。|Thỉnh thoảng tôi xem phim.|I sometimes watch movies.||々 lặp lại chữ trước: 時時 "lúc lúc", tức là thỉnh thoảng.
 とても|とても|adv|rất|very|この{本|ほん}はとても{面白|おもしろ}いです。|Cuốn sách này rất hay.|This book is very interesting.|na|とても totemo: "to thế mô!", to ơi là to, tức là rất.
 どなた|どなた|pron|vị nào, ai (lịch sự)|who (polite)|{失礼|しつれい}ですが、どなたですか。|Xin lỗi, ông là ai ạ?|Excuse me, who are you?||Bản lịch sự của 誰, dùng với khách hoặc khi nghe điện thoại.
-なぜ|なぜ|adv|tại sao|why|なぜ{日本語|にほんご}を{勉強|べんきょう}しますか。|Tại sao bạn học tiếng Nhật?|Why do you study Japanese?||Cứng hơn どうして; nói thân mật thì dùng なんで.
+なぜ|なぜ|adv|tại sao (trang trọng)|why (formal)|なぜ{日本語|にほんご}を{勉強|べんきょう}しますか。|Tại sao bạn học tiếng Nhật?|Why do you study Japanese?||Cứng hơn どうして; nói thân mật thì dùng なんで.
 ～など|～など|suf|vân vân, chẳng hạn|and so on, etc.|りんごやみかんなどを{買|か}いました。|Tôi mua táo, quýt, v.v.|I bought apples, mandarins and so on.||Hay đi với や: AやBなど = A, B, vân vân.
 何|なん|pron|cái gì (trước âm t, d, n)|what|それは{何|なん}ですか。|Cái đó là gì?|What is that?||Đọc なん trước âm t, d, n và từ đếm (何ですか, 何時); còn lại đọc なに.
 何|なに|pron|cái gì|what|{何|なに}を{食|た}べますか。|Bạn ăn gì?|What will you eat?||
