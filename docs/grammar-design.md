@@ -173,6 +173,8 @@ Bỏ dở giữa chừng thì lần sau học lại bài từ đầu; không lư
 - Dạng nghe tự tắt nếu thiết bị đang tắt tiếng (theo cài đặt hiện có của web).
 - Sau mỗi câu sai: hiện đáp án đúng, công thức của mẫu và một dòng giải thích lấy từ dữ liệu câu.
 
+**Trắc nghiệm quần thể:** quần thể đã khởi công có nút Trắc nghiệm trên trang quần thể: mỗi mẫu đã học 2 câu khác dạng, chọn ngẫu nhiên trong điền chỗ trống, chọn mảnh ★, hiểu câu Nhật → Việt, Việt → Nhật. Không đổi cấp xây, lịch tu bổ hay tỉ lệ đúng trong ngày; câu sai không quay lại. Xong lượt +5 Uy vọng, chung giới hạn 10 lượt/ngày với trò chơi nhỏ ngữ pháp.
+
 ---
 
 ## 6. Bản đồ và quần thể

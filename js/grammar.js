@@ -35,7 +35,7 @@
   ];
   var BRICK_MS = 90000;
 
-  var learn = null, review = null, game = null, curMode = '', mapSel = 0, lastAnim = null;
+  var learn = null, review = null, game = null, gquiz = null, curMode = '', mapSel = 0, lastAnim = null;
 
   // ---------- du lieu ----------
   function D() { return DATA.n5; }
@@ -753,7 +753,9 @@
       '<p class="sub">' + h(T(c[3], c[4])) + '</p></div>' +
       '<div class="gscene-box' + (done ? '' : ' blue') + '">' + scene(n, { link: true }) + '</div>' +
       (done && !region(n) && mapOpen() && freeRegions().length ? '<div class="row"><a class="btn primary" href="' + link('place/' + n) + '">' + T('Chọn vùng đặt quần thể', 'Choose a land for it') + '</a></div>' : '') +
-      (!done ? '<div class="row">' + (lock ? '<p class="note center">🔒 ' + h(lock) + '</p>' : '<a class="btn primary" href="' + link('learn/' + n) + '">' + T('Khởi công', 'Break ground') + '</a>') + '</div>' : '') +
+      (!done ? '<div class="row">' + (lock ? '<p class="note center">🔒 ' + h(lock) + '</p>' : '<a class="btn primary" href="' + link('learn/' + n) + '">' + T('Khởi công', 'Break ground') + '</a>') + '</div>'
+        : '<div class="rows narrow"><a class="card mode" href="' + link('c/' + n + '/quiz') + '">' + jp('試', 'glyph') + '<span class="body"><b>' + T('Trắc nghiệm', 'Quiz') + '</b><small>' +
+          T(ids.length * 2 + ' câu về các mẫu của quần thể, không ảnh hưởng lịch tu bổ', ids.length * 2 + ' questions on this complex\'s patterns; repairs are not affected') + '</small></span><i>→</i></a></div>') +
       '<div class="rows narrow">' + rows + '</div>';
   }
   function viewPattern(pid) {
@@ -783,6 +785,35 @@
     }
     return '<div class="hero">' + jp('文法典', 'eyebrow') + '<h1>' + T('Sổ tay ngữ pháp', 'Grammar handbook') + '</h1><p class="sub">' +
       (any ? T('Mọi mẫu đã học, chạm để xem lại.', 'Every pattern you have learned. Tap to review it.') : T('Học bài đầu tiên để ghi vào sổ tay.', 'Learn your first lesson to fill the handbook.')) + '</p></div>' + out;
+  }
+
+  // ---------- trac nghiem quan the ----------
+  function quizItems(n) {
+    var ids = D().lessons[n - 1].filter(function (pid) { return !!rec(pid); }), used = {}, items = [];
+    for (var i = 0; i < ids.length; i++) {
+      var types = ['mean', 'meanr'];
+      if (pool(ids[i], 'blank').length) types.push('blank');
+      if (pool(ids[i], 'star').length) types.push('star');
+      types = shuffle(types);
+      items.push(makeItem(ids[i], types[0], used), makeItem(ids[i], types[1], used));
+    }
+    return items.filter(Boolean);
+  }
+  function viewLessonQuiz(n) {
+    var head = '<div class="hero slim"><p class="eyebrow">' + jp('試') + ' ' + T('Trắc nghiệm', 'Quiz') + ' · ' + h(cname(n)) + '</p></div>';
+    var back = '<a class="btn" href="' + link('c/' + n) + '">' + T('Về quần thể', 'Back to the complex') + '</a>';
+    if (!gquiz || gquiz.n !== n) {
+      var items = lessonDone(n) ? quizItems(n) : [];
+      gquiz = { n: n, quiz: items.length ? newQuiz(items, 'quiz') : null, done: false };
+    }
+    if (!gquiz.quiz) return head + '<div class="card narrow center"><p>' + T('Khởi công quần thể này trước đã.', 'Break ground on this complex first.') + '</p></div><div class="row">' + back + '</div>';
+    if (gquiz.done) {
+      var q = gquiz.quiz;
+      return head + '<div class="hero"><h1>' + q.right + '/' + q.total + '</h1><p class="sub">' + T('câu đúng · không ảnh hưởng lịch tu bổ', 'correct · repairs are not affected') + '</p>' +
+        (q.right === q.total ? '<p class="vrepel">' + T('Hoàn hảo!', 'Perfect!') + '</p>' : '') + '</div>' +
+        '<div class="row"><button class="btn primary" data-act="gQuizAgain">' + T('Làm lại', 'Try again') + '</button>' + back + '</div>';
+    }
+    return head + viewItem(gquiz.quiz);
   }
 
   // ---------- tro choi ----------
@@ -877,15 +908,17 @@
     if (changed) {
       if (parts[0] !== 'learn' && learn && learn.phase !== 'test' && learn.phase !== 'practice') learn = null;
       if (parts[0] !== 'review') review = null;
+      if (parts[2] !== 'quiz') gquiz = null;
       if (parts[0] !== 'games') { game = null; clearTimeout(brickTimer); }
     }
-    curMode = parts[0] || '';
+    curMode = parts[0] === 'c' && parts[2] === 'quiz' ? 'quiz' : parts[0] || '';
     var toG = { back: 'grammar', backLabel: T('Ngữ pháp', 'Grammar') };
     if (!parts.length) return { html: viewHome(), title: T('Ngữ pháp N5', 'N5 Grammar'), back: '', backLabel: T('Trang chủ', 'Home'), after: true };
     var n = parseInt(parts[1], 10), okN = n >= 1 && n <= lessonCount();
     if (parts[0] === 'learn' && okN && parts.length === 2) return { html: viewLearn(n), title: T('Khởi công', 'Breaking ground'), back: toG.back, backLabel: toG.backLabel, transient: true, after: true,
       remember: ['Ngữ pháp · ' + COMPLEX[n - 1][1], 'Grammar · ' + COMPLEX[n - 1][2]] };
     if (parts[0] === 'review' && parts.length === 1) return { html: viewReview(), title: T('Tu bổ', 'Repairs'), back: toG.back, backLabel: toG.backLabel, transient: true, after: true };
+    if (parts[0] === 'c' && okN && parts[2] === 'quiz' && parts.length === 3) return { html: viewLessonQuiz(n), title: T('Trắc nghiệm', 'Quiz') + ' · ' + cname(n), back: 'grammar/c/' + n, backLabel: cname(n), transient: true, after: true };
     if (parts[0] === 'c' && okN && parts.length === 2) return { html: viewComplex(n), title: cname(n), back: 'grammar/complexes', backLabel: T('Các quần thể', 'The complexes'), after: true };
     if (parts[0] === 'place' && okN && parts.length === 2) { var pl = viewPlace(n); return pl ? { html: pl, title: T('Đặt quần thể', 'Place a complex'), back: 'grammar/c/' + n, backLabel: cname(n), transient: true } : null; }
     if (parts[0] === 'p' && parts.length === 2 && P(n)) {
@@ -917,12 +950,13 @@
 
   // ---------- hanh dong ----------
   var A = App.actions;
-  function activeQuiz() { return curMode === 'learn' ? learn && learn.quiz : curMode === 'review' ? review && review.quiz : null; }
+  function activeQuiz() { return curMode === 'learn' ? learn && learn.quiz : curMode === 'review' ? review && review.quiz : curMode === 'quiz' ? gquiz && gquiz.quiz : null; }
   function answer(q, ok) {
     var it = q.qs[q.i];
     it.done = true;
     if (!ok) q.failed[it.pid] = 1;
     q.total++; if (ok) q.right++;
+    if (q.mode === 'quiz') { App.render(); var gn = document.getElementById('gNext'); if (gn) gn.focus(); return; }
     if (q.mode !== 'practice') { var t = todayStat(); t[2]++; if (ok) t[1]++; }
     App.emit('grammar:answer', { pid: it.pid, ok: ok, type: it.type, mode: q.mode, retry: !!it.retry });
     if (!ok && q.mode !== 'test') q.qs.push(retryOf(it));
@@ -943,6 +977,12 @@
     App.emit('grammar:learn', { pid: pid });
   }
   function finishQuiz(q) {
+    if (q.mode === 'quiz') {
+      gquiz.done = true;
+      App.emit('game:end', { g: 'gquiz', right: q.right, total: q.total, miss: q.total - q.right, ms: 0 });
+      App.saveProgress();
+      return;
+    }
     if (q.mode === 'practice') {
       var ids = D().lessons[learn.n - 1];
       learn.i++;
@@ -981,6 +1021,7 @@
   A.gPractice = function () { learn.phase = 'practice'; learn.quiz = practiceQuiz(D().lessons[learn.n - 1][learn.i]); App.render(); window.scrollTo(0, 0); };
   A.gRetest = function () { learn.phase = 'test'; learn.quiz = testQuiz(learn.n); App.render(); window.scrollTo(0, 0); };
   A.gReviewMore = function () { review = null; App.render(); window.scrollTo(0, 0); };
+  A.gQuizAgain = function () { gquiz = null; App.render(); window.scrollTo(0, 0); };
   A.gPick = function (el) {
     var q = activeQuiz(), it = q && q.qs[q.i];
     if (!it || it.done) return;
@@ -1131,7 +1172,7 @@
     busy: function () {
       if (game && !game.done && curMode === 'games' && (game.id !== 'bricks' || game.t0)) return true;
       var q = activeQuiz();
-      return !!(q && q.i < q.qs.length && (curMode === 'learn' ? (learn.phase === 'test' || learn.phase === 'practice') : !review.result));
+      return !!(q && q.i < q.qs.length && (curMode === 'learn' ? (learn.phase === 'test' || learn.phase === 'practice') : curMode === 'quiz' ? !gquiz.done : !review.result));
     },
     afterRender: function (mine) {
       if (!mine) return;

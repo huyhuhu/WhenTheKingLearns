@@ -772,6 +772,69 @@
     }
     game = { id: 'judge', qs: qs, i: 0, picked: -1, right: 0, total: qs.length, miss: 0, t0: Date.now(), done: false, missed: [] };
   }
+  // ---------- trac nghiem vung dat ----------
+  function landLearned(n) { return words(D().sessions[n - 1]).filter(function (w) { return !!rec(w); }); }
+  function readOptions(w) {
+    var all = D().words, r = readKey(w), len = r.length, used = {}, same = [], other = [], opts = [r], i;
+    readingsOf(w).forEach(function (x) { used[x.replace(/～/g, '')] = 1; });
+    for (i = 0; i < all.length; i++) {
+      var o = all[i], k = readKey(o);
+      if (o[0] === o[1] || used[k]) continue;
+      (o[3] === w[3] && Math.abs(k.length - len) <= 1 ? same : other).push(k);
+    }
+    var pool = shuffle(same).concat(shuffle(other));
+    for (i = 0; i < pool.length && opts.length < 4; i++) if (!used[pool[i]]) { used[pool[i]] = 1; opts.push(pool[i]); }
+    return shuffle(opts);
+  }
+  function landQuestion(w) {
+    var kinds = ['mean', 'listen', 'write'], r = readKey(w), q = { say: r }, opts;
+    if (w[0] !== w[1]) kinds.push('read');
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    q.after = say(w[0], '', r) + (w[0] !== w[1] ? ' (' + say(r) + ')' : '') + ' · ' + h(mean(w));
+    if (kind === 'read') {
+      opts = readOptions(w);
+      q.prompt = jp(w[0]);
+      q.ask = (readingsOf(w).length > 1 ? h(questionMean(w)) + ' · ' : '') + T('Đọc thế nào?', 'How is it read?');
+      q.opts = opts.map(function (x) { return jp(x); });
+      q.ans = opts.indexOf(r);
+      return q;
+    }
+    opts = meaningOptions(w, kind === 'listen');
+    if (kind === 'write') opts = opts.filter(function (o) { return o === w || o[0] !== w[0]; });
+    q.ans = opts.indexOf(w);
+    if (kind === 'write') {
+      q.prompt = '<span class="vgloss">' + h(questionMean(w)) + '</span>';
+      q.ask = T('Từ nào mang nghĩa này?', 'Which word means this?');
+      q.opts = opts.map(function (o) { return jp(o[0]); });
+      return q;
+    }
+    q.opts = opts.map(function (o) { return h(questionMean(o)); });
+    if (kind === 'listen') {
+      q.prompt = '<button class="icon-btn big-say" data-act="vjPlay">🔊</button>';
+      q.ask = T('Nghe và chọn nghĩa', 'Listen and choose the meaning');
+      q.sound = function () { window.Speech.say(r); };
+      q.auto = true;
+    } else {
+      q.prompt = jp(w[0]);
+      q.ask = (hasContext(w) ? T('Chọn nghĩa đúng trong câu', 'Choose the meaning in this sentence') : T('Chọn nghĩa đúng', 'Choose the meaning')) +
+        contextPrompt(w, T('Câu ngữ cảnh: ', 'Context sentence: '));
+    }
+    return q;
+  }
+  function startLandQuiz(n) {
+    var qs = shuffle(landLearned(n)).map(landQuestion);
+    game = { id: 'vquiz', n: n, qs: qs, i: 0, picked: -1, right: 0, total: qs.length, miss: 0, t0: Date.now(), done: false };
+  }
+  function viewLandQuiz(n) {
+    var head = '<div class="hero slim"><p class="eyebrow">' + jp('試') + ' ' + T('Trắc nghiệm', 'Quiz') + ' · ' + h(regionName(n)) + '</p></div>';
+    if (!game || game.id !== 'vquiz' || game.n !== n) startLandQuiz(n);
+    if (!game.qs.length) {
+      return head + '<div class="card narrow center"><p>' + T('Bệ hạ chưa tiếp kiến thần dân nào ở vùng này.', 'You have not met anyone in this land yet.') + '</p></div>' +
+        '<div class="row"><a class="btn primary" href="' + link('n5/' + n) + '">' + T('Về vùng đất', 'Back to the land') + '</a></div>';
+    }
+    return head + (game.done ? viewGameEnd() : viewChoice());
+  }
+
   function endGame() {
     game.done = true;
     game.ms = Date.now() - game.t0;
@@ -791,7 +854,8 @@
     return '<div class="hero"><h1>' + (g.id === 'feast' ? '🍶 ' + g.right + '/' + g.total : g.right + '/' + g.total) + '</h1><p class="sub">' + sub + '</p>' +
       (perfect ? '<p class="vrepel">' + T('Hoàn hảo!', 'Perfect!') + '</p>' : '') + '</div>' + judgeReview(g) +
       '<div class="row">' + (g.missed && g.missed.length ? '<button class="btn primary" data-act="vjRetry">' + T('Chơi lại các nhóm này', 'Replay these groups') + '</button>' : '') +
-      '<button class="btn' + (g.missed && g.missed.length ? '' : ' primary') + '" data-act="vgAgain">' + T('Chơi lại', 'Play again') + '</button><a class="btn" href="' + link('games') + '">' + T('Về trò chơi', 'All games') + '</a></div>';
+      '<button class="btn' + (g.missed && g.missed.length ? '' : ' primary') + '" data-act="vgAgain">' + T('Chơi lại', 'Play again') + '</button>' +
+      (g.id === 'vquiz' ? '<a class="btn" href="' + link('n5/' + g.n) + '">' + T('Về vùng đất', 'Back to the land') + '</a>' : '<a class="btn" href="' + link('games') + '">' + T('Về trò chơi', 'All games') + '</a>') + '</div>';
   }
   function viewChoice() {
     var it = game.qs[game.i], answered = game.picked >= 0, html = '';
@@ -850,7 +914,7 @@
   }
 
   function viewSession(n) {
-    var s = D().sessions[n - 1], r = region(n), due = besieged(s).length, left = Math.min(newLeft(), unlearned(s).length);
+    var s = D().sessions[n - 1], r = region(n), due = besieged(s).length, left = Math.min(newLeft(), unlearned(s).length), met = countLearned(s);
     function mode(path, glyph, name, note, off) {
       return off ? '<span class="card mode off">' + jp(glyph, 'glyph') + '<span class="body"><b>' + name + '</b><small>' + note + '</small></span></span>'
         : '<a class="card mode" href="' + link('n5/' + n + '/' + path) + '">' + jp(glyph, 'glyph') + '<span class="body"><b>' + name + '</b><small>' + note + '</small></span><i>→</i></a>';
@@ -864,6 +928,8 @@
       mode('list', '覧', T('Danh sách', 'List'), T('Hồ sơ từng thần dân', 'Every subject\'s profile')) +
       mode('learn', '謁', T('Tiếp kiến', 'Meet'), learnNote, !left) +
       mode('review', '朝', T('Triều kiến', 'Audience'), due ? due + T(' thần dân chờ ôn', ' subjects due') : T('Chưa có ai đến hạn', 'No one is due yet'), !due) +
+      mode('quiz', '試', T('Trắc nghiệm', 'Quiz'), met ? T(met + ' câu về thần dân đã tiếp kiến, không ảnh hưởng lịch ôn', met + ' questions on subjects you have met; reviews are not affected')
+        : T('Tiếp kiến ít nhất 1 thần dân để mở', 'Meet at least 1 subject to unlock'), !met) +
       '</div>';
   }
 
@@ -1064,6 +1130,7 @@
     else if (parts[2] === 'list' && parts.length === 3) html = viewList(n);
     else if (parts[2] === 'learn' && parts.length === 3) html = viewLearn(n);
     else if (parts[2] === 'review' && parts.length === 3) { html = viewReview(n); temp = true; }
+    else if (parts[2] === 'quiz' && parts.length === 3) { html = viewLandQuiz(n); temp = true; }
     else if (parts[2] === 'w' && parts.length === 4) {
       html = viewWord(n, parseInt(parts[3], 10)); label = T('Danh sách', 'List'); back = 'vocab/n5/' + n + '/list';
       if (changed && html) App.emit('word:view', { key: wkey(D().words[parseInt(parts[3], 10)]) });
@@ -1265,14 +1332,14 @@
     route: route,
     label: pageLabel,
     busy: function () {
-      if (game && !game.done && curMode === game.id) return true;
+      if (game && !game.done && (curMode === game.id || (game.id === 'vquiz' && curMode === 'quiz'))) return true;
       var q = activeQuiz();
       return !!(q && q.i < q.qs.length && (curMode === 'learn' ? learn.phase === 'quiz' : curMode === 'hunt' ? !hunt.result : !review.result));
     },
     afterRender: function (mine) {
       if (!mine) return;
       if (window.VocabMap) window.VocabMap.bind('vocab');
-      var it = game && game.id === 'judge' && !game.done && game.picked < 0 ? game.qs[game.i] : null;
+      var it = game && (game.id === 'judge' || game.id === 'vquiz') && !game.done && game.picked < 0 ? game.qs[game.i] : null;
       if (it && it.auto && !it.played && document.querySelector('[data-act="vjPlay"]')) { it.played = true; it.sound(); }
     },
     home: function () {

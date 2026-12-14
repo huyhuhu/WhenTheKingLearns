@@ -141,6 +141,10 @@ Ba dạng câu, trộn ngẫu nhiên và trộn các buổi:
 
 **Gõ cách đọc:** có sẵn bộ chuyển romaji sang kana ngay trong ô nhập (gõ `benkyou` hiện べんきょう), nên không cần bàn phím tiếng Nhật; vẫn nhận kana gõ trực tiếp. Chấp nhận cả hiragana lẫn katakana cho từ katakana. Sai chính tả nhỏ (thiếu trường âm, っ) báo "gần đúng" và cho gõ lại một lần.
 
+### 5.3b Trắc nghiệm vùng đất
+
+Trang mỗi buổi có nút **Trắc nghiệm**: mỗi từ đã tiếp kiến của buổi một câu chọn 1 trong 4, dạng ngẫu nhiên trong: nhìn chữ chọn nghĩa, nghe chọn nghĩa, nhìn chữ chọn cách đọc (chỉ từ có kanji), nghĩa chọn chữ. Không đổi phẩm hàm, lịch ôn hay tỉ lệ đúng trong ngày. Xong lượt +5 Uy vọng, chung giới hạn 10 lượt/ngày với trò chơi nhỏ từ vựng.
+
 ### 5.4 Bảng truy nã
 
 - Từ sai từ 4 lần trở lên bị dán lên **Bảng truy nã**, hình tấm lệnh truy nã có chữ và phẩm hàm.

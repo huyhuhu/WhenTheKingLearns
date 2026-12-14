@@ -1316,6 +1316,7 @@
         seenSet('gex')[e.sid] = 1;
         break;
       case 'game:end':
+        if (e.g === 'vquiz' || e.g === 'gquiz') { learn(); addXp(e.g === 'vquiz' ? 'game' : 'ggame', 5); break; }
         if (e.g === 'bricks' || e.g === 'inspect') {
           learn(); inc('ggame'); dayInc('ggame'); addXp('ggame', 5);
           if (e.g === 'bricks') { k.best.bricks = Math.max(k.best.bricks || 0, e.right); dayMax('mxBricks', e.right); }
