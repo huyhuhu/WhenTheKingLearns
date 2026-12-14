@@ -783,3 +783,15 @@ body.pod-full { overflow: hidden; }
 .furi-btn { min-width: 40px; }
 .furi-btn.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 .nofuri rt { visibility: hidden; }
+.cfsent { font-size: 22px; line-height: 2; margin-bottom: 6px; }
+.cfsent rt { font-size: 11px; }
+.cfblank { display: inline-block; min-width: 2.4em; padding: 0 6px; border-bottom: 3px solid var(--accent); color: var(--muted); text-align: center; }
+.cfblank.on { color: var(--accent); font-weight: 700; }
+.vcmp { margin-top: 12px; }
+.vcmp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.vcmp-col { display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 10px; background: var(--raised); color: var(--ink); text-decoration: none; }
+.vcmp-col .vcmp-w { font-size: 24px; font-weight: 700; }
+.vcmp-col small { color: var(--muted); }
+.vcmp-rule { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
+.vnear { margin: -6px 0 12px; font-size: 14px; }
+.vnear .chip { margin-left: 4px; }

@@ -650,6 +650,7 @@
   def('V12', 12, null, 1, ['Thiên la địa võng', 'No Escape'], ['Dọn sạch Bảng truy nã sau khi bảng từng có ít nhất 10 thần dân', 'Clear the wanted board after it held 10 or more'], fl('V12'), 1);
   def('V15', 12, null, 0, ['Quan coi kho', 'Keeper of the Treasury'], ['Một lượt Quốc khố đúng hết', 'A perfect Royal Treasury round'], fl('V15'), 1);
   def('V18', 12, null, 1, ['Yến tiệc hoàn hảo', 'A Flawless Banquet'], ['Một lượt Ngự yến không ghép sai, dưới 60 giây', 'A Royal Banquet with no misses in under 60 seconds'], fl('V18'), 1);
+  def('V21', 12, null, 1, ['Minh quân phân xử', 'The Wise Judge'], ['Một lượt Phân biện đúng hết', 'A perfect round of Telling Twins Apart'], fl('V21'), 1);
   def('V20', 12, null, 2, ['Lãng tử hồi đầu', 'The Prodigal Returns'], ['Một thần dân từng bị truy nã lên bậc Trung thần', 'A once-wanted subject becomes a Loyal Minister'],
     function (x) { return x.v.prodigal; }, 1, ['Lạc lối rồi quay về', 'Lost, then found']);
 
@@ -1323,6 +1324,7 @@
         learn(); inc('game'); dayInc('game'); addXp('game', 5);
         if (e.g === 'treasury' && e.total && e.right === e.total) flag('V15');
         if (e.g === 'feast' && !e.miss && e.ms < 60000) flag('V18');
+        if (e.g === 'judge' && e.total && e.right === e.total) flag('V21');
         break;
       case 'exam:phase':
         learn(); dayInc('exphase');

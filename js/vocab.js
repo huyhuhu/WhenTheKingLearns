@@ -82,8 +82,14 @@
   var GAMES = [
     ['envoy', '使', ['Sứ thần phương Tây', 'Envoys from the West'], ['Đọc từ katakana, chọn từ tiếng Anh gốc, hoặc ngược lại', 'Read a katakana word and pick its English source, or the reverse']],
     ['treasury', '庫', ['Quốc khố', 'Royal Treasury'], ['Chọn đơn vị đếm và cách đọc đúng cho đồ vật', 'Pick the right counter and reading for each item']],
-    ['feast', '宴', ['Ngự yến', 'Royal Banquet'], ['Ghép 6 cặp từ với nghĩa, tính giờ', 'Match 6 words with their meanings against the clock']]
+    ['feast', '宴', ['Ngự yến', 'Royal Banquet'], ['Ghép 6 cặp từ với nghĩa, tính giờ', 'Match 6 words with their meanings against the clock']],
+    ['judge', '辨', ['Phân biện', 'Telling Twins Apart'], ['Phân biệt những thần dân dễ nhầm với nhau', 'Tell apart words that are easy to mix up']]
   ];
+  var KINDS = {
+    tt: ['⇄', 'Tự / tha động từ', 'Intransitive / transitive'], gan: ['👂', 'Âm gần giống', 'Sound-alikes'],
+    am: ['☯', 'Âm dương', 'Opposites'], trung: ['🎐', 'Song trùng', 'Homophones']
+  };
+  var NEAR_RATE = 0.6;
   // [goi y VI, goi y EN, cach doc 1-10, cac duoi de tao dap an nhieu]
   var COUNTERS = {
     '本': ['vật dài', 'long things', ['いっぽん', 'にほん', 'さんぼん', 'よんほん', 'ごほん', 'ろっぽん', 'ななほん', 'はっぽん', 'きゅうほん', 'じゅっぽん'], ['ほん', 'ぼん', 'ぽん']],
@@ -102,7 +108,7 @@
   var NUM_K = '一二三四五六七八九十', NUM_R = ['いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう', 'じゅう'],
     NUM_G = ['いっ', 'に', 'さん', 'よん', 'ご', 'ろっ', 'なな', 'はっ', 'きゅう', 'じゅっ'];
 
-  var learn = null, review = null, hunt = null, game = null, curMode = '', mapSel = 0, calmDay = 0, byKey = null, hideMean = false;
+  var learn = null, review = null, hunt = null, game = null, curMode = '', mapSel = 0, calmDay = 0, byKey = null, hideMean = false, nearOf = null;
 
   // ---------- du lieu ----------
   function D() { return DATA.n5; }
@@ -158,6 +164,18 @@
     var idx = D().words.indexOf(w), s = D().sessions;
     for (var i = 0; i < s.length; i++) if (s[i].indexOf(idx) >= 0) return i + 1;
     return 1;
+  }
+  function groups() { return D().confuse || []; }
+  function confusedWith(w) {
+    if (!nearOf) {
+      nearOf = {};
+      var gs = groups(), all = D().words;
+      for (var g = 0; g < gs.length; g++) for (var a = 0; a < gs[g][1].length; a++) {
+        var k = wkey(all[gs[g][1][a]]), list = nearOf[k] || (nearOf[k] = []);
+        for (var b = 0; b < gs[g][1].length; b++) if (b !== a && list.indexOf(all[gs[g][1][b]]) < 0) list.push(all[gs[g][1][b]]);
+      }
+    }
+    return nearOf[wkey(w)] || [];
   }
   function wordOf(k) {
     if (!byKey) { byKey = {}; for (var i = 0; i < D().words.length; i++) byKey[wkey(D().words[i])] = D().words[i]; }
@@ -587,6 +605,7 @@
     var n;
     if (id === 'envoy') { n = countLearned(D().sessions[11]); return n >= 10 ? '' : T('Tiếp kiến 10 thần dân ở Trường Kỳ (' + n + '/10)', 'Meet 10 subjects in Nagasaki (' + n + '/10)'); }
     if (id === 'treasury') { var s = D().sessions[1]; n = countLearned(s); return n === s.length ? '' : T('Tiếp kiến hết thần dân Cửu Châu (' + n + '/' + s.length + ')', 'Meet everyone in Kyūshū (' + n + '/' + s.length + ')'); }
+    if (id === 'judge') { n = judgeGroups().length; return n >= 3 ? '' : T('Tiếp kiến đủ 2 thần dân trong 3 nhóm dễ nhầm (' + n + '/3)', 'Meet 2 subjects in each of 3 look-alike groups (' + n + '/3)'); }
     n = Object.keys(V().w).length;
     return n >= 12 ? '' : T('Tiếp kiến 12 thần dân (' + n + '/12)', 'Meet 12 subjects (' + n + '/12)');
   }
@@ -658,24 +677,126 @@
     for (i = 0; i < pick.length; i++) cards.push({ p: i, t: 'w' }, { p: i, t: 'm' });
     game = { id: 'feast', words: pick, cards: shuffle(cards), sel: -1, got: {}, bad: null, right: 0, total: pick.length, miss: 0, t0: 0, done: false };
   }
+  function learnedIn(g) { var out = []; for (var a = 0; a < g[1].length; a++) if (rec(D().words[g[1][a]])) out.push(a); return out; }
+  function judgeGroups() { var out = [], gs = groups(); for (var i = 0; i < gs.length; i++) if (learnedIn(gs[i]).length >= 2) out.push(i); return out; }
+  function groupWeight(g) {
+    var low = false;
+    for (var a = 0; a < g[1].length; a++) {
+      var w = D().words[g[1][a]], s = stage(w);
+      if (isWanted(wkey(w))) return 3;
+      if (s && s <= 4) low = true;
+    }
+    return low ? 2 : 1;
+  }
+  function clozeHtml(sent, fill) {
+    return h(sent).replace(/\{([^|}]+)\|([^}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>')
+      .replace('＿', '<span class="cfblank' + (fill ? ' on' : '') + '">' + (fill ? h(fill) : '？') + '</span>');
+  }
+  function clozeSound(g, line) {
+    var w = D().words[g[1][line[1]]];
+    if (line[5]) window.Speech.sayCf(line[5], plainEx(line[0]).replace('＿', line[2][line[1]]));
+    else window.Speech.sayEx(wkey(w), plainEx(w[6]));
+  }
+  function compareCard(gi, slim) {
+    var g = groups()[gi], k = KINDS[g[0]], cols = '';
+    for (var a = 0; a < g[1].length; a++) {
+      var w = D().words[g[1][a]], r = readKey(w), ex = '';
+      for (var j = 0; j < g[4].length && !slim; j++) if (g[4][j][1] === a) ex = '<small lang="ja" class="jp">' + h(plainEx(g[4][j][0]).replace('＿', g[4][j][2][a])) + '</small>';
+      cols += '<a class="vcmp-col" href="' + wlink(w) + '">' + jp(w[0], 'vcmp-w') + (w[0] !== w[1] ? '<span lang="ja" class="jp muted">' + h(r) + '</span>' : '') +
+        '<span>' + h(questionMean(w)) + '</span>' + ex + '</a>';
+    }
+    return '<div class="card vcmp"><p class="eyebrow">' + k[0] + ' ' + T(k[1], k[2]) + '</p><div class="vcmp-cols">' + cols + '</div>' +
+      '<p class="vcmp-rule">' + h(App.isEn() ? g[3] : g[2]) + '</p></div>';
+  }
+  function judgeQuestion(gi) {
+    var g = groups()[gi], L = learnedIn(g), all = D().words, kinds = [], i, j;
+    var lines = g[4].filter(function (l) { return L.indexOf(l[1]) >= 0 && L.filter(function (a) { return l[2][a]; }).length >= 2; });
+    if (lines.length) kinds.push('cloze', 'cloze');
+    kinds.push('mean');
+    if (g[0] === 'gan' || (g[0] === 'trung' && lines.length)) kinds.push('listen');
+    var kind = kinds[Math.floor(Math.random() * kinds.length)], q = { g: gi };
+    if (kind === 'cloze' || (kind === 'listen' && g[0] === 'trung')) {
+      var line = lines[Math.floor(Math.random() * lines.length)], opts = shuffle(L.filter(function (a) { return line[2][a]; }));
+      var ans = all[g[1][line[1]]];
+      q.opts = opts.map(function (a) { return jp(line[2][a]); });
+      q.ans = opts.indexOf(line[1]);
+      q.sound = function () { clozeSound(g, line); };
+      q.done = '<div class="card prompt"><div class="cfsent jp" lang="ja">' + clozeHtml(line[0], line[2][line[1]]) + '</div><div class="muted">' + h(App.isEn() ? line[4] : line[3]) + '</div></div>';
+      if (kind === 'cloze') {
+        q.prompt = '<div class="cfsent jp" lang="ja">' + clozeHtml(line[0]) + '</div>';
+        q.ask = h(App.isEn() ? line[4] : line[3]) + '<br>' + T('Chọn từ điền vào chỗ trống', 'Pick the word for the blank');
+      } else {
+        q.prompt = '<button class="icon-btn big-say" data-act="vjPlay">🔊</button>';
+        q.ask = T('Nghe câu. Từ ', 'Listen. How is ') + jp(readKey(ans)) + T(' trong câu viết thế nào?', ' written in this sentence?');
+        q.opts = opts.map(function (a) { return jp(all[g[1][a]][0]); });
+        q.auto = true;
+      }
+      return q;
+    }
+    var target = all[g[1][L[Math.floor(Math.random() * L.length)]]], pick = [target], used = {};
+    used[mean(target)] = 1;
+    for (i = 0; i < L.length; i++) {
+      var o = all[g[1][L[i]]];
+      if (!used[mean(o)]) { used[mean(o)] = 1; pick.push(o); }
+    }
+    var pool = shuffle(all.filter(function (x) { return x[3] === target[3] && !!rec(x); }));
+    for (j = 0; j < pool.length && pick.length < 3; j++) if (!used[mean(pool[j])]) { used[mean(pool[j])] = 1; pick.push(pool[j]); }
+    pick = shuffle(pick);
+    q.opts = pick.map(function (o) { return h(questionMean(o)); });
+    q.ans = pick.indexOf(target);
+    q.sound = function () { window.Speech.say(readKey(target)); };
+    if (kind === 'listen') {
+      q.prompt = '<button class="icon-btn big-say" data-act="vjPlay">🔊</button>';
+      q.ask = T('Nghe và chọn nghĩa', 'Listen and choose the meaning');
+      q.auto = true;
+    } else {
+      q.prompt = jp(target[0], 'mid');
+      q.ask = T('Chọn nghĩa đúng', 'Choose the meaning');
+    }
+    q.done = '<div class="card prompt"><div>' + say(target[0], 'mid', readKey(target)) + '</div><div class="muted">' + (target[0] !== target[1] ? h(target[1]) + ' · ' : '') + h(mean(target)) + '</div></div>';
+    return q;
+  }
+  function startJudge(only) {
+    var elig = only || judgeGroups(), left = {}, qs = [], last = -1, i;
+    for (i = 0; i < elig.length; i++) left[elig[i]] = 2;
+    while (qs.length < 10) {
+      var cand = elig.filter(function (x) { return left[x] > 0 && x !== last; }), total = 0, r, pick = -1;
+      if (!cand.length) cand = elig.filter(function (x) { return left[x] > 0; });
+      if (!cand.length) break;
+      for (i = 0; i < cand.length; i++) total += groupWeight(groups()[cand[i]]);
+      r = Math.random() * total;
+      for (i = 0; i < cand.length && pick < 0; i++) { r -= groupWeight(groups()[cand[i]]); if (r < 0) pick = cand[i]; }
+      if (pick < 0) pick = cand[cand.length - 1];
+      left[pick]--; last = pick;
+      qs.push(judgeQuestion(pick));
+    }
+    game = { id: 'judge', qs: qs, i: 0, picked: -1, right: 0, total: qs.length, miss: 0, t0: Date.now(), done: false, missed: [] };
+  }
   function endGame() {
     game.done = true;
     game.ms = Date.now() - game.t0;
     App.emit('game:end', { g: game.id, right: game.right, total: game.total, miss: game.miss, ms: game.ms });
     App.saveProgress();
   }
+  function judgeReview(g) {
+    if (!g.missed || !g.missed.length) return '';
+    var out = '<p class="eyebrow center">' + T('Cần xem lại', 'Worth another look') + '</p><div class="narrow">';
+    for (var i = 0; i < g.missed.length; i++) out += compareCard(g.missed[i], true);
+    return out + '</div>';
+  }
   function viewGameEnd() {
     var g = game, perfect = g.right === g.total && !g.miss;
     var sub = g.id === 'feast' ? T(Math.round(g.ms / 1000) + ' giây · ghép sai ' + g.miss + ' lần', Math.round(g.ms / 1000) + ' seconds · ' + g.miss + ' misses')
       : T('câu đúng', 'correct');
     return '<div class="hero"><h1>' + (g.id === 'feast' ? '🍶 ' + g.right + '/' + g.total : g.right + '/' + g.total) + '</h1><p class="sub">' + sub + '</p>' +
-      (perfect ? '<p class="vrepel">' + T('Hoàn hảo!', 'Perfect!') + '</p>' : '') + '</div>' +
-      '<div class="row"><button class="btn primary" data-act="vgAgain">' + T('Chơi lại', 'Play again') + '</button><a class="btn" href="' + link('games') + '">' + T('Về trò chơi', 'All games') + '</a></div>';
+      (perfect ? '<p class="vrepel">' + T('Hoàn hảo!', 'Perfect!') + '</p>' : '') + '</div>' + judgeReview(g) +
+      '<div class="row">' + (g.missed && g.missed.length ? '<button class="btn primary" data-act="vjRetry">' + T('Chơi lại các nhóm này', 'Replay these groups') + '</button>' : '') +
+      '<button class="btn' + (g.missed && g.missed.length ? '' : ' primary') + '" data-act="vgAgain">' + T('Chơi lại', 'Play again') + '</button><a class="btn" href="' + link('games') + '">' + T('Về trò chơi', 'All games') + '</a></div>';
   }
   function viewChoice() {
     var it = game.qs[game.i], answered = game.picked >= 0, html = '';
     html += '<p class="eyebrow center">' + T('Câu ', 'Question ') + (game.i + 1) + '/' + game.qs.length + '</p>' + bar(game.i, game.qs.length) +
-      '<div class="card prompt"><div class="mid">' + it.prompt + '</div><div class="muted">' + it.ask + '</div></div><div class="opts vgopts">';
+      (answered && it.done ? it.done : '<div class="card prompt"><div class="mid">' + it.prompt + '</div><div class="muted">' + it.ask + '</div></div>') + '<div class="opts vgopts">';
     for (var i = 0; i < it.opts.length; i++) {
       var cls = 'opt';
       if (answered && i === it.ans) cls += ' right';
@@ -683,7 +804,7 @@
       html += '<button class="' + cls + '" data-act="vgPick" data-i="' + i + '"' + (answered ? ' disabled' : '') + '>' + it.opts[i] + '</button>';
     }
     html += '</div>';
-    if (answered) html += '<p class="center">' + it.after + '</p><div class="row"><button class="btn primary" id="vNext" data-act="vgNext">' +
+    if (answered) html += (game.id === 'judge' ? compareCard(it.g) : '<p class="center">' + it.after + '</p>') + '<div class="row"><button class="btn primary" id="vNext" data-act="vgNext">' +
       (game.i === game.qs.length - 1 ? T('Xong', 'Finish') : T('Câu tiếp', 'Next')) + '</button></div>';
     return '<div class="quiz">' + html + '</div>';
   }
@@ -699,7 +820,7 @@
   function viewGame(id) {
     var g = gameDef(id), lock = gameLock(id), head = '<div class="hero slim"><p class="eyebrow">' + jp(g[1]) + ' ' + h(App.L(g[2])) + '</p></div>';
     if (lock) return head + '<div class="card narrow center"><p>🔒 ' + h(lock) + '</p></div>';
-    if (!game || game.id !== id) { if (id === 'envoy') startEnvoy(); else if (id === 'treasury') startTreasury(); else startFeast(); }
+    if (!game || game.id !== id) { if (id === 'envoy') startEnvoy(); else if (id === 'treasury') startTreasury(); else if (id === 'judge') startJudge(); else startFeast(); }
     if (game.done) return head + viewGameEnd();
     return head + (id === 'feast' ? viewFeast() : viewChoice());
   }
@@ -761,6 +882,11 @@
       '<div class="grid vocab' + (hideMean ? ' hide-mean' : '') + '">' + cards + '</div>';
   }
 
+  function nearRow(w) {
+    var near = confusedWith(w), out = '';
+    for (var i = 0; i < near.length; i++) out += ' <a class="chip" href="' + wlink(near[i]) + '">' + jp(near[i][0]) + '</a>';
+    return near.length ? '<p class="vnear center"><b>' + T('Dễ nhầm với:', 'Easy to mix up with:') + '</b>' + out + '</p>' : '';
+  }
   function profile(w) {
     var st = stage(w), tip = w[10];
     var r = w[1].replace(/～/g, ''), btn = '<button class="icon-btn" data-say="' + h(r) + '" title="' + T('Nghe', 'Listen') + '">🔊</button>';
@@ -769,7 +895,7 @@
       (st ? rankBadge(st) : '') + '</div>' +
       '<div class="vmean">' + (w[2] && !App.isEn() ? '<b class="vhv">' + h(w[2]) + '</b>' : '') + '<span>' + h(mean(w)) + '</span>' +
       '<small class="muted">' + h(App.L(POS[w[3]] || [w[3], w[3]])) + '</small></div>' +
-      '<div class="vtags">' + tagChips(w) + '</div>' +
+      '<div class="vtags">' + tagChips(w) + '</div>' + nearRow(w) +
       '<div class="vex-box' + App.furiCls() + '">' + exButton(w) + '<div class="vex-body"><p lang="ja" class="jp vexj">' + ruby(w[6], w) + '</p><p class="muted">' + h(exTr(w)) + '</p></div>' + App.furiBtn() + '</div>' +
       (tip && !App.isEn() ? '<div class="vtip"><b>Mẹo của Thái phó</b><p>' + h(tip) + '</p></div>' : '') + '</div>';
   }
@@ -821,16 +947,25 @@
       qs.push({ w: w, type: 'read' });
     }
     qs = shuffle(qs);
-    for (i = 0; i < qs.length; i++) if (qs[i].type !== 'read') qs[i].opts = meaningOptions(qs[i].w);
+    for (i = 0; i < qs.length; i++) if (qs[i].type !== 'read') qs[i].opts = meaningOptions(qs[i].w, qs[i].type === 'listen');
     return { qs: qs, i: 0, picked: -1, typed: null, near: false, failed: {}, done: {}, right: 0, total: 0 };
   }
-  function meaningOptions(w) {
-    var all = D().words, same = [], other = [], used = {}, opts = [w];
+  function readKey(w) { return w[1].replace(/～/g, ''); }
+  // Cau Nghe: tu cung cach doc lam dap an nhieu thi khong co dap an dung duy nhat
+  function meaningOptions(w, listen) {
+    var all = D().words, same = [], other = [], used = {}, opts = [w], i;
     used[mean(w)] = 1;
-    for (var i = 0; i < all.length; i++) (all[i][3] === w[3] ? same : other).push(all[i]);
+    var near = Math.random() < NEAR_RATE ? shuffle(confusedWith(w)) : [];
+    for (i = 0; i < near.length && opts.length < 3; i++) {
+      if (used[mean(near[i])] || (listen && readKey(near[i]) === readKey(w))) continue;
+      used[mean(near[i])] = 1;
+      opts.push(near[i]);
+    }
+    for (i = 0; i < all.length; i++) (all[i][3] === w[3] ? same : other).push(all[i]);
     var pool = shuffle(same).concat(shuffle(other));
     for (i = 0; i < pool.length && opts.length < 4; i++) {
       if (pool[i][0] === w[0]) continue;
+      if (listen && readKey(pool[i]) === readKey(w)) continue;
       if (used[mean(pool[i])]) continue;
       used[mean(pool[i])] = 1;
       opts.push(pool[i]);
@@ -1055,8 +1190,9 @@
     if (!game || game.picked >= 0) return;
     var it = game.qs[game.i];
     game.picked = parseInt(el.getAttribute('data-i'), 10);
-    if (game.picked === it.ans) game.right++; else game.miss++;
-    window.Speech.say(it.say);
+    if (game.picked === it.ans) game.right++;
+    else { game.miss++; if (game.missed && game.missed.indexOf(it.g) < 0) game.missed.push(it.g); }
+    if (it.sound) it.sound(); else window.Speech.say(it.say);
     App.render();
     var nx = document.getElementById('vNext');
     if (nx) nx.focus();
@@ -1067,6 +1203,8 @@
     App.render(); window.scrollTo(0, 0);
   };
   A.vgAgain = function () { game = null; App.render(); window.scrollTo(0, 0); };
+  A.vjPlay = function () { var it = game && game.qs[game.i]; if (it && it.sound) it.sound(); };
+  A.vjRetry = function () { var only = game.missed; startJudge(only); App.render(); window.scrollTo(0, 0); };
   A.vfTap = function (el) {
     var i = parseInt(el.getAttribute('data-i'), 10), c = game.cards[i];
     if (!game.t0) game.t0 = Date.now();
@@ -1134,6 +1272,8 @@
     afterRender: function (mine) {
       if (!mine) return;
       if (window.VocabMap) window.VocabMap.bind('vocab');
+      var it = game && game.id === 'judge' && !game.done && game.picked < 0 ? game.qs[game.i] : null;
+      if (it && it.auto && !it.played && document.querySelector('[data-act="vjPlay"]')) { it.played = true; it.sound(); }
     },
     home: function () {
       var left = D() ? besieged() : [];

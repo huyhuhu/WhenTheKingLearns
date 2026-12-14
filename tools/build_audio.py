@@ -148,6 +148,23 @@ async def main():
         json.dump({k: 1 for k in have}, f, separators=(",", ":"))
         f.write(";\n")
     print("cau ngu phap: %d/%d file" % (len(have), len(gr)))
+
+    # Cau dien cua tro Phan bien: ten file la ma bam build_vocab.py ghi trong du lieu
+    cf_dir = os.path.join(root, "audio", "cf")
+    os.makedirs(cf_dir, exist_ok=True)
+    cf = {}
+    for path in glob.glob(os.path.join(root, "data", "vocab-*.js")):
+        for g in load(path).get("confuse", []):
+            for line in g[4]:
+                if line[5]:
+                    cf[line[5]] = re.sub(r"\{([^|}]+)\|[^}]+\}", r"\1", line[0]).replace("＿", line[2][line[1]])
+    await asyncio.gather(*(make(k, sem, failed, False, os.path.join(cf_dir, k + ".mp3"), t) for k, t in cf.items()))
+    have = sorted(k for k in cf if os.path.exists(os.path.join(cf_dir, k + ".mp3")))
+    with open(os.path.join(root, "data", "audio-cf.js"), "w", encoding="utf-8") as f:
+        f.write("window.AUDIO_CF = ")
+        json.dump({k: 1 for k in have}, f, separators=(",", ":"))
+        f.write(";\n")
+    print("cau dien: %d/%d file" % (len(have), len(cf)))
     if failed:
         sys.stdout.buffer.write(("\n".join(failed) + "\n").encode("utf-8"))
 

@@ -155,6 +155,7 @@ Ba dạng câu, trộn ngẫu nhiên và trộn các buổi:
 | **Sứ thần phương Tây** | Đọc từ katakana, chọn từ tiếng Anh gốc; hoặc ngược lại | Đã tiếp kiến 10 từ buổi 12 |
 | **Quốc khố** | Chọn đơn vị đếm đúng cho đồ vật (つ, 人, 本, 枚, 匹, 台, 冊) và cách đọc biến âm (いっぽん, さんぼん) | Đã tiếp kiến buổi 2 |
 | **Ngự yến** | 12 thẻ ngửa (6 từ, 6 nghĩa), chạm từ rồi chạm nghĩa để ghép, tính giờ. Thẻ ngửa để "không ghép sai" (V18) là nhờ nhớ từ, không phải may | Đã tiếp kiến 12 từ |
+| **Phân biện** | Phân biệt từ dễ nhầm (tự/tha, âm gần, trái nghĩa, đồng âm). Xem `docs/confusables-design.md` | Đủ 2 từ trong 3 nhóm |
 
 **Biên niên sử** (đoạn truyện chỉ dùng từ đã thuộc) để lại sau, chưa nằm trong bản này.
 
@@ -304,11 +305,11 @@ Thay vương miện kiểu châu Âu cũ bằng mũ triều phương Đông **ti
 
 ---
 
-## 10. Thành tựu mới (36)
+## 10. Thành tựu mới (37)
 
 Hai điện mới: **民 Thần dân** và **疆 Bờ cõi**. Ký hiệu độ hiếm như tài liệu thành tựu: 🟤 Thường · ⚪ Hiếm · 🟡 Sử thi · 💎 Huyền thoại · 🔒 ẩn.
 
-### 10.1 民 Thần dân (20)
+### 10.1 民 Thần dân (21)
 
 | ID | Tên | Điều kiện | Độ hiếm |
 |---|---|---|---|
@@ -324,6 +325,7 @@ Hai điện mới: **民 Thần dân** và **疆 Bờ cõi**. Ký hiệu độ h
 | V18 | Yến tiệc hoàn hảo | Một lượt Ngự yến không lật sai, dưới 60 giây | ⚪ |
 | V19 🔒 | Đại trượng phu | Gợi ý "Không sao, không sao". Từ 大丈夫 đạt Binh sĩ | 🟤 |
 | V20 🔒 | Lãng tử hồi đầu | Gợi ý "Lạc lối rồi quay về". Một từ từng lên Bảng truy nã đạt Trung thần | 🟡 |
+| V21 | Minh quân phân xử | Một lượt Phân biện đúng hết | ⚪ |
 
 ### 10.2 疆 Bờ cõi (16)
 

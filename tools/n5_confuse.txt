@@ -1,0 +1,349 @@
+# Nhom tu de nham cho tro Phan bien. Nhom dong am (trung=) tu sinh tu cau vi du, khong ghi o day.
+# Dau nhom: @loai tu1 tu2 ...|quy tac VI|quy tac EN   (loai: tt = tu/tha, gan = am gan giong, am = trai nghia)
+#   Nhom am de trong quy tac, script tu ghep tu nghia cua tu.
+# Dong cau: cau co mot dau ＿|tu dung|lua chon cho tu1|lua chon cho tu2|...|dich VI|dich EN
+#   Lua chon theo dung thu tu tu trong dau nhom; moi tu lam dap an dung dung mot lan.
+@tt 開く 開ける|が + 開く: cửa tự mở ra. を + 開ける: ai đó mở cửa.|が + 開く: it opens by itself. を + 開ける: someone opens it.
+{教室|きょうしつ}のドアが＿います。|開く|開いて|開けて|Cửa lớp học đang mở.|The classroom door is open.
+{暑|あつ}いですから、{窓|まど}を＿ください。|開ける|開いて|開けて|Nóng quá, hãy mở cửa sổ ra.|It's hot, so please open the window.
+@tt 閉まる 閉める|が + 閉まる: cửa tự đóng. を + 閉める: ai đó đóng cửa.|が + 閉まる: it closes by itself. を + 閉める: someone closes it.
+{電車|でんしゃ}のドアが＿ます。|閉まる|閉まり|閉め|Cửa tàu sẽ đóng.|The train doors will close.
+{寒|さむ}いですから、{窓|まど}を＿ください。|閉める|閉まって|閉めて|Lạnh quá, hãy đóng cửa sổ lại.|It's cold, so please close the window.
+@tt 消える 消す|が + 消える: đèn tự tắt. を + 消す: ai đó tắt đèn.|が + 消える: it goes out by itself. を + 消す: someone turns it off.
+{部屋|へや}の{電気|でんき}が＿ました。|消える|消え|消し|Đèn trong phòng đã tắt.|The light in the room went out.
+{寝|ね}る{前|まえ}に、{電気|でんき}を＿ます。|消す|消え|消し|Trước khi ngủ, tôi tắt đèn.|I turn off the light before sleeping.
+@tt 並ぶ 並べる|が + 並ぶ: tự xếp thành hàng. を + 並べる: ai đó xếp đồ vật.|が + 並ぶ: lines up by itself. を + 並べる: someone arranges things.
+{学生|がくせい}が{入口|いりぐち}に＿います。|並ぶ|並んで|並べて|Học sinh đang xếp hàng ở lối vào.|The students are lined up at the entrance.
+{机|つくえ}の{上|うえ}に{本|ほん}を＿ました。|並べる|並び|並べ|Tôi xếp sách lên bàn.|I arranged the books on the desk.
+@tt 入る 入れる|が + 入る: tự vào (に). を + 入れる: ai đó cho vật vào.|が + 入る: goes in by itself. を + 入れる: someone puts something in.
+{猫|ねこ}のタマが{箱|はこ}の{中|なか}に＿います。|入る|入って|入れて|Mèo Tama đang ở trong hộp.|Tama the cat is inside the box.
+{箱|はこ}に{本|ほん}を＿ください。|入れる|入って|入れて|Hãy bỏ sách vào hộp.|Please put the books in the box.
+@tt 出る 出す|が + 出る: tự ra, xuất hiện. を + 出す: ai đó lấy ra, gửi đi.|が + 出る: comes out by itself. を + 出す: someone takes out or sends.
+{空|そら}に{月|つき}が＿ました。|出る|出|出し|Trăng đã lên trên bầu trời.|The moon came out in the sky.
+ポストに{手紙|てがみ}を＿ます。|出す|出|出し|Tôi bỏ thư vào hòm thư.|I post a letter in the mailbox.
+@gan 返す 帰る 貸す 借りる|返す trả lại · 帰る về nhà · 貸す cho mượn · 借りる mượn về|返す return · 帰る go home · 貸す lend · 借りる borrow
+{借|か}りた{本|ほん}を{図書館|としょかん}に＿ます。|返す|返し|帰り|貸し|借り|Tôi trả lại cuốn sách đã mượn cho thư viện.|I return the borrowed book to the library.
+{私|わたし}は{六時|ろくじ}に{家|いえ}へ＿ます。|帰る|返し|帰り|貸し|借り|Tôi về nhà lúc sáu giờ.|I go home at six o'clock.
+ケンタは{本|ほん}がありません。{私|わたし}の{本|ほん}をケンタに＿ます。|貸す|返し|帰り|貸し|借り|Kenta không có sách. Tôi cho Kenta mượn sách của tôi.|Kenta has no book. I lend Kenta my book.
+お{金|かね}がありません。{友達|ともだち}に{千円|せんえん}＿ます。|借りる|返し|帰り|貸し|借り|Tôi không có tiền. Tôi mượn bạn một nghìn yên.|I have no money. I borrow 1000 yen from a friend.
+@gan 話す 走る 入る|話す nói chuyện · 走る chạy · 入る vào (に)|話す talk · 走る run · 入る enter
+{友達|ともだち}と{日本語|にほんご}で＿ました。|話す|話し|走り|入り|Tôi đã nói chuyện với bạn bằng tiếng Nhật.|I talked with a friend in Japanese.
+{毎朝|まいあさ}{公園|こうえん}を＿ます。|走る|話し|走り|入り|Mỗi sáng tôi chạy trong công viên.|I run in the park every morning.
+{毎晩|まいばん}、お{風呂|ふろ}に＿ます。|入る|話し|走り|入り|Mỗi tối tôi vào bồn tắm.|I take a bath every evening.
+@gan 聞く 切る 着る 消える|聞く nghe · 切る cắt · 着る mặc · 消える (tự) tắt, biến mất|聞く listen · 切る cut · 着る wear · 消える go out
+{音楽|おんがく}を＿います。|聞く|聞いて|切って|着て|消えて|Tôi đang nghe nhạc.|I am listening to music.
+{紙|かみ}をはさみで＿ください。|切る|聞いて|切って|着て|消えて|Hãy cắt giấy bằng kéo.|Please cut the paper with scissors.
+{寒|さむ}いですから、コートを＿ください。|着る|聞いて|切って|着て|消えて|Lạnh quá, hãy mặc áo khoác vào.|It's cold, so please put on a coat.
+{部屋|へや}の{電気|でんき}が＿います。|消える|聞いて|切って|着て|消えて|Đèn trong phòng đang tắt.|The light in the room is off.
+@gan 置く 押す 起きる|置く đặt, để · 押す đẩy, bấm · 起きる thức dậy|置く put down · 押す push, press · 起きる wake up
+{机|つくえ}の{上|うえ}に{本|ほん}を＿ください。|置く|置いて|押して|起きて|Hãy đặt sách lên bàn.|Please put the book on the desk.
+{赤|あか}いボタンを＿ください。|押す|置いて|押して|起きて|Hãy bấm nút đỏ.|Please press the red button.
+{私|わたし}は{毎朝|まいあさ}{六時|ろくじ}に＿ます。|起きる|置き|押し|起き|Mỗi sáng tôi thức dậy lúc sáu giờ.|I wake up at six every morning.
+@gan 着く 作る 使う|着く đến nơi · 作る làm, nấu · 使う dùng|着く arrive · 作る make, cook · 使う use
+{飛行機|ひこうき}は{十時|じゅうじ}に{東京|とうきょう}に＿ます。|着く|着き|作り|使い|Máy bay đến Tokyo lúc mười giờ.|The plane arrives in Tokyo at ten o'clock.
+{母|はは}は{晩|ばん}ご{飯|はん}を＿ました。|作る|着き|作り|使い|Mẹ đã nấu cơm tối.|My mother cooked dinner.
+{字|じ}を{書|か}くとき、このペンを＿ます。|使う|着き|作り|使い|Khi viết chữ, tôi dùng cây bút này.|When I write characters, I use this pen.
+@gan 取る 飛ぶ 止まる|取る lấy, cầm · 飛ぶ bay · 止まる (tự) dừng lại|取る take · 飛ぶ fly · 止まる stop
+すみません、その{本|ほん}を＿ください。|取る|取って|飛んで|止まって|Xin lỗi, hãy lấy giúp tôi cuốn sách đó.|Excuse me, please take that book for me.
+{鳥|とり}が{空|そら}を＿います。|飛ぶ|取って|飛んで|止まって|Chim đang bay trên bầu trời.|A bird is flying in the sky.
+{駅|えき}の{前|まえ}で{電車|でんしゃ}が＿ました。|止まる|取り|飛び|止まり|Tàu điện đã dừng trước ga.|The train stopped in front of the station.
+@gan 多い 大きい|多い nhiều (số lượng) · 大きい to, lớn (kích cỡ)|多い many, much · 大きい big
+{今日|きょう}は{宿題|しゅくだい}が＿です。|多い|多い|大きい|Hôm nay bài tập nhiều.|There is a lot of homework today.
+もっと＿{声|こえ}で{話|はな}してください。|大きい|多い|大きい|Hãy nói to hơn nữa.|Please speak in a louder voice.
+@gan 少ない 小さい|少ない ít (số lượng) · 小さい nhỏ (kích cỡ)|少ない few, little · 小さい small
+{今月|こんげつ}は、お{金|かね}が＿です。|少ない|少ない|小さい|Tháng này tiền ít.|I have little money this month.
+{赤|あか}ちゃんの{手|て}は＿です。|小さい|少ない|小さい|Tay em bé nhỏ.|A baby's hands are small.
+@gan 低い 広い|低い thấp (cao thấp) · 広い rộng (diện tích)|低い low · 広い wide, spacious
+この{木|き}は{高|たか}くありません。＿です。|低い|低い|広い|Cái cây này không cao. Nó thấp.|This tree is not tall. It is short.
+この{公園|こうえん}は{大|おお}きくて、＿です。|広い|低い|広い|Công viên này to và rộng.|This park is big and spacious.
+@am いただきます ごちそうさまでした||
+ユキさんは{食|た}べる{前|まえ}に「＿」と{言|い}います。|いただきます|いただきます|ごちそうさまでした|Yuki nói "..." trước khi ăn.|Yuki says "..." before eating.
+ユキさんは{食|た}べた{後|あと}で「＿」と{言|い}います。|ごちそうさまでした|いただきます|ごちそうさまでした|Yuki nói "..." sau khi ăn xong.|Yuki says "..." after finishing the meal.
+@am いってきます いってらっしゃい||
+ケンタは{家|いえ}を{出|で}る{時|とき}、「＿」と{言|い}いました。|いってきます|いってきます|いってらっしゃい|Khi ra khỏi nhà, Kenta nói "...".|When leaving home, Kenta said "...".
+お{母|かあ}さんは{出|で}かけるケンタに「＿」と{言|い}いました。|いってらっしゃい|いってきます|いってらっしゃい|Mẹ nói "..." với Kenta đang ra ngoài.|Mother said "..." to Kenta as he went out.
+@am ただいま おかえりなさい||
+ケンタは{家|いえ}に{帰|かえ}って、「＿」と{言|い}いました。|ただいま|ただいま|おかえりなさい|Kenta về đến nhà và nói "...".|Kenta came home and said "...".
+ユキさんは{帰|かえ}ってきたケンタに「＿」と{言|い}いました。|おかえりなさい|ただいま|おかえりなさい|Yuki nói "..." với Kenta vừa về nhà.|Yuki said "..." to Kenta who had just come home.
+@am はい いいえ||
+「{田中|たなか}さんは{先生|せんせい}ですか。」「＿、{先生|せんせい}です。」|はい|はい|いいえ|"Anh Tanaka là giáo viên à?" "Vâng, là giáo viên."|"Is Mr. Tanaka a teacher?" "Yes, he is a teacher."
+「{田中|たなか}さんは{先生|せんせい}ですか。」「＿、{学生|がくせい}です。」|いいえ|はい|いいえ|"Anh Tanaka là giáo viên à?" "Không, là sinh viên."|"Is Mr. Tanaka a teacher?" "No, he is a student."
+@am 朝 晩||
+{毎日|まいにち}＿ごはんを{食|た}べて、{学校|がっこう}へ{行|い}きます。|朝|朝|晩|Mỗi ngày tôi ăn cơm sáng rồi đến trường.|Every day I eat breakfast and go to school.
+{毎日|まいにち}＿ごはんを{食|た}べて、{早|はや}く{寝|ね}ます。|晩|朝|晩|Mỗi ngày tôi ăn cơm tối rồi đi ngủ sớm.|Every day I eat dinner and go to bed early.
+@am 明後日 一昨日||
+{私|わたし}は＿{友達|ともだち}に{会|あ}います。|明後日|明後日|一昨日|Ngày kia tôi sẽ gặp bạn.|I will meet a friend the day after tomorrow.
+{私|わたし}は＿{友達|ともだち}に{会|あ}いました。|一昨日|明後日|一昨日|Hôm kia tôi đã gặp bạn.|I met a friend the day before yesterday.
+@am 明日 昨日||
+ケンタは＿{学校|がっこう}を{休|やす}みます。|明日|明日|昨日|Ngày mai Kenta sẽ nghỉ học.|Kenta will be absent from school tomorrow.
+ケンタは＿{学校|がっこう}を{休|やす}みました。|昨日|明日|昨日|Hôm qua Kenta đã nghỉ học.|Kenta was absent from school yesterday.
+@am 後 前||
+{食|た}べた＿で、{歯|は}をみがきます。|後|後|前|Sau khi ăn, tôi đánh răng.|After eating, I brush my teeth.
+{食|た}べる＿に、{手|て}を{洗|あら}います。|前|後|前|Trước khi ăn, tôi rửa tay.|Before eating, I wash my hands.
+@am おととし さ来年||
+{私|わたし}は＿{日本|にほん}へ{来|き}ました。|おととし|おととし|さ来年|Năm kia tôi đã đến Nhật Bản.|I came to Japan the year before last.
+{私|わたし}は＿{日本|にほん}へ{行|い}きます。|さ来年|おととし|さ来年|Năm sau nữa tôi sẽ đi Nhật Bản.|I will go to Japan the year after next.
+@am 去年 来年||
+ケンタは＿{大学|だいがく}に{入|はい}りました。|去年|去年|来年|Năm ngoái Kenta đã vào đại học.|Kenta entered university last year.
+{私|わたし}は＿{国|くに}へ{帰|かえ}ります。|来年|去年|来年|Sang năm tôi sẽ về nước.|I will go back to my country next year.
+@am 午後 午前||
+{今日|きょう}は＿{七時|しちじ}に{晩|ばん}ごはんを{食|た}べます。|午後|午後|午前|Hôm nay tôi ăn cơm tối lúc bảy giờ tối.|Today I eat dinner at seven p.m.
+{今日|きょう}は＿{七時|しちじ}に{朝|あさ}ごはんを{食|た}べます。|午前|午後|午前|Hôm nay tôi ăn sáng lúc bảy giờ sáng.|Today I eat breakfast at seven a.m.
+@am 先 後||
+どうぞ＿に{入|はい}ってください。{私|わたし}は{待|ま}ちます。|先|先|後|Mời bạn vào trước. Tôi sẽ đợi.|Please go in first. I will wait.
+{宿題|しゅくだい}をして、＿で{遊|あそ}びます。|後|先|後|Làm bài tập xong, sau đó tôi sẽ chơi.|I do my homework and play afterwards.
+@am 先月 来月||
+{私|わたし}は＿{映画|えいが}を{見|み}ました。|先月|先月|来月|Tháng trước tôi đã xem phim.|I watched a movie last month.
+{私|わたし}は＿{友達|ともだち}と{旅行|りょこう}に{行|い}きます。|来月|先月|来月|Tháng sau tôi sẽ đi du lịch với bạn.|I will go on a trip with my friend next month.
+@am 先週 来週||
+＿、テストがありました。|先週|先週|来週|Tuần trước đã có bài kiểm tra.|There was a test last week.
+＿、テストがあります。|来週|先週|来週|Tuần sau sẽ có bài kiểm tra.|There will be a test next week.
+@am 昼 夜||
+＿は{明|あか}るいですから、{電気|でんき}がいりません。|昼|昼|夜|Ban ngày trời sáng nên không cần đèn.|It is bright during the day, so I don't need the light.
+＿は{暗|くら}いですから、{星|ほし}が{見|み}えます。|夜|昼|夜|Ban đêm trời tối nên nhìn thấy sao.|It is dark at night, so you can see the stars.
+@am あなた 私||
+ケンタが「ユキさん、＿は{学生|がくせい}ですか。」と{聞|き}きました。|あなた|あなた|私|Kenta hỏi: "Yuki, bạn là sinh viên à?"|Kenta asked, "Yuki, are you a student?"
+ユキさんが「ケンタ、{学生|がくせい}ですか。」と{聞|き}きました。ケンタは「はい、＿は{学生|がくせい}です。」と{言|い}いました。|私|あなた|私|Yuki hỏi Kenta có phải sinh viên không. Kenta nói: "Vâng, tôi là sinh viên."|Yuki asked Kenta if he was a student. Kenta said, "Yes, I am a student."
+@am 兄 弟||
+{私|わたし}の＿は{十八歳|じゅうはっさい}で、{私|わたし}は{十五歳|じゅうごさい}です。|兄|兄|弟|Anh trai tôi 18 tuổi, còn tôi 15 tuổi.|My older brother is 18 and I am 15.
+{私|わたし}の＿は{十歳|じゅっさい}で、{私|わたし}は{十五歳|じゅうごさい}です。|弟|兄|弟|Em trai tôi 10 tuổi, còn tôi 15 tuổi.|My younger brother is 10 and I am 15.
+@am 姉 妹||
+{私|わたし}の＿は{二十五歳|にじゅうごさい}で、{私|わたし}は{十九歳|じゅうきゅうさい}です。|姉|姉|妹|Chị gái tôi 25 tuổi, còn tôi 19 tuổi.|My older sister is 25 and I am 19.
+{私|わたし}の＿は{十二歳|じゅうにさい}で、{私|わたし}は{十九歳|じゅうきゅうさい}です。|妹|姉|妹|Em gái tôi 12 tuổi, còn tôi 19 tuổi.|My younger sister is 12 and I am 19.
+@am お母さん お父さん||
+ケンタの＿は{先生|せんせい}です。{女|おんな}の{先生|せんせい}です。|お母さん|お母さん|お父さん|Mẹ của Kenta là giáo viên. Là cô giáo.|Kenta's mother is a teacher. She is a female teacher.
+ケンタの＿は{先生|せんせい}です。{男|おとこ}の{先生|せんせい}です。|お父さん|お母さん|お父さん|Bố của Kenta là giáo viên. Là thầy giáo.|Kenta's father is a teacher. He is a male teacher.
+@am 伯父さん 伯母さん||
+＿は{父|ちち}の{弟|おとうと}です。|伯父さん|伯父さん|伯母さん|Chú là em trai của bố tôi.|My uncle is my father's younger brother.
+＿は{母|はは}の{妹|いもうと}です。|伯母さん|伯父さん|伯母さん|Dì là em gái của mẹ tôi.|My aunt is my mother's younger sister.
+@am おじいさん おばあさん||
+{私|わたし}の＿は{男|おとこ}の{人|ひと}で、{八十歳|はちじゅっさい}です。|おじいさん|おじいさん|おばあさん|Ông tôi là đàn ông, 80 tuổi.|My grandfather is a man, and he is 80 years old.
+{私|わたし}の＿は{女|おんな}の{人|ひと}で、{八十歳|はちじゅっさい}です。|おばあさん|おじいさん|おばあさん|Bà tôi là phụ nữ, 80 tuổi.|My grandmother is a woman, and she is 80 years old.
+@am 男 女||
+あの＿の{人|ひと}は{私|わたし}の{父|ちち}です。|男|男|女|Người đàn ông kia là bố tôi.|That man is my father.
+あの＿の{人|ひと}は{私|わたし}の{母|はは}です。|女|男|女|Người phụ nữ kia là mẹ tôi.|That woman is my mother.
+@am 男の子 女の子||
+あの＿は{私|わたし}の{弟|おとうと}です。|男の子|男の子|女の子|Cậu bé kia là em trai tôi.|That boy is my younger brother.
+あの＿は{私|わたし}の{妹|いもうと}です。|女の子|男の子|女の子|Cô bé kia là em gái tôi.|That girl is my younger sister.
+@am 大人 子供||
+{私|わたし}は{二十五歳|にじゅうごさい}です。もう＿です。|大人|大人|子供|Tôi 25 tuổi. Tôi đã là người lớn rồi.|I am 25 years old. I am already an adult.
+{私|わたし}は{五歳|ごさい}です。まだ＿です。|子供|大人|子供|Tôi 5 tuổi. Tôi vẫn còn là trẻ con.|I am 5 years old. I am still a child.
+@am お兄さん お姉さん||
+ユキさんの＿は{男|おとこ}の{人|ひと}です。|お兄さん|お兄さん|お姉さん|Anh trai của Yuki là đàn ông.|Yuki's older brother is a man.
+ユキさんの＿は{女|おんな}の{人|ひと}です。|お姉さん|お兄さん|お姉さん|Chị gái của Yuki là phụ nữ.|Yuki's older sister is a woman.
+@am 嫌い 好き||
+{私|わたし}はへびが＿です。{見|み}たくないです。|嫌い|嫌い|好き|Tôi ghét rắn. Tôi không muốn nhìn.|I hate snakes. I don't want to see them.
+{私|わたし}は{猫|ねこ}のタマが＿です。{毎日|まいにち}{遊|あそ}びます。|好き|嫌い|好き|Tôi thích mèo Tama. Ngày nào tôi cũng chơi với nó.|I like the cat Tama. I play with him every day.
+@am 上手 下手||
+ユキさんは{歌|うた}が＿です。みんなが「すごい」と{言|い}いました。|上手|上手|下手|Yuki hát giỏi. Mọi người nói "tuyệt quá".|Yuki is good at singing. Everyone said "amazing".
+ケンタは{絵|え}が＿です。{猫|ねこ}が{犬|いぬ}に{見|み}えます。|下手|上手|下手|Kenta vẽ kém. Mèo trông như chó.|Kenta is bad at drawing. The cat looks like a dog.
+@am 父 母||
+{私|わたし}の＿は{男|おとこ}の{人|ひと}で、{会社|かいしゃ}で{働|はたら}いています。|父|父|母|Bố tôi là đàn ông, đang làm việc ở công ty.|My father is a man and works at a company.
+{私|わたし}の＿は{女|おんな}の{人|ひと}で、{料理|りょうり}が{上手|じょうず}です。|母|父|母|Mẹ tôi là phụ nữ, nấu ăn giỏi.|My mother is a woman and is good at cooking.
+@am 生まれる 死ぬ||
+うれしいです。{昨日|きのう}、{赤|あか}ちゃんが＿。|生まれる|生まれました|死にました|Vui quá. Hôm qua em bé đã chào đời.|I am happy. Yesterday, a baby was born.
+かなしいです。{昨日|きのう}、{猫|ねこ}のタマが＿。|死ぬ|生まれました|死にました|Buồn quá. Hôm qua mèo Tama đã chết.|I am sad. Yesterday, the cat Tama died.
+@am 起きる 寝る||
+{毎朝|まいあさ}{六時|ろくじ}に＿。|起きる|起きます|寝ます|Mỗi sáng tôi thức dậy lúc 6 giờ.|I wake up at six every morning.
+{毎晩|まいばん}{十一時|じゅういちじ}に＿。|寝る|起きます|寝ます|Mỗi tối tôi đi ngủ lúc 11 giờ.|I go to bed at eleven every night.
+@am 元気 病気||
+ケンタは＿です。{毎日|まいにち}{走|はし}ります。|元気|元気|病気|Kenta khoẻ mạnh. Ngày nào cũng chạy.|Kenta is healthy. He runs every day.
+ユキさんは＿です。{今日|きょう}は{学校|がっこう}を{休|やす}みました。|病気|元気|病気|Yuki bị bệnh. Hôm nay đã nghỉ học.|Yuki is sick. She was absent from school today.
+@am 甘い 辛い||
+このケーキは＿です。さとうがたくさん{入|はい}っています。|甘い|甘い|辛い|Bánh này ngọt. Có rất nhiều đường.|This cake is sweet. It has a lot of sugar in it.
+このカレーは＿です。{水|みず}をたくさん{飲|の}みました。|辛い|甘い|辛い|Món cà ri này cay. Tôi đã uống rất nhiều nước.|This curry is spicy. I drank a lot of water.
+@am 美味しい まずい||
+{田中|たなか}さんのカレーはとても＿です。もっと{食|た}べたいです。|美味しい|美味しい|まずい|Món cà ri của anh Tanaka rất ngon. Tôi muốn ăn thêm.|Mr. Tanaka's curry is very delicious. I want to eat more.
+この{魚|さかな}は＿です。{食|た}べられません。|まずい|美味しい|まずい|Con cá này dở. Tôi không ăn nổi.|This fish tastes bad. I can't eat it.
+@am 入口 出口||
+{駅|えき}の＿から{入|はい}ります。|入口|入口|出口|Tôi đi vào từ lối vào của nhà ga.|I enter from the station entrance.
+{駅|えき}の＿から{外|そと}へ{出|で}ます。|出口|入口|出口|Tôi đi ra ngoài từ lối ra của nhà ga.|I go outside from the station exit.
+@am 上 下||
+ちずで{北|きた}は＿です。|上|上|下|Trên bản đồ, phía bắc ở trên.|On a map, north is up.
+ちずで{南|みなみ}は＿です。|下|上|下|Trên bản đồ, phía nam ở dưới.|On a map, south is down.
+@am 後ろ 前||
+{私|わたし}は{一番|いちばん}＿の{席|せき}です。{先生|せんせい}が{近|ちか}いです。|前|後ろ|前|Tôi ngồi ở hàng ghế đầu tiên. Thầy giáo ở gần.|I am in the front seat. The teacher is close.
+{私|わたし}は{一番|いちばん}＿の{席|せき}です。{先生|せんせい}が{遠|とお}いです。|後ろ|後ろ|前|Tôi ngồi ở hàng ghế cuối cùng. Thầy giáo ở xa.|I am in the back seat. The teacher is far away.
+@am 北 南||
+{北海道|ほっかいどう}は{日本|にほん}の＿にあります。|北|北|南|Hokkaido nằm ở phía bắc của Nhật Bản.|Hokkaido is in the north of Japan.
+おきなわは{日本|にほん}の＿にあります。|南|北|南|Okinawa nằm ở phía nam của Nhật Bản.|Okinawa is in the south of Japan.
+@am 外 中||
+タマは{家|いえ}の＿にいます。{家|いえ}に{入|はい}りたいです。|外|外|中|Tama đang ở ngoài nhà. Nó muốn vào nhà.|Tama is outside the house. It wants to come in.
+タマははこの＿に{入|はい}っています。|中|外|中|Tama đang ở trong cái hộp.|Tama is inside the box.
+@am たて 横||
+ノートを＿に{使|つか}います。{字|じ}を{上|うえ}から{下|した}へ{書|か}きます。|たて|たて|横|Tôi dùng vở theo chiều dọc. Tôi viết chữ từ trên xuống dưới.|I use the notebook vertically. I write from top to bottom.
+ノートを＿に{使|つか}います。{字|じ}を{左|ひだり}から{右|みぎ}へ{書|か}きます。|横|たて|横|Tôi dùng vở theo chiều ngang. Tôi viết chữ từ trái sang phải.|I use the notebook horizontally. I write from left to right.
+@am 近い 遠い||
+{駅|えき}は{家|いえ}から＿です。{歩|ある}いて{一分|いっぷん}です。|近い|近い|遠い|Nhà ga gần nhà tôi. Đi bộ một phút là đến.|The station is close to my house. It's a one-minute walk.
+{学校|がっこう}は{家|いえ}から＿です。{電車|でんしゃ}で{二時間|にじかん}かかります。|遠い|近い|遠い|Trường xa nhà tôi. Đi tàu mất hai tiếng.|The school is far from my house. It takes two hours by train.
+@am 西 東||
+ゆうがた、たいようは＿の{空|そら}に{見|み}えます。|西|西|東|Buổi chiều tối, mặt trời xuất hiện ở bầu trời phía tây.|In the evening, the sun is seen in the western sky.
+{朝|あさ}、たいようは＿の{空|そら}に{見|み}えます。|東|西|東|Buổi sáng, mặt trời xuất hiện ở bầu trời phía đông.|In the morning, the sun is seen in the eastern sky.
+@am 左 右||
+{日本|にほん}では、{車|くるま}は{道|みち}の＿を{走|はし}ります。|左|左|右|Ở Nhật, xe chạy bên trái đường.|In Japan, cars drive on the left side of the road.
+アメリカでは、{車|くるま}は{道|みち}の＿を{走|はし}ります。|右|左|右|Ở Mỹ, xe chạy bên phải đường.|In America, cars drive on the right side of the road.
+@am 教える 習う||
+{先生|せんせい}は{学生|がくせい}に{日本語|にほんご}を＿います。|教える|教えて|習って|Thầy giáo đang dạy tiếng Nhật cho sinh viên.|The teacher is teaching Japanese to the students.
+ユキさんは{先生|せんせい}にピアノを＿います。|習う|教えて|習って|Yuki đang học đàn piano với thầy giáo.|Yuki is learning the piano from her teacher.
+@am 覚える 忘れる||
+{日本語|にほんご}の{漢字|かんじ}をたくさん＿ました。{勉強|べんきょう}しましたから。|覚える|覚え|忘れ|Tôi đã nhớ được nhiều chữ Hán tiếng Nhật. Vì tôi đã học.|I memorized a lot of Japanese kanji, because I studied.
+{家|いえ}にさいふを＿ました。お{金|かね}がありません。|忘れる|覚え|忘れ|Tôi quên ví ở nhà. Tôi không có tiền.|I forgot my wallet at home. I have no money.
+@am 学生 先生||
+{私|わたし}は＿です。{毎日|まいにち}{学校|がっこう}で{勉強|べんきょう}します。|学生|学生|先生|Tôi là học sinh. Mỗi ngày tôi học ở trường.|I am a student. I study at school every day.
+{田中|たなか}さんは＿です。{学校|がっこう}で{日本語|にほんご}を{教|おし}えます。|先生|学生|先生|Anh Tanaka là giáo viên. Anh dạy tiếng Nhật ở trường.|Mr. Tanaka is a teacher. He teaches Japanese at school.
+@am 片仮名 平仮名||
+「テレビ」は＿で{書|か}きます。|片仮名|片仮名|平仮名|Từ "terebi" được viết bằng Katakana.|"Terebi" is written in katakana.
+「ありがとう」は＿で{書|か}きます。|平仮名|片仮名|平仮名|Từ "arigatou" được viết bằng Hiragana.|"Arigatou" is written in hiragana.
+@am 答える 質問||
+{先生|せんせい}は「{名前|なまえ}は？」と{聞|き}きました。ケンタは「ケンタです」と＿ました。|答える|答え|質問し|Thầy hỏi: "Tên em là gì?" Kenta trả lời: "Em là Kenta."|The teacher asked, "What's your name?" Kenta answered, "I'm Kenta."
+ケンタは{分|わ}かりませんでした。それで{先生|せんせい}に＿ました。|質問|答え|質問し|Kenta không hiểu. Vì vậy cậu ấy đã hỏi thầy giáo.|Kenta didn't understand. So he asked the teacher a question.
+@am 仕事 休み||
+{今日|きょう}は＿がたくさんあります。いそがしいです。|仕事|仕事|休み|Hôm nay tôi có nhiều việc. Tôi bận.|I have a lot of work today. I'm busy.
+{日曜日|にちようび}は＿です。{会社|かいしゃ}に{行|い}きません。|休み|仕事|休み|Chủ nhật là ngày nghỉ. Tôi không đi công ty.|Sunday is a day off. I don't go to the office.
+@am 働く 休む||
+{父|ちち}は{朝|あさ}から{夜|よる}まで{会社|かいしゃ}で＿います。|働く|働いて|休んで|Bố tôi làm việc ở công ty từ sáng đến tối.|My father works at the company from morning to night.
+ケンタは{病気|びょうき}です。{今日|きょう}は{会社|かいしゃ}を＿います。|休む|働いて|休んで|Kenta bị bệnh. Hôm nay anh ấy nghỉ làm.|Kenta is sick. He is absent from work today.
+@am 売る 買う||
+{私|わたし}は{店|みせ}でくだものを＿います。お{金|かね}をもらいます。|売る|売って|買って|Tôi bán trái cây ở cửa hàng. Tôi nhận tiền.|I sell fruit at the shop. I receive money.
+{私|わたし}は{店|みせ}でくだものを＿います。お{金|かね}を{出|だ}します。|買う|売って|買って|Tôi mua trái cây ở cửa hàng. Tôi trả tiền.|I buy fruit at the shop. I pay money.
+@am 着る 脱ぐ||
+{外|そと}は{寒|さむ}いです。コートを＿ください。|着る|着て|脱いで|Bên ngoài lạnh. Hãy mặc áo khoác vào.|It's cold outside. Please put on your coat.
+へやは{暑|あつ}いです。コートを＿ください。|脱ぐ|着て|脱いで|Trong phòng nóng. Hãy cởi áo khoác ra.|It's hot in the room. Please take off your coat.
+@am 黒 白||
+コーヒーの{色|いろ}は＿です。|黒|黒|白|Màu của cà phê là màu đen.|The color of coffee is black.
+{雪|ゆき}の{色|いろ}は＿です。|白|黒|白|Màu của tuyết là màu trắng.|The color of snow is white.
+@am 黒い 白い||
+カラスは＿{鳥|とり}です。|黒い|黒い|白い|Quạ là loài chim đen.|Crows are black birds.
+ぎゅうにゅうは＿{飲|の}み{物|もの}です。|白い|黒い|白い|Sữa bò là đồ uống màu trắng.|Milk is a white drink.
+@am 高い 安い||
+このかばんは{十万円|じゅうまんえん}です。＿です。|高い|高い|安い|Cái cặp này giá 100.000 yên. Đắt.|This bag is 100,000 yen. It's expensive.
+この{服|ふく}は{五百円|ごひゃくえん}です。＿です。|安い|高い|安い|Cái áo này giá 500 yên. Rẻ.|This piece of clothing is 500 yen. It's cheap.
+@am 高い 低い||
+あの{山|やま}は＿です。{三千|さんぜん}メートルあります。|高い|高い|低い|Ngọn núi kia cao. Nó cao 3.000 mét.|That mountain is high. It is 3,000 meters tall.
+この{山|やま}は＿です。{百|ひゃく}メートルしかありません。|低い|高い|低い|Ngọn núi này thấp. Nó chỉ cao 100 mét.|This mountain is low. It is only 100 meters tall.
+@am 秋 春||
+{木|き}の{葉|は}が{赤|あか}くなります。＿です。|秋|秋|春|Lá cây chuyển sang màu đỏ. Là mùa thu.|The tree leaves turn red. It is autumn.
+さくらの{花|はな}がさきます。＿です。|春|秋|春|Hoa anh đào nở. Là mùa xuân.|The cherry blossoms bloom. It is spring.
+@am 暖かい 涼しい||
+{寒|さむ}い{日|ひ}、ストーブの{前|まえ}は＿です。|暖かい|暖かい|涼しい|Ngày lạnh, trước cái lò sưởi thì ấm.|On a cold day, in front of the heater it is warm.
+{夏|なつ}ですが、{朝|あさ}はあまり{暑|あつ}くなくて＿です。|涼しい|暖かい|涼しい|Dù là mùa hè, buổi sáng không nóng lắm mà mát mẻ.|It's summer, but the morning is not so hot and it is cool.
+@am 暑い 寒い||
+{雪|ゆき}が{降|ふ}っています。＿です。|寒い|暑い|寒い|Tuyết đang rơi. Lạnh.|It is snowing. It's cold.
+{三十五度|さんじゅうごど}です。＿です。|暑い|暑い|寒い|Là 35 độ. Nóng.|It is 35 degrees. It's hot.
+@am 犬 猫||
+「ワンワン」と{言|い}う{動物|どうぶつ}は＿です。|犬|犬|猫|Con vật kêu "gâu gâu" là con chó.|The animal that says "woof woof" is a dog.
+「ニャー」と{言|い}う{動物|どうぶつ}は＿です。|猫|犬|猫|Con vật kêu "meo" là con mèo.|The animal that says "meow" is a cat.
+@am 海 山||
+{夏|なつ}は＿で{泳|およ}ぎます。|海|海|山|Mùa hè tôi bơi ở biển.|In summer I swim in the sea.
+{冬|ふゆ}は＿でスキーをします。|山|海|山|Mùa đông tôi trượt tuyết ở trên núi.|In winter I ski in the mountains.
+@am 曇り 晴れ||
+{空|そら}に{雲|くも}がたくさんあります。＿です。|曇り|曇り|晴れ|Trên trời có nhiều mây. Trời âm u.|There are many clouds in the sky. It is cloudy.
+{空|そら}に{雲|くも}がありません。＿です。|晴れ|曇り|晴れ|Trên trời không có mây. Trời nắng.|There are no clouds in the sky. It is sunny.
+@am 曇る 晴れる||
+{午後|ごご}から{雲|くも}が{出|で}て、＿でしょう。|曇る|曇る|晴れる|Từ chiều mây sẽ xuất hiện, trời sẽ âm u.|Clouds will come out from the afternoon, and it will probably be cloudy.
+{午後|ごご}から{雲|くも}がなくなって、＿でしょう。|晴れる|曇る|晴れる|Từ chiều mây sẽ tan hết, trời sẽ nắng.|The clouds will clear from the afternoon, and it will probably be sunny.
+@am 夏 冬||
+＿は{暑|あつ}いです。{雪|ゆき}は{降|ふ}りません。|夏|夏|冬|Mùa hè thì nóng. Tuyết không rơi.|Summer is hot. It doesn't snow.
+＿は{寒|さむ}いです。{雪|ゆき}が{降|ふ}ります。|冬|夏|冬|Mùa đông thì lạnh. Tuyết rơi.|Winter is cold. It snows.
+@am 開く 閉まる||
+{窓|まど}が＿います。{風|かぜ}が{入|はい}ります。|開く|開いて|閉まって|Cửa sổ đang mở. Gió thổi vào.|The window is open. The wind comes in.
+ドアが＿います。{入|はい}れません。|閉まる|開いて|閉まって|Cửa đang đóng. Không vào được.|The door is closed. I can't get in.
+@am 開ける 閉める||
+{暑|あつ}いですから、{窓|まど}を＿ください。|開ける|開けて|閉めて|Trời nóng nên hãy mở cửa sổ ra.|It is hot, so please open the window.
+{寒|さむ}いですから、{窓|まど}を＿ください。|閉める|開けて|閉めて|Trời lạnh nên hãy đóng cửa sổ lại.|It is cold, so please close the window.
+@am 在る ない||
+{机|つくえ}の{上|うえ}に{本|ほん}が＿ので、{取|と}ってください。|在る|在る|ない|Trên bàn có sách nên hãy lấy giúp tôi.|There is a book on the desk, so please take it.
+{机|つくえ}の{上|うえ}に{何|なに}も＿ので、きれいです。|ない|在る|ない|Trên bàn không có gì nên sạch sẽ.|There is nothing on the desk, so it is tidy.
+@am 有る ない||
+{私|わたし}は{お金|かね}が＿ので、{車|くるま}を{買|か}います。|有る|有る|ない|Tôi có tiền nên sẽ mua xe hơi.|I have money, so I will buy a car.
+{私|わたし}は{お金|かね}が＿ので、{車|くるま}を{買|か}えません。|ない|有る|ない|Tôi không có tiền nên không mua được xe hơi.|I have no money, so I cannot buy a car.
+@am 入れる 出す||
+{帰|かえ}りますから、かばんに{本|ほん}を＿ください。|入れる|入れて|出して|Tôi sắp về nên hãy bỏ sách vào cặp.|I am going home, so please put the book in the bag.
+{勉強|べんきょう}しますから、かばんから{本|ほん}を＿ください。|出す|入れて|出して|Chúng ta học bài nên hãy lấy sách ra khỏi cặp.|We will study, so please take the book out of the bag.
+@am 押す 引く||
+このドアは{向|む}こうへ＿と{開|あ}きます。|押す|押す|引く|Cửa này đẩy về phía bên kia thì mở ra.|This door opens if you push it away.
+このドアはこちらへ＿と{開|あ}きます。|引く|押す|引く|Cửa này kéo về phía mình thì mở ra.|This door opens if you pull it toward you.
+@am 終る 始まる||
+{映画|えいが}は{五時|ごじ}に＿ますから、{一緒|いっしょ}に{帰|かえ}りましょう。|終る|終り|始まり|Phim kết thúc lúc 5 giờ nên cùng về nhé.|The movie ends at five, so let's go home together.
+{映画|えいが}は{五時|ごじ}に＿ますから、{早|はや}く{行|い}きましょう。|始まる|終り|始まり|Phim bắt đầu lúc 5 giờ nên đi nhanh thôi.|The movie starts at five, so let's hurry.
+@am 消す つける||
+{部屋|へや}を{出|で}ますから、{電気|でんき}を＿ください。|消す|消して|つけて|Tôi ra khỏi phòng nên hãy tắt đèn.|I am leaving the room, so please turn off the light.
+{暗|くら}いですから、{電気|でんき}を＿ください。|つける|消して|つけて|Tối quá nên hãy bật đèn lên.|It is dark, so please turn on the light.
+@am 座る 立つ||
+{疲|つか}れましたから、いすに＿ください。|座る|座って|立って|Tôi mệt rồi nên hãy ngồi xuống ghế.|I am tired, so please sit down on the chair.
+{先生|せんせい}が{来|き}ましたから、みんな＿ください。|立つ|座って|立って|Thầy giáo đến rồi nên mọi người hãy đứng lên.|The teacher has come, so everyone please stand up.
+@am 行く 来る||
+{来週|らいしゅう}、{私|わたし}はユキさんの{家|いえ}へ＿ます。|行く|行き|来|Tuần sau tôi sẽ đến nhà Yuki.|Next week I will go to Yuki's house.
+{明日|あした}、ユキさんが{私|わたし}の{家|いえ}へ＿ます。|来る|行き|来|Ngày mai Yuki sẽ đến nhà tôi.|Tomorrow Yuki will come to my house.
+@am 降りる 乗る||
+もう{駅|えき}です。ここで{電車|でんしゃ}を＿ます。|降りる|降り|乗り|Đến ga rồi. Tôi xuống tàu ở đây.|This is already the station. I get off the train here.
+{駅|えき}で{電車|でんしゃ}に＿ます。{会社|かいしゃ}へ{行|い}きます。|乗る|降り|乗り|Tôi lên tàu ở ga. Tôi đi đến công ty.|I get on the train at the station. I go to the office.
+@am 貸す 借りる||
+{私|わたし}は{辞書|じしょ}を{二|ふた}つ{持|も}っていますから、ユキさんに＿ます。|貸す|貸し|借り|Tôi có hai quyển từ điển nên sẽ cho Yuki mượn.|I have two dictionaries, so I will lend one to Yuki.
+{私|わたし}は{辞書|じしょ}がありませんから、ユキさんに＿ます。|借りる|貸し|借り|Tôi không có từ điển nên sẽ mượn của Yuki.|I do not have a dictionary, so I will borrow one from Yuki.
+@am 出る 入る||
+どうぞ、{部屋|へや}に＿ください。|入る|出て|入って|Xin mời vào phòng.|Please come into the room.
+そうじをしますから、{部屋|へや}を＿ください。|出る|出て|入って|Tôi sắp dọn dẹp nên hãy ra khỏi phòng.|I am going to clean, so please leave the room.
+@am 明るい 暗い||
+{昼|ひる}の{部屋|へや}は＿です。{窓|まど}が{大|おお}きいです。|明るい|明るい|暗い|Căn phòng ban ngày thì sáng sủa. Cửa sổ to.|The room in the daytime is bright. The window is big.
+{夜|よる}の{道|みち}は＿です。{電気|でんき}がありません。|暗い|明るい|暗い|Con đường ban đêm thì tối. Không có đèn.|The road at night is dark. There are no lights.
+@am 新しい 古い||
+これは{先月|せんげつ}{買|か}った＿{車|くるま}です。|新しい|新しい|古い|Đây là chiếc xe mới mua hồi tháng trước.|This is a new car I bought last month.
+これは{三十年前|さんじゅうねんまえ}の＿{車|くるま}です。|古い|新しい|古い|Đây là chiếc xe cũ từ 30 năm trước.|This is an old car from thirty years ago.
+@am 熱い 冷たい||
+{寒|さむ}いですから、＿お{茶|ちゃ}を{飲|の}みます。|熱い|熱い|冷たい|Trời lạnh nên tôi uống trà nóng.|It is cold, so I drink hot tea.
+{暑|あつ}いですから、＿お{茶|ちゃ}を{飲|の}みます。|冷たい|熱い|冷たい|Trời nóng nên tôi uống trà lạnh.|It is hot, so I drink cold tea.
+@am 厚い 薄い||
+この{辞書|じしょ}は＿です。ページがたくさんあります。|厚い|厚い|薄い|Quyển từ điển này dày. Có rất nhiều trang.|This dictionary is thick. It has many pages.
+この{本|ほん}は＿です。ページが{少|すく}ないです。|薄い|厚い|薄い|Quyển sách này mỏng. Có ít trang.|This book is thin. It has few pages.
+@am いい 悪い||
+{今日|きょう}は{天気|てんき}が＿です。ピクニックに{行|い}きます。|いい|いい|悪い|Hôm nay thời tiết tốt. Chúng tôi đi dã ngoại.|The weather is good today. We will go on a picnic.
+{今日|きょう}は{天気|てんき}が＿です。{雨|あめ}が{降|ふ}っています。|悪い|いい|悪い|Hôm nay thời tiết xấu. Trời đang mưa.|The weather is bad today. It is raining.
+@am 忙しい 暇||
+{毎日|まいにち}{仕事|しごと}が{多|おお}いですから、＿です。|忙しい|忙しい|暇|Ngày nào công việc cũng nhiều nên tôi bận rộn.|I have a lot of work every day, so I am busy.
+{今日|きょう}はすることがありませんから、＿です。|暇|忙しい|暇|Hôm nay không có việc gì để làm nên tôi rảnh rỗi.|I have nothing to do today, so I am free.
+@am 多い 少ない||
+{日曜日|にちようび}の{駅|えき}は{人|ひと}が＿です。{電車|でんしゃ}もいっぱいです。|多い|多い|少ない|Ga ngày Chủ nhật có nhiều người. Tàu cũng đầy ắp.|The station on Sunday has many people. The trains are full too.
+{日曜日|にちようび}の{会社|かいしゃ}は{人|ひと}が＿です。{静|しず}かです。|少ない|多い|少ない|Công ty ngày Chủ nhật có ít người. Rất yên tĩnh.|The office on Sunday has few people. It is quiet.
+@am 大きい 小さい||
+この{家|いえ}は＿です。{部屋|へや}がたくさんあります。|大きい|大きい|小さい|Ngôi nhà này to. Có rất nhiều phòng.|This house is big. It has many rooms.
+この{家|いえ}は＿です。{部屋|へや}が{一|ひと}つだけです。|小さい|大きい|小さい|Ngôi nhà này nhỏ. Chỉ có một phòng.|This house is small. It has only one room.
+@am 大きな 小さな||
+{後|うし}ろの{人|ひと}に{聞|き}こえません。＿{声|こえ}で{話|はな}してください。|大きな|大きな|小さな|Người phía sau không nghe thấy. Hãy nói to lên.|The person at the back cannot hear. Please speak in a loud voice.
+{赤|あか}ちゃんが{寝|ね}ています。＿{声|こえ}で{話|はな}してください。|小さな|大きな|小さな|Em bé đang ngủ. Hãy nói nhỏ thôi.|The baby is sleeping. Please speak in a quiet voice.
+@am 遅い 早い||
+{今朝|けさ}は{十一時|じゅういちじ}に{起|お}きました。とても＿{起|お}きました。|遅い|遅く|早く|Sáng nay tôi dậy lúc 11 giờ. Tôi dậy rất muộn.|I got up at eleven this morning. I got up very late.
+{今朝|けさ}は{四時|よじ}に{起|お}きました。とても＿{起|お}きました。|早い|遅く|早く|Sáng nay tôi dậy lúc 4 giờ. Tôi dậy rất sớm.|I got up at four this morning. I got up very early.
+@am 遅い 速い||
+かめは＿{動物|どうぶつ}です。|遅い|遅い|速い|Rùa là loài vật chậm chạp.|A turtle is a slow animal.
+{飛行機|ひこうき}は＿{乗|の}り{物|もの}です。|速い|遅い|速い|Máy bay là phương tiện nhanh.|An airplane is a fast vehicle.
+@am 重い 軽い||
+この{箱|はこ}は＿ですから、{子供|こども}は{持|も}てません。|重い|重い|軽い|Cái hộp này nặng nên trẻ con không bê được.|This box is heavy, so a child cannot carry it.
+この{箱|はこ}は＿ですから、{子供|こども}でも{持|も}てます。|軽い|重い|軽い|Cái hộp này nhẹ nên trẻ con cũng bê được.|This box is light, so even a child can carry it.
+@am 面白い つまらない||
+この{映画|えいが}は＿です。もう{一度|いちど}{見|み}たいです。|面白い|面白い|つまらない|Bộ phim này hay. Tôi muốn xem lại lần nữa.|This movie is interesting. I want to see it again.
+この{映画|えいが}は＿です。{私|わたし}は{寝|ね}てしまいました。|つまらない|面白い|つまらない|Bộ phim này chán. Tôi đã ngủ gục mất.|This movie is boring. I fell asleep.
+@am 汚い 綺麗||
+ぜんぜんそうじをしませんから、{部屋|へや}は＿です。|汚い|汚い|綺麗|Tôi hoàn toàn không dọn dẹp nên phòng bẩn.|I never clean, so my room is dirty.
+{毎日|まいにち}そうじをしますから、{部屋|へや}は＿です。|綺麗|汚い|綺麗|Tôi dọn dẹp mỗi ngày nên phòng sạch sẽ.|I clean every day, so my room is clean.
+@am 静か にぎやか||
+{図書館|としょかん}は＿です。みんな{本|ほん}を{読|よ}んでいます。|静か|静か|にぎやか|Thư viện yên tĩnh. Mọi người đang đọc sách.|The library is quiet. Everyone is reading books.
+{夏|なつ}の{海|うみ}は＿です。{人|ひと}がたくさんいます。|にぎやか|静か|にぎやか|Biển mùa hè náo nhiệt. Có rất nhiều người.|The sea in summer is lively. There are many people.
+@am 狭い 広い||
+この{部屋|へや}は＿ですから、ベッドが{入|はい}りません。|狭い|狭い|広い|Phòng này chật nên giường không vừa.|This room is small, so a bed will not fit.
+この{公園|こうえん}は＿ですから、サッカーができます。|広い|狭い|広い|Công viên này rộng nên có thể chơi bóng đá.|This park is wide, so we can play soccer.
+@am 強い 弱い||
+ケンタは{体|からだ}が＿ですから、{病気|びょうき}になりません。|強い|強い|弱い|Kenta có cơ thể khỏe nên không bị bệnh.|Kenta has a strong body, so he does not get sick.
+ケンタは{体|からだ}が＿ですから、すぐ{病気|びょうき}になります。|弱い|強い|弱い|Kenta có cơ thể yếu nên dễ bị bệnh.|Kenta has a weak body, so he gets sick easily.
+@am 長い 短い||
+この{川|かわ}は＿です。{何|なん}キロもあります。|長い|長い|短い|Con sông này dài. Dài tới mấy cây số.|This river is long. It is many kilometers.
+この{鉛筆|えんぴつ}は＿です。もう{使|つか}えません。|短い|長い|短い|Cây bút chì này ngắn. Không dùng được nữa.|This pencil is short. I cannot use it anymore.
+@am 太い 細い||
+この{木|き}は＿ですから、{二人|ふたり}でも{持|も}てません。|太い|太い|細い|Cây này to nên hai người cũng không bê nổi.|This tree is thick, so even two people cannot carry it.
+この{木|き}は＿ですから、すぐおれます。|細い|太い|細い|Cây này mảnh nên dễ gãy.|This tree is thin, so it breaks easily.
+@am 難しい 易しい||
+この{問題|もんだい}は＿ですから、だれもわかりません。|難しい|難しい|易しい|Bài này khó nên không ai hiểu.|This problem is difficult, so nobody understands it.
+この{問題|もんだい}は＿ですから、{子供|こども}でもわかります。|易しい|難しい|易しい|Bài này dễ nên trẻ con cũng hiểu.|This problem is easy, so even a child understands it.
+@am まだ もう||
+{昼|ひる}ごはんを{食|た}べましたか。……いいえ、＿{食|た}べていません。|まだ|まだ|もう|Bạn ăn trưa chưa? Chưa, tôi vẫn chưa ăn.|Did you eat lunch? No, I have not eaten yet.
+{昼|ひる}ごはんを{食|た}べましたか。……はい、＿{食|た}べました。|もう|まだ|もう|Bạn ăn trưa chưa? Rồi, tôi đã ăn rồi.|Did you eat lunch? Yes, I have already eaten.
