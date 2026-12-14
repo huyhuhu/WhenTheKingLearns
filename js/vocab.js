@@ -102,7 +102,7 @@
   var NUM_K = '一二三四五六七八九十', NUM_R = ['いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう', 'じゅう'],
     NUM_G = ['いっ', 'に', 'さん', 'よん', 'ご', 'ろっ', 'なな', 'はっ', 'きゅう', 'じゅっ'];
 
-  var learn = null, review = null, hunt = null, game = null, curMode = '', mapSel = 0, calmDay = 0, byKey = null;
+  var learn = null, review = null, hunt = null, game = null, curMode = '', mapSel = 0, calmDay = 0, byKey = null, hideMean = false;
 
   // ---------- du lieu ----------
   function D() { return DATA.n5; }
@@ -757,7 +757,8 @@
     var s = D().sessions[n - 1], cards = '';
     for (var i = 0; i < s.length; i++) cards += wordCard(D().words[s[i]], n);
     return '<div class="hero"><p class="eyebrow">' + sess(n) + ' · ' + h(regionName(n)) + '</p><h1>' + T('Danh sách', 'List') + '</h1><p class="sub">' + s.length + T(' thần dân', ' subjects') + '</p></div>' +
-      '<div class="grid vocab">' + cards + '</div>';
+      '<div class="row"><button class="btn" data-act="vToggleMean">' + (hideMean ? T('Hiện cách đọc và nghĩa', 'Show readings and meanings') : T('Ẩn cách đọc và nghĩa để tự kiểm tra', 'Hide readings and meanings to test yourself')) + '</button></div>' +
+      '<div class="grid vocab' + (hideMean ? ' hide-mean' : '') + '">' + cards + '</div>';
   }
 
   function profile(w) {
@@ -1013,6 +1014,7 @@
   A.vZoom = function (el) { window.VocabMap.zoom(parseFloat(el.getAttribute('data-z'))); };
   A.vZoomReset = function () { window.VocabMap.reset(); };
   A.vMapClose = function () { mapSel = 0; App.render(); };
+  A.vToggleMean = function () { hideMean = !hideMean; App.render(); };
   A.vReviewMore = function () { review = null; App.render(); };
   A.vPick = function (el) {
     var q = activeQuiz();
