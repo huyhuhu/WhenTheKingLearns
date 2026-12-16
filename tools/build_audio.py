@@ -28,6 +28,15 @@ def norm(text):
     return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in text)
 
 
+# Phai giong het ham spoken() trong tools/build_grammar.py
+SPEAK_KANA = {"何時"}
+
+
+def spoken(s):
+    return re.sub(r"\{([^|}]+)\|([^}]+)\}", lambda m: m.group(2) if m.group(1) in SPEAK_KANA else m.group(1),
+                  re.sub(r"[\[\]<>]", "", s))
+
+
 def file_name(key):
     return "".join("%04x" % ord(c) for c in key) + ".mp3"
 
@@ -140,7 +149,7 @@ async def main():
     gr = {}
     for path in glob.glob(os.path.join(root, "data", "grammar-*.js")):
         for st in load(path)["s"]:
-            gr[st[8]] = re.sub(r"\{([^|}]+)\|[^}]+\}", r"\1", re.sub(r"[\[\]<>]", "", st[0]))
+            gr[st[8]] = spoken(st[0])
     await asyncio.gather(*(make(k, sem, failed, False, os.path.join(gr_dir, k + ".mp3"), t) for k, t in gr.items()))
     have = sorted(k for k in gr if os.path.exists(os.path.join(gr_dir, k + ".mp3")))
     with open(os.path.join(root, "data", "audio-gr.js"), "w", encoding="utf-8") as f:

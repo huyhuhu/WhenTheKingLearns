@@ -36,6 +36,14 @@ def plain(s):
     return base(re.sub(r"[\[\]<>]", "", s))
 
 
+# Phai giong het ham spoken() trong build_audio.py; may doc 何時 thanh いつ
+SPEAK_KANA = {"何時"}
+
+
+def spoken(s):
+    return RUBY.sub(lambda m: m.group(2) if m.group(1) in SPEAK_KANA else m.group(1), re.sub(r"[\[\]<>]", "", s))
+
+
 vocab = load_js(os.path.join(root, "data", "vocab-" + level + ".js"))["words"]
 forms = []
 for i, w in enumerate(vocab):
@@ -145,7 +153,7 @@ def add_sentence(raw, where, is_q):
     kind = "q" if is_q else "ex"
     if (key, kind) in sent_index:
         errors.append("%s: cau trung voi %s" % (where, sent_index[(key, kind)][1]))
-    aid = hashlib.sha1(key.encode("utf-8")).hexdigest()[:10]
+    aid = hashlib.sha1(spoken(ja).encode("utf-8")).hexdigest()[:10]
     sent_index[(key, kind)] = (len(sents), where)
     sents.append([ja, vi, en, opts, tiles, err, conj, words_in(ja), aid])
     return len(sents) - 1, {"o": opts != 0, "t": tiles != 0, "e": err != 0, "c": conj != 0}
