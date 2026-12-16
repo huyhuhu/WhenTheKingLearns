@@ -5,3 +5,4 @@ tools/.cache/
 podcast/audio/
 .wrangler/
 tools/test-backups/
+CLAUDE.md
