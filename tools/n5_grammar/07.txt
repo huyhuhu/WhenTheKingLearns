@@ -64,7 +64,7 @@ q: {郵便局|ゆうびんきょく}は{駅|えき}の{近|ちか}くに[あり�
 q: ユキさんの{傘|かさ}[は]{玄関|げんかん}にあります。 | Ô của Yuki thì ở cửa ra vào. | Yuki's umbrella is at the entrance. | o: を/で/と | t: ユキさんの/{傘|かさ}は/{玄関|げんかん}に/あります *3
 q: {佐藤|さとう}さんはどこに[います]か。 | Bà Sato ở đâu? | Where is Ms. Sato? | o: あります/ありません/いました | t: {佐藤|さとう}さんは/どこに/います/か *2 | e: 2 > どこを | ev: Hỏi nơi ai đó ở dùng どこに. | ee: Ask where someone is with どこに.
 q: {私|わたし}の{鍵|かぎ}は[どこ]にありますか。 | Chìa khóa của tôi ở đâu? | Where is my key? | o: {誰|だれ}/{何|なに}/いつ | t: {私|わたし}の/{鍵|かぎ}は/どこに/ありますか *3
-q: ケンタさんは{今|いま}{家|いえ}に[いません]。 | Bây giờ Kenta không ở nhà. | Kenta is not at home now. | o: ありません/あります/いりません | t: ケンタさんは/{今|いま}/{家|いえ}に/いません *3 | e: 4 > ありません | ev: Người dùng いません. | ee: People take いません.
+q: ケンタさんは{今|いま}{家|いえ}に[いません]。 | Bây giờ Kenta không ở nhà. | Kenta is not at home now. | o: ありません/あります/いりません | t: ケンタさんは/{今|いま}/{家|いえ}に/いません *3 | a: 2134 | e: 4 > ありません | ev: Người dùng いません. | ee: People take いません.
 q: {図書館|としょかん}は{大学|だいがく}の{中|なか}にあります。 | Thư viện ở trong trường đại học. | The library is inside the university. | t: {図書館|としょかん}は/{大学|だいがく}の/{中|なか}に/あります *3
 
 @p

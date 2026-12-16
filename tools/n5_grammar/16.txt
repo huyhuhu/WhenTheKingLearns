@@ -60,11 +60,11 @@ ex: {弟|おとうと}は{医者|いしゃ}になりました。 | Em trai tôi 
 ex: もうすぐ{春|はる}になります。 | Sắp sang xuân rồi. | Spring is coming soon.
 ex: ケンタさんは{先生|せんせい}になりました。 | Kenta đã trở thành giáo viên. | Kenta has become a teacher.
 q: {春|はる}[に]なりました。 | Xuân đã đến. | Spring has come. | o: が/を/で | t: {春|はる}/に/なり/ました *2 | e: 2 > を | ev: Dùng に trước なります, không dùng を. | ee: Use に before なります, not を.
-q: {私|わたし}は{来年|らいねん}、{二十六歳|にじゅうろくさい}[に]なります。 | Sang năm tôi sẽ 26 tuổi. | I will be 26 next year. | o: を/が/で | t: {私|わたし}は/{来年|らいねん}、/{二十六歳|にじゅうろくさい}/になります *4 | e: 4 > がなります | ev: Danh từ đi với に: 〜になります. | ee: A noun takes に: 〜になります.
+q: {私|わたし}は{来年|らいねん}、{二十六歳|にじゅうろくさい}[に]なります。 | Sang năm tôi sẽ 26 tuổi. | I will be 26 next year. | o: を/が/で | t: {私|わたし}は/{来年|らいねん}、/{二十六歳|にじゅうろくさい}/になります *4 | a: 2134 | e: 4 > がなります | ev: Danh từ đi với に: 〜になります. | ee: A noun takes に: 〜になります.
 q: {弟|おとうと}は[{医者|いしゃ}]になりました。 | Em trai tôi đã trở thành bác sĩ. | My younger brother became a doctor. | o: {病院|びょういん}/{薬|くすり}/{会社|かいしゃ}
 q: もうすぐ{夏|なつ}[に]なります。 | Sắp sang hè rồi. | Summer is coming soon. | o: が/を/へ
 q: {昨日|きのう}から{雨|あめ}[に]なりました。 | Từ hôm qua trời đã chuyển sang mưa. | It has turned rainy since yesterday. | o: を/が/で
-q: ユキさんは{去年|きょねん}{会社員|かいしゃいん}[に]なりました。 | Năm ngoái Yuki đã trở thành nhân viên công ty. | Yuki became an office worker last year. | o: が/を/へ | t: ユキさんは/{去年|きょねん}/{会社員|かいしゃいん}/になりました *4 | e: 4 > がなりました | ev: Dùng に: 会社員になりました. | ee: Use に: 会社員になりました.
+q: ユキさんは{去年|きょねん}{会社員|かいしゃいん}[に]なりました。 | Năm ngoái Yuki đã trở thành nhân viên công ty. | Yuki became an office worker last year. | o: が/を/へ | t: ユキさんは/{去年|きょねん}/{会社員|かいしゃいん}/になりました *4 | a: 2134 | e: 4 > がなりました | ev: Dùng に: 会社員になりました. | ee: Use に: 会社員になりました.
 q: {十二時|じゅうにじ}[に]なりました。 | Đã đến 12 giờ. | It has become twelve o'clock. | o: が/を/へ | t: {十二時|じゅうにじ}/に/なり/ました *2 | e: 2 > が | ev: Giờ giấc: 〜時になりました (dùng に). | ee: For time: 〜時になりました (with に).
 q: ケンタさんは{先生|せんせい}[に]なりました。 | Kenta đã trở thành giáo viên. | Kenta has become a teacher. | o: を/が/へ | t: ケンタさんは/{先生|せんせい}/に/なりました *3
 q: ユキさんは{二十五歳|にじゅうごさい}[に]なりました。 | Yuki đã tròn 25 tuổi. | Yuki has turned 25. | o: を/が/で
@@ -83,7 +83,7 @@ ex: {田中|たなか}さんは{今日|きょう}{来|こ}ないでしょう。 
 ex: この{店|みせ}は{高|たか}いでしょう。 | Cửa hàng này chắc là đắt. | This shop is probably expensive.
 ex: ユキさんは{忙|いそが}しいでしょう。 | Yuki chắc là bận. | Yuki is probably busy.
 q: {明日|あした}は{雨|あめ}[でしょう]。 | Ngày mai chắc là mưa. | Tomorrow will probably be rainy. | o: だでしょう/ですでしょう/でしょうです | t: {明日|あした}/は/{雨|あめ}/でしょう *4 | e: 4 > だでしょう | ev: Danh từ + でしょう, không thêm だ. | ee: Noun + でしょう, with no だ.
-q: {田中|たなか}さんは{今日|きょう}{来|こ}ない[でしょう]。 | Hôm nay chắc ông Tanaka không đến. | Mr. Tanaka probably won't come today. | o: ませんでしょう/ですでしょう/だでしょう | t: {田中|たなか}さんは/{今日|きょう}/{来|こ}ない/でしょう *4
+q: {田中|たなか}さんは{今日|きょう}{来|こ}ない[でしょう]。 | Hôm nay chắc ông Tanaka không đến. | Mr. Tanaka probably won't come today. | o: ませんでしょう/ですでしょう/だでしょう | t: {田中|たなか}さんは/{今日|きょう}/{来|こ}ない/でしょう *4 | a: 2134
 q: この{店|みせ}は{高|たか}い[でしょう]。 | Cửa hàng này chắc là đắt. | This shop is probably expensive. | o: だでしょう/ですでしょう/くでしょう | t: この/{店|みせ}は/{高|たか}い/でしょう *4 | e: 3 > {高|たか}いだ | ev: Tính từ い + でしょう, không thêm だ. | ee: い-adjective + でしょう, with no だ.
 q: ケンタさんは{家|いえ}でゲームをしている[でしょう]。 | Kenta chắc là đang chơi game ở nhà. | Kenta is probably playing games at home. | o: ませんでしょう/ですでしょう/だでしょう | t: ケンタさんは/{家|いえ}で/ゲームを/しているでしょう *4
 q: ユキさんは{忙|いそが}しい[でしょう]。 | Yuki chắc là bận. | Yuki is probably busy. | o: だでしょう/ですでしょう/くでしょう

@@ -13,12 +13,12 @@ ex: ケンタはゲームを{買|か}った。 | Kenta đã mua game. | Kenta bo
 ex: {私|わたし}は{朝|あさ}ごはんを{食|た}べた。 | Tôi đã ăn sáng. | I ate breakfast.
 ex: {佐藤|さとう}さんは{手紙|てがみ}を{書|か}いた。 | Bà Sato đã viết thư. | Ms. Sato wrote a letter.
 kind: conj
-q: ユキさんは{昨日|きのう}{本|ほん}[を]<{読|よ}んだ>。 | Hôm qua Yuki đã đọc sách. | Yuki read a book yesterday. | o: が/に/へ | c: {読|よ}む | t: ユキさんは/{昨日|きのう}/{本|ほん}を/{読|よ}んだ *4 | e: 4 > {読|よ}いだ | ev: Nhóm 1 đuôi む → んだ; いだ chỉ dành cho đuôi ぐ. | ee: Group 1 verbs ending in む take んだ; いだ is only for ぐ.
+q: ユキさんは{昨日|きのう}{本|ほん}[を]<{読|よ}んだ>。 | Hôm qua Yuki đã đọc sách. | Yuki read a book yesterday. | o: が/に/へ | c: {読|よ}む | t: ユキさんは/{昨日|きのう}/{本|ほん}を/{読|よ}んだ *4 | a: 2134 | e: 4 > {読|よ}いだ | ev: Nhóm 1 đuôi む → んだ; いだ chỉ dành cho đuôi ぐ. | ee: Group 1 verbs ending in む take んだ; いだ is only for ぐ.
 q: ケンタは{駅|えき}[で]{友達|ともだち}を<{待|ま}った>。 | Kenta đã đợi bạn ở nhà ga. | Kenta waited for a friend at the station. | o: を/へ/が | c: {待|ま}つ | t: ケンタは/{駅|えき}で/{友達|ともだち}を/{待|ま}った *4 | e: 4 > {待|ま}いた | ev: Đuôi つ → った; いた dành cho đuôi く. | ee: Verbs ending in つ take った; いた is for く.
-q: {私|わたし}は{先週|せんしゅう}{大阪|おおさか}へ<{行|い}った>。 | Tuần trước tôi đã đi Osaka. | I went to Osaka last week. | c: {行|い}く | t: {私|わたし}は/{先週|せんしゅう}/{大阪|おおさか}へ/{行|い}った *4 | e: 4 > {行|い}いた | ev: 行く là ngoại lệ: 行った, không phải 行いた. | ee: 行く is the exception: 行った, not 行いた.
+q: {私|わたし}は{先週|せんしゅう}{大阪|おおさか}へ<{行|い}った>。 | Tuần trước tôi đã đi Osaka. | I went to Osaka last week. | c: {行|い}く | t: {私|わたし}は/{先週|せんしゅう}/{大阪|おおさか}へ/{行|い}った *4 | a: 2134 | e: 4 > {行|い}いた | ev: 行く là ngoại lệ: 行った, không phải 行いた. | ee: 行く is the exception: 行った, not 行いた.
 q: {田中|たなか}さんはさっきお{茶|ちゃ}[を]<{飲|の}んだ>。 | Ông Tanaka vừa uống trà. | Mr. Tanaka just drank tea. | o: が/に/へ | c: {飲|の}む
 q: {昨日|きのう}、プールで<{泳|およ}いだ>。 | Hôm qua tôi đã bơi ở hồ bơi. | I swam in the pool yesterday. | c: {泳|およ}ぐ
-q: {私|わたし}は{昨日|きのう}{映画|えいが}[を]<{見|み}た>。 | Hôm qua tôi đã xem phim. | I watched a movie yesterday. | o: に/へ/で | c: {見|み}る | t: {私|わたし}は/{昨日|きのう}/{映画|えいが}を/{見|み}た *4
+q: {私|わたし}は{昨日|きのう}{映画|えいが}[を]<{見|み}た>。 | Hôm qua tôi đã xem phim. | I watched a movie yesterday. | o: に/へ/で | c: {見|み}る | t: {私|わたし}は/{昨日|きのう}/{映画|えいが}を/{見|み}た *4 | a: 2134
 q: {佐藤|さとう}さんの{家|いえ}に{友達|ともだち}が<{来|き}た>。 | Bạn đến nhà bà Sato. | A friend came to Ms. Sato's house. | c: {来|く}る | t: {佐藤|さとう}さんの/{家|いえ}に/{友達|ともだち}が/{来|き}た *4
 q: {昨日|きのう}、{先生|せんせい}に{会|あ}[った]。 | Hôm qua tôi đã gặp thầy. | I met my teacher yesterday. | o: あいた/あんだ/あて
 q: {手紙|てがみ}を{書|か}[いた]。 | Tôi đã viết thư. | I wrote a letter. | o: きた/いだ/んだ

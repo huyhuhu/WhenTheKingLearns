@@ -18,7 +18,7 @@ q: ユキさんは{傘|かさ}が[{欲|ほ}しい]です。 | Yuki muốn có m�
 q: {今|いま}、[{何|なに}]が{欲|ほ}しいですか。 | Bây giờ bạn muốn có gì? | What do you want now? | o: どこ/いつ/{誰|だれ}
 q: {私|わたし}は{時間|じかん}が{欲|ほ}しいです。 | Tôi muốn có thời gian. | I want time. | t: {私|わたし}は/{時間|じかん}が/{欲|ほ}しい/です *3
 q: {私|わたし}は{猫|ねこ}が{欲|ほ}し[くないです]。 | Tôi không muốn có mèo. | I don't want a cat. | o: じゃありません/ません/ないです | t: {私|わたし}は/{猫|ねこ}が/{欲|ほ}し/くないです *4 | e: 4 > じゃありません | ev: {欲|ほ}しい là tính từ い, phủ định là くないです. | ee: {欲|ほ}しい is an い-adjective; its negative is くないです.
-q: {私|わたし}は{今|いま}、{何|なに}も{欲|ほ}しくないです。 | Bây giờ tôi không muốn có gì cả. | I don't want anything now. | t: {私|わたし}は/{今|いま}、/{何|なに}も/{欲|ほ}しくないです *3 | e: 3 > {何|なに}が | ev: "Không ... gì cả" dùng {何|なに}も + phủ định. | ee: "Not ... anything" is {何|なに}も + negative.
+q: {私|わたし}は{今|いま}、{何|なに}も{欲|ほ}しくないです。 | Bây giờ tôi không muốn có gì cả. | I don't want anything now. | t: {私|わたし}は/{今|いま}、/{何|なに}も/{欲|ほ}しくないです *3 | a: 2134 | e: 3 > {何|なに}が | ev: "Không ... gì cả" dùng {何|なに}も + phủ định. | ee: "Not ... anything" is {何|なに}も + negative.
 q: {冷|つめ}たい{水|みず}が{欲|ほ}しいです。 | Tôi muốn có nước lạnh. | I want cold water. | t: {冷|つめ}たい/{水|みず}が/{欲|ほ}しい/です *3 | e: 2 > {水|みず}を | ev: Vật muốn có đi với が. | ee: The thing wanted takes が.
 q: {私|わたし}は{大|おお}きい{家|いえ}が[{欲|ほ}しかった]です。 | Tôi đã muốn có một ngôi nhà lớn. | I wanted a big house. | o: {欲|ほ}しいた/{欲|ほ}しくた/{欲|ほ}しだった
 
@@ -61,15 +61,15 @@ ex: {図書館|としょかん}へ{本|ほん}を{借|か}りに{行|い}きま�
 ex: {駅|えき}へ{友達|ともだち}に{会|あ}いに{行|い}きます。 | Tôi đi ra ga để gặp bạn. | I go to the station to meet a friend.
 ex: {店|みせ}へ{買|か}い{物|もの}に{行|い}きます。 | Tôi đi cửa hàng để mua sắm. | I go to the shop to do some shopping.
 ex: レストランへ{昼御飯|ひるごはん}を{食|た}べに{行|い}きます。 | Tôi đến nhà hàng để ăn trưa. | I go to a restaurant to eat lunch.
-q: {図書館|としょかん}へ{本|ほん}を{借|か}り[に]{行|い}きます。 | Tôi đi thư viện để mượn sách. | I go to the library to borrow books. | o: で/を/が | t: {図書館|としょかん}へ/{本|ほん}を/{借|か}りに/{行|い}きます *3 | e: 3 > {借|か}りで | ev: Mục đích dùng に, không dùng で. | ee: Purpose takes に, not で.
-q: {駅|えき}へ{友達|ともだち}に{会|あ}い[に]{行|い}きます。 | Tôi đi ra ga để gặp bạn. | I go to the station to meet a friend. | o: で/を/が | t: {駅|えき}へ/{友達|ともだち}に/{会|あ}いに/{行|い}きます *3
+q: {図書館|としょかん}へ{本|ほん}を{借|か}り[に]{行|い}きます。 | Tôi đi thư viện để mượn sách. | I go to the library to borrow books. | o: で/を/が | t: {図書館|としょかん}へ/{本|ほん}を/{借|か}りに/{行|い}きます *3 | a: 2314 | e: 3 > {借|か}りで | ev: Mục đích dùng に, không dùng で. | ee: Purpose takes に, not で.
+q: {駅|えき}へ{友達|ともだち}に{会|あ}い[に]{行|い}きます。 | Tôi đi ra ga để gặp bạn. | I go to the station to meet a friend. | o: で/を/が | t: {駅|えき}へ/{友達|ともだち}に/{会|あ}いに/{行|い}きます *3 | a: 2314
 q: {店|みせ}へ{買|か}い{物|もの}[に]{行|い}きます。 | Tôi đi cửa hàng để mua sắm. | I go to the shop to do some shopping. | o: で/を/が | t: {店|みせ}へ/{買|か}い{物|もの}/に/{行|い}きます *3 | e: 3 > を | ev: Mục đích dùng に. | ee: Purpose takes に.
-q: レストランへ{昼御飯|ひるごはん}を[{食|た}べ]に{行|い}きます。 | Tôi đến nhà hàng để ăn trưa. | I go to a restaurant to eat lunch. | o: {食|た}べる/{食|た}べます/{食|た}べた | t: レストランへ/{昼御飯|ひるごはん}を/{食|た}べに/{行|い}きます *3 | e: 3 > {食|た}べますに | ev: Trước に dùng gốc ます (bỏ ます). | ee: Before に use the ます-stem (drop ます).
+q: レストランへ{昼御飯|ひるごはん}を[{食|た}べ]に{行|い}きます。 | Tôi đến nhà hàng để ăn trưa. | I go to a restaurant to eat lunch. | o: {食|た}べる/{食|た}べます/{食|た}べた | t: レストランへ/{昼御飯|ひるごはん}を/{食|た}べに/{行|い}きます *3 | a: 2314 | e: 3 > {食|た}べますに | ev: Trước に dùng gốc ます (bỏ ます). | ee: Before に use the ます-stem (drop ます).
 q: ケンタさんは{郵便局|ゆうびんきょく}へ{切手|きって}を{買|か}いに[{行|い}きました]。 | Kenta đã đi bưu điện để mua tem. | Kenta went to the post office to buy stamps. | o: {食|た}べました/{見|み}ました/{書|か}きました
 q: {公園|こうえん}へ{散歩|さんぽ}[に]{行|い}きます。 | Tôi đi công viên để đi dạo. | I go to the park for a walk. | o: を/で/が | t: {公園|こうえん}へ/{散歩|さんぽ}/に/{行|い}きます *3 | e: 3 > を | ev: Mục đích dùng に. | ee: Purpose takes に.
-q: {京都|きょうと}へ{旅行|りょこう}に{行|い}きます。 | Tôi đi Kyoto để du lịch. | I go to Kyoto for a trip. | t: {京都|きょうと}へ/{旅行|りょこう}に/{行|い}き/ます *2
-q: {日本|にほん}へ{日本語|にほんご}の{勉強|べんきょう}[に]{来|き}ました。 | Tôi đã đến Nhật để học tiếng Nhật. | I came to Japan to study Japanese. | o: を/で/が | t: {日本|にほん}へ/{日本語|にほんご}の/{勉強|べんきょう}に/{来|き}ました *3 | e: 3 > {勉強|べんきょう}を | ev: Mục đích dùng に. | ee: Purpose takes に.
-q: ユキさんは{家|いえ}へ{財布|さいふ}を{取|と}りに{帰|かえ}りました。 | Yuki đã về nhà để lấy ví. | Yuki went home to get her wallet. | t: ユキさんは/{家|いえ}へ/{財布|さいふ}を/{取|と}りに *4
+q: {京都|きょうと}へ{旅行|りょこう}に{行|い}きます。 | Tôi đi Kyoto để du lịch. | I go to Kyoto for a trip. | t: {京都|きょうと}へ/{旅行|りょこう}に/{行|い}き/ます *2 | a: 2134
+q: {日本|にほん}へ{日本語|にほんご}の{勉強|べんきょう}[に]{来|き}ました。 | Tôi đã đến Nhật để học tiếng Nhật. | I came to Japan to study Japanese. | o: を/で/が | t: {日本|にほん}へ/{日本語|にほんご}の/{勉強|べんきょう}に/{来|き}ました *3 | a: 2314 | e: 3 > {勉強|べんきょう}を | ev: Mục đích dùng に. | ee: Purpose takes に.
+q: ユキさんは{家|いえ}へ{財布|さいふ}を{取|と}りに{帰|かえ}りました。 | Yuki đã về nhà để lấy ví. | Yuki went home to get her wallet. | t: ユキさんは/{家|いえ}へ/{財布|さいふ}を/{取|と}りに *4 | a: 1342
 
 @p
 form: どこか / なにか

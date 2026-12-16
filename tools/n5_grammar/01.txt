@@ -18,6 +18,7 @@
 # Các trường của q:
 #   [..] trong câu = chỗ đục lỗ, đi cùng   o: 3 phương án sai, cách nhau "/"
 #   t: 4 mảnh để sắp xếp, đúng thứ tự, cách nhau "/", rồi "*số" = vị trí ★ (1–4). Ghép 4 mảnh phải ra một đoạn liền của câu.
+#   a: các thứ tự đúng khác của 4 mảnh, cách nhau "/" (vd. a: 2134); có thể bỏ
 #   e: số > sai  = câu cho trò Giám định: mảnh thứ "số" của t bị thay bằng "sai"; kèm ev: lý do VI và ee: lý do EN
 #   <..> trong câu = chỗ cần chia, đi cùng   c: dạng gốc (vd. c: {食|た}べる). Người học gõ đúng đoạn trong <..>.
 # Mỗi mẫu cần: ít nhất 6 câu có o, 5 câu có t, 3 câu có e.

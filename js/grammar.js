@@ -194,6 +194,21 @@
     var at = plain.indexOf(joined);
     return { u: u, at: at, end: at + joined.length };
   }
+  function bestOrder(s, slots) {
+    var all = [[0, 1, 2, 3]].concat(s[4][2] || []), best = all[0], top = -1;
+    for (var a = 0; a < all.length; a++) {
+      var n = 0;
+      for (var i = 0; i < 4; i++) if (slots[i] === all[a][i]) n++;
+      if (n > top) { top = n; best = all[a]; }
+    }
+    return best;
+  }
+  function orderOk(s, slots) { var o = bestOrder(s, slots); for (var i = 0; i < 4; i++) if (slots[i] !== o[i]) return false; return true; }
+  function starOk(s, k) {
+    var all = [[0, 1, 2, 3]].concat(s[4][2] || []), at = s[4][1] - 1;
+    for (var a = 0; a < all.length; a++) if (all[a][at] === k) return true;
+    return false;
+  }
   function tr(s) { return App.isEn() ? s[2] : s[1]; }
   function unknownChips(s) {
     var out = '', W = vocabWords();
@@ -326,10 +341,8 @@
 
   function isRight(q, it) {
     var s = S(it.sid);
-    if (it.type === 'order') {
-      for (var i = 0; i < 4; i++) if (it.slots[i] !== i) return false;
-      return true;
-    }
+    if (it.type === 'order') return orderOk(s, it.slots);
+    if (it.type === 'star') return q.picked >= 0 && starOk(s, it.opts[q.picked]);
     if (it.type === 'conj') return conjOk(it.typed, s);
     return q.picked === it.ans;
   }
@@ -353,12 +366,12 @@
       for (i = 0; i < it.opts.length; i++) body += optBtn(i, '<span lang="ja" class="jp">' + ruby(it.opts[i]) + '</span>', it, q);
       body += '</div>';
     } else if (it.type === 'order') {
-      var sp = tilesSpan(s), slots = '', bag = '';
+      var sp = tilesSpan(s), slots = '', bag = '', want = bestOrder(s, it.slots);
       ask = T('Chạm các mảnh để xếp thành câu đúng', 'Tap the pieces to build the sentence');
       for (i = 0; i < 4; i++) {
         var got = it.slots[i];
         slots += got === undefined ? '<span class="gslot"></span>'
-          : '<button class="gslot full' + (answered ? (got === i ? ' right' : ' wrong') : '') + '" data-act="gUnslot" data-i="' + i + '"' + (answered ? ' disabled' : '') + '>' + ruby(s[4][0][got]) + '</button>';
+          : '<button class="gslot full' + (answered ? (got === want[i] ? ' right' : ' wrong') : '') + '" data-act="gUnslot" data-i="' + i + '"' + (answered ? ' disabled' : '') + '>' + ruby(s[4][0][got]) + '</button>';
       }
       for (i = 0; i < it.bag.length; i++) {
         var k = it.bag[i];
@@ -408,7 +421,7 @@
   }
   function optBtn(i, label, it, q) {
     var cls = 'opt';
-    if (it.done && i === it.ans) cls += ' right';
+    if (it.done && (i === it.ans || (i === q.picked && isRight(q, it)))) cls += ' right';
     else if (it.done && i === q.picked) cls += ' wrong';
     return '<button class="' + cls + '" data-act="gPick" data-i="' + i + '"' + (it.done ? ' disabled' : '') + '>' + label + '</button>';
   }
@@ -1027,7 +1040,7 @@
     if (!it || it.done) return;
     q.picked = parseInt(el.getAttribute('data-i'), 10);
     if (it.type !== 'listen') speak(it.sid);
-    answer(q, q.picked === it.ans);
+    answer(q, isRight(q, it));
   };
   function curOrder() {
     if (game && game.id === 'bricks' && curMode === 'games') return game.cur;
@@ -1105,8 +1118,7 @@
   A.gFocus = function (el) { if (window.VocabMap) window.VocabMap.focus(parseInt(el.getAttribute('data-r'), 10)); };
   A.gBrickGo = function () { game.t0 = Date.now(); game.end = game.t0 + BRICK_MS; App.render(); brickTick(); };
   function brickCheck() {
-    var it = game.cur, ok = true;
-    for (var i = 0; i < 4; i++) if (it.slots[i] !== i) ok = false;
+    var it = game.cur, ok = orderOk(S(it.sid), it.slots);
     if (ok) { game.rows++; game.last = null; speak(it.sid); } else { game.miss++; game.last = it.sid; }
     App.emit('grammar:answer', { pid: it.pid, ok: ok, type: 'order', mode: 'game' });
     game.cur = makeItem(game.pids[Math.floor(Math.random() * game.pids.length)], 'order', game.used);

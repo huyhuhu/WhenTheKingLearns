@@ -14,14 +14,14 @@ ex: {佐藤|さとう}さんは{毎朝|まいあさ}{新聞|しんぶん}を{読
 ex: ユキさんは{七時|しちじ}に{会社|かいしゃ}へ{行|い}く。 | Yuki đến công ty lúc 7 giờ. | Yuki goes to the office at seven.
 kind: conj
 q: ユキさんは{毎朝|まいあさ}{六時|ろくじ}に<{起|お}きる>。 | Mỗi sáng Yuki dậy lúc 6 giờ. | Yuki gets up at six every morning. | c: {起|お}きます
-q: ケンタは{毎日|まいにち}{家|いえ}でゲームを<する>。 | Mỗi ngày Kenta chơi game ở nhà. | Kenta plays games at home every day. | c: します | t: ケンタは/{毎日|まいにち}/{家|いえ}で/ゲームをする *4 | e: 4 > ゲームをしる | ev: Nhóm 3: します→する (bất quy tắc), không có しる. | ee: Group 3: します→する (irregular); しる does not exist here.
+q: ケンタは{毎日|まいにち}{家|いえ}でゲームを<する>。 | Mỗi ngày Kenta chơi game ở nhà. | Kenta plays games at home every day. | c: します | t: ケンタは/{毎日|まいにち}/{家|いえ}で/ゲームをする *4 | a: 2134 | e: 4 > ゲームをしる | ev: Nhóm 3: します→する (bất quy tắc), không có しる. | ee: Group 3: します→する (irregular); しる does not exist here.
 q: {田中|たなか}さんは{毎晩|まいばん}お{酒|さけ}を<{飲|の}む>。 | Tối nào ông Tanaka cũng uống rượu. | Mr. Tanaka drinks sake every night. | c: {飲|の}みます
 q: {私|わたし}は{明日|あした}{家|うち}に<{帰|かえ}る>。 | Ngày mai tôi về nhà. | I will go home tomorrow. | c: {帰|かえ}ります
-q: {私|わたし}は{毎日|まいにち}{水|みず}を{飲|の}[む]。 | Mỗi ngày tôi uống nước. | I drink water every day. | o: ます/みる/んる | t: {私|わたし}は/{毎日|まいにち}/{水|みず}を/{飲|の}む *4 | e: 4 > {飲|の}みる | ev: Nhóm 1 đổi い→う (のみ→のむ), không thêm る. | ee: Group 1 changes い to う (のみ→のむ); do not add る.
-q: ケンタは{夜|よる}ゲームを[する]。 | Kenta chơi game vào buổi tối. | Kenta plays games at night. | o: します/すむ/しる | t: ケンタは/{夜|よる}/ゲームを/する *4
-q: {田中|たなか}さんは{毎朝|まいあさ}{新聞|しんぶん}を{読|よ}[む]。 | Ông Tanaka đọc báo mỗi sáng. | Mr. Tanaka reads the newspaper every morning. | o: ます/みる/ぶ | t: {田中|たなか}さんは/{毎朝|まいあさ}/{新聞|しんぶん}を/{読|よ}む *4
-q: {佐藤|さとう}さんは{毎日|まいにち}{魚|さかな}を{食|た}[べる]。 | Hằng ngày bà Sato ăn cá. | Ms. Sato eats fish every day. | o: べます/べう/べ | t: {佐藤|さとう}さんは/{毎日|まいにち}/{魚|さかな}を/{食|た}べる *4 | e: 4 > {食|た}べう | ev: Nhóm 2: bỏ ます rồi thêm る (たべ+る), không đổi sang う. | ee: Group 2: drop ます and add る (たべ+る), not う.
-q: ユキさんは{毎晩|まいばん}テレビを{見|み}[る]。 | Tối nào Yuki cũng xem ti vi. | Yuki watches TV every night. | o: う/ます/く | t: ユキさんは/{毎晩|まいばん}/テレビを/{見|み}る *3
+q: {私|わたし}は{毎日|まいにち}{水|みず}を{飲|の}[む]。 | Mỗi ngày tôi uống nước. | I drink water every day. | o: ます/みる/んる | t: {私|わたし}は/{毎日|まいにち}/{水|みず}を/{飲|の}む *4 | a: 2134 | e: 4 > {飲|の}みる | ev: Nhóm 1 đổi い→う (のみ→のむ), không thêm る. | ee: Group 1 changes い to う (のみ→のむ); do not add る.
+q: ケンタは{夜|よる}ゲームを[する]。 | Kenta chơi game vào buổi tối. | Kenta plays games at night. | o: します/すむ/しる | t: ケンタは/{夜|よる}/ゲームを/する *4 | a: 2134
+q: {田中|たなか}さんは{毎朝|まいあさ}{新聞|しんぶん}を{読|よ}[む]。 | Ông Tanaka đọc báo mỗi sáng. | Mr. Tanaka reads the newspaper every morning. | o: ます/みる/ぶ | t: {田中|たなか}さんは/{毎朝|まいあさ}/{新聞|しんぶん}を/{読|よ}む *4 | a: 2134
+q: {佐藤|さとう}さんは{毎日|まいにち}{魚|さかな}を{食|た}[べる]。 | Hằng ngày bà Sato ăn cá. | Ms. Sato eats fish every day. | o: べます/べう/べ | t: {佐藤|さとう}さんは/{毎日|まいにち}/{魚|さかな}を/{食|た}べる *4 | a: 2134 | e: 4 > {食|た}べう | ev: Nhóm 2: bỏ ます rồi thêm る (たべ+る), không đổi sang う. | ee: Group 2: drop ます and add る (たべ+る), not う.
+q: ユキさんは{毎晩|まいばん}テレビを{見|み}[る]。 | Tối nào Yuki cũng xem ti vi. | Yuki watches TV every night. | o: う/ます/く | t: ユキさんは/{毎晩|まいばん}/テレビを/{見|み}る *3 | a: 2134
 q: タマは{夜|よる}{外|そと}へ{行|い}[く]。 | Ban đêm Tama đi ra ngoài. | Tama goes outside at night. | o: き/ます/った
 
 @p
@@ -113,6 +113,6 @@ q: {田中|たなか}さんは{今日|きょう}{会社|かいしゃ}に<{来|�
 q: ユキは{学生|がくせい}[じゃない]。 | Yuki không phải sinh viên. | Yuki isn't a student. | o: だじゃない/じゃだ/くない | t: ユキは/{学生|がくせい}/じゃ/ない *3 | e: 3 > だ | ev: Phủ định của danh từ là じゃない, không phải だない. | ee: A noun is negated with じゃない, not だない.
 q: この{部屋|へや}は{静|しず}か[だ]。 | Căn phòng này yên tĩnh. | This room is quiet. | o: い/な/くない | t: この/{部屋|へや}は/{静|しず}か/だ *4 | e: 4 > い | ev: Tính từ な dùng だ, không thêm い. | ee: な-adjectives take だ, not い.
 q: {今日|きょう}は{天気|てんき}が{悪|わる}[い]。 | Hôm nay thời tiết xấu. | The weather is bad today. | o: だ/くない/な | t: {今日|きょう}は/{天気|てんき}が/{悪|わる}い/。 *3 | e: 3 > {悪|わる}いだ | ev: Tính từ い không thêm だ ở thể thường. | ee: い-adjectives take no だ in the plain form.
-q: {私|わたし}は{毎日|まいにち}{漢字|かんじ}を{勉強|べんきょう}[する]。 | Mỗi ngày tôi học chữ Hán. | I study kanji every day. | o: します/すます/だ | t: {私|わたし}は/{毎日|まいにち}/{漢字|かんじ}を/{勉強|べんきょう}する *4 | e: 4 > {勉強|べんきょう}します | ev: Thể thường dùng する, không dùng します (lịch sự). | ee: The plain form uses する, not the polite します.
+q: {私|わたし}は{毎日|まいにち}{漢字|かんじ}を{勉強|べんきょう}[する]。 | Mỗi ngày tôi học chữ Hán. | I study kanji every day. | o: します/すます/だ | t: {私|わたし}は/{毎日|まいにち}/{漢字|かんじ}を/{勉強|べんきょう}する *4 | a: 2134 | e: 4 > {勉強|べんきょう}します | ev: Thể thường dùng する, không dùng します (lịch sự). | ee: The plain form uses する, not the polite します.
 q: ケンタはゲームが{好|す}き[だ]。 | Kenta thích game. | Kenta likes games. | o: い/な/です | t: ケンタは/ゲームが/{好|す}き/だ *4
 q: {明日|あした}は{休|やす}み[だ]。 | Ngày mai là ngày nghỉ. | Tomorrow is a day off. | o: です/い/する | t: {明日|あした}は/{休|やす}み/だ/。 *3

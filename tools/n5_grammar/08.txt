@@ -123,8 +123,8 @@ q: [どうして]{学校|がっこう}へ{行|い}きませんか。 | Tại sao
 q: どうして{寝|ね}ませんか。{宿題|しゅくだい}があります[から]。 | Sao bạn không ngủ? Vì tôi có bài tập. | Why aren't you going to sleep? Because I have homework. | o: が/まで/と
 q: [どうして]ケンタさんは{来|き}ませんでしたか。 | Tại sao Kenta đã không đến? | Why didn't Kenta come? | o: どこ/いつ/だれ | t: どうして/ケンタさんは/{来|き}ませんでした/か *1
 q: どうして{買|か}いませんか。{高|たか}いですから。 | Sao bạn không mua? Vì đắt. | Why don't you buy it? Because it's expensive. | t: どうして/{買|か}い/ません/か *1 | e: 1 > どこ | ev: Hỏi lý do dùng どうして. | ee: Ask a reason with どうして.
-q: ケンタさんは[どうして]ゲームが{好|す}きですか。 | Tại sao Kenta thích trò chơi điện tử? | Why does Kenta like video games? | o: どこ/いつ/だれ | t: ケンタさんは/どうして/ゲームが/{好|す}きですか *2
+q: ケンタさんは[どうして]ゲームが{好|す}きですか。 | Tại sao Kenta thích trò chơi điện tử? | Why does Kenta like video games? | o: どこ/いつ/だれ | t: ケンタさんは/どうして/ゲームが/{好|す}きですか *2 | a: 2134
 q: どうして{窓|まど}を{開|あ}けますか。{暑|あつ}いです[から]。 | Sao bạn mở cửa sổ? Vì nóng. | Why are you opening the window? Because it's hot. | o: が/まで/と
 q: どうして{自転車|じてんしゃ}で{行|い}きますか。{近|ちか}いですから。 | Sao bạn đi bằng xe đạp? Vì gần. | Why do you go by bicycle? Because it's close. | t: どうして/{自転車|じてんしゃ}で/{行|い}き/ますか *1 | e: 1 > どこ | ev: Hỏi lý do dùng どうして. | ee: Ask a reason with どうして.
-q: ユキさんは[どうして]{会社|かいしゃ}を{休|やす}みましたか。 | Tại sao Yuki nghỉ làm? | Why did Yuki take a day off from work? | o: どこ/いつ/だれ | t: ユキさんは/どうして/{会社|かいしゃ}を/{休|やす}みましたか *2
+q: ユキさんは[どうして]{会社|かいしゃ}を{休|やす}みましたか。 | Tại sao Yuki nghỉ làm? | Why did Yuki take a day off from work? | o: どこ/いつ/だれ | t: ユキさんは/どうして/{会社|かいしゃ}を/{休|やす}みましたか *2 | a: 2134
 q: どうして{肉|にく}を{食|た}べませんか。{嫌|きら}いです[から]。 | Sao bạn không ăn thịt? Vì tôi ghét. | Why don't you eat meat? Because I dislike it. | o: が/まで/と

@@ -100,7 +100,7 @@ def add_sentence(raw, where, is_q):
     check_ja(ja, where)
     fields = {}
     for p in parts[3:]:
-        m = re.match(r"(o|t|e|ev|ee|c):\s*(.*)$", p)
+        m = re.match(r"(o|t|a|e|ev|ee|c):\s*(.*)$", p)
         if not m:
             errors.append("%s: truong la: %s" % (where, p))
             continue
@@ -129,6 +129,12 @@ def add_sentence(raw, where, is_q):
             for x in pieces:
                 check_ja(x + "。", where + " (manh)")
             tiles = [pieces, int(m.group(2))]
+    if "a" in fields:
+        alts = [x.strip() for x in fields["a"].split("/")]
+        if not tiles or not all(sorted(x) == list("1234") and x != "1234" for x in alts):
+            errors.append("%s: a: can t: va cac thu tu khac nhu 2134" % where)
+        else:
+            tiles.append([[int(c) - 1 for c in x] for x in alts])
     if "e" in fields:
         m = re.match(r"([1-4])\s*>\s*(.+)$", fields["e"])
         if not tiles or not m:

@@ -15,7 +15,7 @@ ex: {駅|えき}へ{行|い}ってください。 | Xin hãy đi đến nhà ga.
 ex: {教室|きょうしつ}で{勉強|べんきょう}してください。 | Xin hãy học ở lớp học. | Please study in the classroom.
 q: ここ[に]{名前|なまえ}を<{書|か}いて>ください。 | Xin hãy viết tên vào đây. | Please write your name here. | o: で/を/が | t: ここに/{名前|なまえ}を/{書|か}いて/ください *3 | e: 3 > {書|か}きて | ev: Nhóm 1, đuôi く đổi thành いて: 書いて, không phải 書きて. | ee: Group 1, ending く becomes いて: 書いて, not 書きて. | c: {書|か}く
 q: {水|みず}[を]<{飲|の}んで>ください。 | Xin hãy uống nước. | Please drink some water. | o: が/に/へ | t: {水|みず}/を/{飲|の}んで/ください *3 | e: 3 > {飲|の}みて | ev: Đuôi む đổi thành んで: 飲んで. | ee: The ending む becomes んで: 飲んで. | c: {飲|の}む
-q: ここ[で]{少|すこ}し<{待|ま}って>ください。 | Xin hãy đợi ở đây một chút. | Please wait here for a moment. | o: に/を/が | t: ここで/{少|すこ}し/{待|ま}って/ください *3 | e: 3 > {待|ま}ちて | ev: Đuôi つ đổi thành って: 待って. | ee: The ending つ becomes って: 待って. | c: {待|ま}つ
+q: ここ[で]{少|すこ}し<{待|ま}って>ください。 | Xin hãy đợi ở đây một chút. | Please wait here for a moment. | o: に/を/が | t: ここで/{少|すこ}し/{待|ま}って/ください *3 | a: 2134 | e: 3 > {待|ま}ちて | ev: Đuôi つ đổi thành って: 待って. | ee: The ending つ becomes って: 待って. | c: {待|ま}つ
 q: もう{少|すこ}しゆっくり<{話|はな}して>ください。 | Xin hãy nói chậm hơn một chút. | Please speak a little more slowly. | t: もう{少|すこ}し/ゆっくり/{話|はな}して/ください *3 | c: {話|はな}す
 q: {駅|えき}[へ]<{行|い}って>ください。 | Xin hãy đi đến nhà ga. | Please go to the station. | o: が/も/の | t: {駅|えき}/へ/{行|い}って/ください *3 | e: 3 > {行|い}いて | ev: 行く là ngoại lệ: 行って, không phải 行いて. | ee: 行く is the exception: 行って, not 行いて. | c: {行|い}く
 q: プール[で]<{泳|およ}いで>ください。 | Xin hãy bơi ở bể bơi. | Please swim in the pool. | o: に/を/へ | t: プール/で/{泳|およ}いで/ください *3 | e: 3 > {泳|およ}いて | ev: Đuôi ぐ đổi thành いで (có dấu ゛): 泳いで. | ee: The ending ぐ becomes いで (with ゛): 泳いで. | c: {泳|およ}ぐ
@@ -43,7 +43,7 @@ q: {電気|でんき}[を]<つけて>ください。 | Xin hãy bật đèn. | P
 q: もう{一度|いちど}<{言|い}って>ください。 | Xin hãy nói lại một lần nữa. | Please say it once more. | t: もう/{一度|いちど}/{言|い}って/ください *3 | e: 3 > {言|い}いて | ev: 言う đuôi う đổi thành って: 言って. | ee: 言う has the ending う, so it becomes 言って. | c: {言|い}う
 q: ケンタさん、{電話|でんわ}[を]<{貸|か}して>ください。 | Kenta, cho tôi mượn điện thoại nhé. | Kenta, please lend me your phone. | o: に/が/で | t: ケンタさん、/{電話|でんわ}/を/{貸|か}して *4 | c: {貸|か}す
 q: すみません、{名前|なまえ}を<{教|おし}えて>[ください]。 | Xin lỗi, xin hãy cho tôi biết tên. | Excuse me, please tell me your name. | o: ませんか/ましょう/たいです | t: すみません、/{名前|なまえ}を/{教|おし}えて/ください *3 | c: {教|おし}える
-q: ここで{少|すこ}し<{休|やす}んで>ください。 | Xin hãy nghỉ ở đây một chút. | Please rest here for a bit. | t: ここで/{少|すこ}し/{休|やす}んで/ください *3 | c: {休|やす}む
+q: ここで{少|すこ}し<{休|やす}んで>ください。 | Xin hãy nghỉ ở đây một chút. | Please rest here for a bit. | t: ここで/{少|すこ}し/{休|やす}んで/ください *3 | a: 2134 | c: {休|やす}む
 q: この{本|ほん}を<{読|よ}んで>[ください]。 | Xin hãy đọc quyển sách này. | Please read this book. | o: ませんか/ましょう/ます | c: {読|よ}む
 q: {電車|でんしゃ}[に]<{乗|の}って>ください。 | Xin hãy lên tàu điện. | Please get on the train. | o: が/で/と | t: {電車|でんしゃ}/に/{乗|の}って/ください *3 | e: 2 > を | ev: Lên phương tiện dùng に: 電車に乗る. | ee: Getting on a vehicle takes に: 電車に乗る. | c: {乗|の}る
 q: {窓|まど}の{前|まえ}に<{立|た}って>ください。 | Xin hãy đứng trước cửa sổ. | Please stand in front of the window. | t: {窓|まど}の/{前|まえ}に/{立|た}って/ください *3 | c: {立|た}つ
@@ -61,16 +61,16 @@ ex: ケンタさんは{今|いま}ゲームをしています。 | Kenta bây gi
 ex: ユキさんは{部屋|へや}で{本|ほん}を{読|よ}んでいます。 | Yuki đang đọc sách trong phòng. | Yuki is reading a book in her room.
 ex: {田中|たなか}さんは{電話|でんわ}で{話|はな}しています。 | Ông Tanaka đang nói chuyện điện thoại. | Mr. Tanaka is talking on the phone.
 ex: タマは{寝|ね}ています。 | Tama đang ngủ. | Tama is sleeping.
-q: ケンタさんは{今|いま}ゲーム[を]<して>います。 | Kenta bây giờ đang chơi game. | Kenta is playing a game now. | o: が/に/で | t: ケンタさんは/{今|いま}/ゲームを/しています *4 | e: 4 > あります | ev: Đang làm gì thì dùng ています, không dùng あります. | ee: For an action in progress use ています, not あります. | c: する
+q: ケンタさんは{今|いま}ゲーム[を]<して>います。 | Kenta bây giờ đang chơi game. | Kenta is playing a game now. | o: が/に/で | t: ケンタさんは/{今|いま}/ゲームを/しています *4 | a: 2134 | e: 4 > あります | ev: Đang làm gì thì dùng ています, không dùng あります. | ee: For an action in progress use ています, not あります. | c: する
 q: ユキさんは{部屋|へや}[で]{本|ほん}を<{読|よ}んで>います。 | Yuki đang đọc sách trong phòng. | Yuki is reading a book in her room. | o: に/を/へ | t: ユキさんは/{部屋|へや}で/{本|ほん}を/{読|よ}んでいます *4 | e: 4 > {読|よ}みています | ev: Trước います phải là thể て (読んで), không phải thể ます bỏ ます. | ee: います follows the て-form (読んで), not the ます-stem. | c: {読|よ}む
 q: {田中|たなか}さんは{電話|でんわ}[で]<{話|はな}して>います。 | Ông Tanaka đang nói chuyện điện thoại. | Mr. Tanaka is talking on the phone. | o: を/に/が | t: {田中|たなか}さんは/{電話|でんわ}で/{話|はな}して/います *3 | c: {話|はな}す
-q: タマは{今|いま}<{寝|ね}て>います。 | Tama bây giờ đang ngủ. | Tama is sleeping now. | t: タマは/{今|いま}/{寝|ね}て/います *3 | e: 3 > {寝|ね}って | ev: 寝る là nhóm 2: bỏ る thêm て thành 寝て. | ee: 寝る is group 2: drop る and add て to get 寝て. | c: {寝|ね}る
+q: タマは{今|いま}<{寝|ね}て>います。 | Tama bây giờ đang ngủ. | Tama is sleeping now. | t: タマは/{今|いま}/{寝|ね}て/います *3 | a: 2134 | e: 3 > {寝|ね}って | ev: 寝る là nhóm 2: bỏ る thêm て thành 寝て. | ee: 寝る is group 2: drop る and add て to get 寝て. | c: {寝|ね}る
 q: {佐藤|さとう}さんは{家|いえ}で{音楽|おんがく}[を]<{聞|き}いて>います。 | Bà Sato đang nghe nhạc ở nhà. | Ms. Sato is listening to music at home. | o: が/に/で | t: {佐藤|さとう}さんは/{家|いえ}で/{音楽|おんがく}を/{聞|き}いています *4 | c: {聞|き}く
-q: {今|いま}、ユキさんは{友達|ともだち}[を]<{待|ま}って>います。 | Bây giờ Yuki đang đợi bạn. | Right now Yuki is waiting for a friend. | o: が/に/と | t: {今|いま}、/ユキさんは/{友達|ともだち}を/{待|ま}っています *4 | e: 3 > {友達|ともだち}に | ev: Đợi ai dùng を: 友達を待つ. | ee: Waiting for someone takes を: 友達を待つ. | c: {待|ま}つ
+q: {今|いま}、ユキさんは{友達|ともだち}[を]<{待|ま}って>います。 | Bây giờ Yuki đang đợi bạn. | Right now Yuki is waiting for a friend. | o: が/に/と | t: {今|いま}、/ユキさんは/{友達|ともだち}を/{待|ま}っています *4 | a: 2134 | e: 3 > {友達|ともだち}に | ev: Đợi ai dùng を: 友達を待つ. | ee: Waiting for someone takes を: 友達を待つ. | c: {待|ま}つ
 q: {子供|こども}は{外|そと}[で]<{遊|あそ}んで>います。 | Bọn trẻ đang chơi ở bên ngoài. | The children are playing outside. | o: を/が/の | t: {子供|こども}は/{外|そと}で/{遊|あそ}んで/います *3 | c: {遊|あそ}ぶ
 q: ケンタさんは{手紙|てがみ}を<{書|か}いて>います。 | Kenta đang viết thư. | Kenta is writing a letter. | t: ケンタさんは/{手紙|てがみ}を/{書|か}いて/います *3 | c: {書|か}く
 q: {今|いま}、{雨|あめ}が<{降|ふ}って>います。 | Bây giờ trời đang mưa. | It is raining now. | t: {今|いま}、/{雨|あめ}が/{降|ふ}って/います *3 | e: 2 > {雨|あめ}を | ev: Mưa là chủ ngữ của 降る nên dùng が: 雨が降る. | ee: Rain is the subject of 降る, so it takes が: 雨が降る. | c: {降|ふ}る
-q: {私|わたし}は{今|いま}、お{茶|ちゃ}を<{飲|の}んで>います。 | Bây giờ tôi đang uống trà. | I am drinking tea now. | t: {私|わたし}は/{今|いま}、/お{茶|ちゃ}を/{飲|の}んでいます *4 | c: {飲|の}む
+q: {私|わたし}は{今|いま}、お{茶|ちゃ}を<{飲|の}んで>います。 | Bây giờ tôi đang uống trà. | I am drinking tea now. | t: {私|わたし}は/{今|いま}、/お{茶|ちゃ}を/{飲|の}んでいます *4 | a: 2134 | c: {飲|の}む
 
 @p
 form: Vて も いいです
