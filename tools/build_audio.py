@@ -75,7 +75,12 @@ def speech_text(word, ex):
             return base
         # Kana dinh vao tro tu dung truoc se bi doc nham (今朝はれいど -> はれ)
         prev = m.string[m.start() - 1] if m.start() else ""
-        return (" " if "ぁ" <= prev <= "ゖ" else "") + ruby
+        if not "ぁ" <= prev <= "ゖ":
+            return ruby
+        # は/へ dau tu sau kana bi doc nhu tro tu (お はし -> おわし), nen viet katakana
+        if ruby[0] in "はへ":
+            return "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in ruby)
+        return " " + ruby
     return re.sub(r"\{([^|}]+)\|([^}]+)\}", pick, ex)
 
 
